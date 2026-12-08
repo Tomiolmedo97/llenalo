@@ -9,18 +9,21 @@ import {
   ScheduleType,
   StationPriceRow,
 } from "./fuel-types";
+import officialSnapshot from "@/data/official-snapshot.json";
 
 const CKAN_PACKAGE_URL =
   "https://datos.energia.gob.ar/api/3/action/package_show?id=precios-en-surtidor";
 const FALLBACK_CSV_URL =
   "https://datos.energia.gob.ar/dataset/ae44cdea-0226-4a9d-8821-b32e719de6af/resource/3805dd67-4b26-456f-8d9f-261ccd37bb4a/download/precios_en_surtidor_resolucion_3142016_237.csv";
 
-const CACHE_TTL_MS = 5 * 60 * 1000; // 5 minutes
+const LIVE_CACHE_TTL_MS = 5 * 60 * 1000; // 5 minutes
+const SNAPSHOT_CACHE_TTL_MS = 15 * 60 * 1000; // 15 minutes
 const DAY_MS = 24 * 60 * 60 * 1000;
-const CACHE_SCHEMA_VERSION = 2;
+const CACHE_SCHEMA_VERSION = 3;
 
 interface CachedDataset {
   version: number;
+  mode: "live" | "snapshot";
   records: FuelPriceRecord[];
   latestRecordMs: number;
   latestRecordDate: string | null;
@@ -196,7 +199,7 @@ async function resolveActiveCsvResource(): Promise<{
 }> {
   try {
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 8000);
+    const timer = setTimeout(() => controller.abort(), 3500);
     const res = await fetch(CKAN_PACKAGE_URL, {
       signal: controller.signal,
       cache: "no-store",
@@ -252,117 +255,16 @@ async function resolveActiveCsvResource(): Promise<{
   }
 }
 
-async function fetchAndParseDataset(): Promise<CachedDataset> {
-  const { csvUrl, datasetUpdatedAt } = await resolveActiveCsvResource();
-
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 20000);
-  const res = await fetch(csvUrl, {
-    signal: controller.signal,
-    cache: "no-store",
-    headers: {
-      "User-Agent": "NaftaAR-Comparador/1.0",
-    },
-  });
-  clearTimeout(timer);
-
-  if (!res.ok) {
-    throw new Error(`Error al descargar precios oficiales (HTTP ${res.status})`);
+function finalizeDataset(
+  records: FuelPriceRecord[],
+  meta: {
+    mode: "live" | "snapshot";
+    fetchedAt: string;
+    datasetUpdatedAt: string | null;
   }
-
-  const csvText = await res.text();
-  const rows = parseCsvRows(csvText);
-
-  if (rows.length < 2) {
-    throw new Error("El archivo oficial de precios llegó vacío");
-  }
-
-  const header = rows[0].map((col) => col.trim().toLowerCase());
-  const colIdx = {
-    idempresa: header.indexOf("idempresa"),
-    empresa: header.indexOf("empresa"),
-    direccion: header.indexOf("direccion"),
-    localidad: header.indexOf("localidad"),
-    provincia: header.indexOf("provincia"),
-    producto: header.indexOf("producto"),
-    tipohorario: header.indexOf("tipohorario"),
-    precio: header.indexOf("precio"),
-    fecha_vigencia: header.indexOf("fecha_vigencia"),
-    empresabandera: header.indexOf("empresabandera"),
-    latitud: header.indexOf("latitud"),
-    longitud: header.indexOf("longitud"),
-  };
-
-  // Deduplicate by stationId + fuel + schedule keeping the newest fecha_vigencia
-  const deduped = new Map<string, FuelPriceRecord>();
+): CachedDataset {
   const nowLimitMs = Date.now() + 2 * DAY_MS;
 
-  for (let i = 1; i < rows.length; i++) {
-    const cols = rows[i];
-    if (cols.length < 16) continue;
-
-    const brand = normalizeBrand(cols[colIdx.empresabandera] ?? "");
-    if (!brand) continue;
-
-    const fuel = normalizeFuel(cols[colIdx.producto] ?? "");
-    if (!fuel) continue;
-
-    const scheduleRaw = (cols[colIdx.tipohorario] ?? "").trim();
-    const schedule: ScheduleType =
-      scheduleRaw.toLowerCase() === "nocturno" ? "Nocturno" : "Diurno";
-
-    const price = Number.parseFloat((cols[colIdx.precio] ?? "").replace(",", "."));
-    if (!Number.isFinite(price)) continue;
-    const minValid = fuel === "gnc" ? 150 : 400;
-    const maxValid = 15000;
-    if (price < minValid || price > maxValid) continue;
-
-    const stationId = (cols[colIdx.idempresa] ?? "").trim();
-    if (!stationId) continue;
-
-    const provinceKey = normalizeProvinceKey(cols[colIdx.provincia] ?? "");
-    if (!provinceKey) continue;
-
-    const latRaw = Number.parseFloat(cols[colIdx.latitud] ?? "");
-    const lngRaw = Number.parseFloat(cols[colIdx.longitud] ?? "");
-    const validCoords =
-      Number.isFinite(latRaw) &&
-      Number.isFinite(lngRaw) &&
-      latRaw >= -56 &&
-      latRaw <= -21 &&
-      lngRaw >= -74 &&
-      lngRaw <= -53;
-
-    const updatedAt = (cols[colIdx.fecha_vigencia] ?? "").trim();
-    const updatedAtMs = parseTimestampMs(updatedAt);
-    const key = `${stationId}|${fuel}|${schedule}`;
-    const existing = deduped.get(key);
-    if (existing && existing.updatedAtMs >= updatedAtMs) {
-      continue;
-    }
-
-    deduped.set(key, {
-      stationId,
-      stationName: (cols[colIdx.empresa] ?? "").trim(),
-      address: (cols[colIdx.direccion] ?? "").trim(),
-      locality: formatTitleCase(cols[colIdx.localidad] ?? ""),
-      provinceKey,
-      provinceLabel: formatProvinceLabel(provinceKey),
-      brand,
-      fuel,
-      schedule,
-      price,
-      updatedAt,
-      updatedAtMs,
-      isStale: false,
-      lat: validCoords ? latRaw : null,
-      lng: validCoords ? lngRaw : null,
-    });
-  }
-
-  const records = Array.from(deduped.values());
-
-  // Determine the latest valid declaration date in the official dataset
   let latestRecordMs = 0;
   let latestRecordDate: string | null = null;
   for (const rec of records) {
@@ -372,7 +274,6 @@ async function fetchAndParseDataset(): Promise<CachedDataset> {
     }
   }
 
-  // Compute fresh 90-day reference median per fuel to flag legacy/corrupted outlier prices
   const cutoff90Ms = latestRecordMs > 0 ? latestRecordMs - 90 * DAY_MS : 0;
   const freshPricesByFuel = new Map<FuelId, number[]>();
   for (const rec of records) {
@@ -395,7 +296,6 @@ async function fetchAndParseDataset(): Promise<CachedDataset> {
     }
   }
 
-  // Tag stale records (> 90 days old OR extreme low legacy price outlier < 60% of current median)
   const uniqueStations = new Set<string>();
   for (const rec of records) {
     uniqueStations.add(rec.stationId);
@@ -408,15 +308,189 @@ async function fetchAndParseDataset(): Promise<CachedDataset> {
 
   return {
     version: CACHE_SCHEMA_VERSION,
+    mode: meta.mode,
     records,
     latestRecordMs,
     latestRecordDate,
     freshFuelMedians,
-    fetchedAt: new Date().toISOString(),
-    datasetUpdatedAt,
+    fetchedAt: meta.fetchedAt,
+    datasetUpdatedAt: meta.datasetUpdatedAt,
     totalStationsLoaded: uniqueStations.size,
-    expiresAt: Date.now() + CACHE_TTL_MS,
+    expiresAt:
+      Date.now() +
+      (meta.mode === "live" ? LIVE_CACHE_TTL_MS : SNAPSHOT_CACHE_TTL_MS),
   };
+}
+
+function loadBundledOfficialSnapshot(): CachedDataset {
+  const snap = officialSnapshot as {
+    datasetUpdatedAt?: string | null;
+    syncedAt?: string;
+    rows: Array<
+      [
+        string,
+        string,
+        string,
+        string,
+        string,
+        BrandId,
+        FuelId,
+        ScheduleType,
+        number,
+        string,
+        number | null,
+        number | null
+      ]
+    >;
+  };
+
+  const records: FuelPriceRecord[] = [];
+  for (const r of snap.rows) {
+    const provinceKey = normalizeProvinceKey(r[4] ?? "");
+    if (!provinceKey) continue;
+    records.push({
+      stationId: r[0],
+      stationName: r[1],
+      address: r[2],
+      locality: formatTitleCase(r[3] ?? ""),
+      provinceKey,
+      provinceLabel: formatProvinceLabel(provinceKey),
+      brand: r[5],
+      fuel: r[6],
+      schedule: r[7],
+      price: r[8],
+      updatedAt: r[9],
+      updatedAtMs: parseTimestampMs(r[9]),
+      isStale: false,
+      lat: r[10],
+      lng: r[11],
+    });
+  }
+
+  return finalizeDataset(records, {
+    mode: "snapshot",
+    fetchedAt: snap.syncedAt ?? new Date().toISOString(),
+    datasetUpdatedAt: snap.datasetUpdatedAt ?? null,
+  });
+}
+
+async function fetchAndParseDataset(): Promise<CachedDataset> {
+  try {
+    const { csvUrl, datasetUpdatedAt } = await resolveActiveCsvResource();
+
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 5500);
+    const res = await fetch(csvUrl, {
+      signal: controller.signal,
+      cache: "no-store",
+      headers: {
+        "User-Agent": "NaftaAR-Comparador/1.0",
+      },
+    });
+    clearTimeout(timer);
+
+    if (!res.ok) {
+      throw new Error(`HTTP ${res.status}`);
+    }
+
+    const csvText = await res.text();
+    const rows = parseCsvRows(csvText);
+
+    if (rows.length < 2) {
+      throw new Error("CSV vacío");
+    }
+
+    const header = rows[0].map((col) => col.trim().toLowerCase());
+    const colIdx = {
+      idempresa: header.indexOf("idempresa"),
+      empresa: header.indexOf("empresa"),
+      direccion: header.indexOf("direccion"),
+      localidad: header.indexOf("localidad"),
+      provincia: header.indexOf("provincia"),
+      producto: header.indexOf("producto"),
+      tipohorario: header.indexOf("tipohorario"),
+      precio: header.indexOf("precio"),
+      fecha_vigencia: header.indexOf("fecha_vigencia"),
+      empresabandera: header.indexOf("empresabandera"),
+      latitud: header.indexOf("latitud"),
+      longitud: header.indexOf("longitud"),
+    };
+
+    const deduped = new Map<string, FuelPriceRecord>();
+
+    for (let i = 1; i < rows.length; i++) {
+      const cols = rows[i];
+      if (cols.length < 16) continue;
+
+      const brand = normalizeBrand(cols[colIdx.empresabandera] ?? "");
+      if (!brand) continue;
+
+      const fuel = normalizeFuel(cols[colIdx.producto] ?? "");
+      if (!fuel) continue;
+
+      const scheduleRaw = (cols[colIdx.tipohorario] ?? "").trim();
+      const schedule: ScheduleType =
+        scheduleRaw.toLowerCase() === "nocturno" ? "Nocturno" : "Diurno";
+
+      const price = Number.parseFloat((cols[colIdx.precio] ?? "").replace(",", "."));
+      if (!Number.isFinite(price)) continue;
+      const minValid = fuel === "gnc" ? 150 : 400;
+      const maxValid = 15000;
+      if (price < minValid || price > maxValid) continue;
+
+      const stationId = (cols[colIdx.idempresa] ?? "").trim();
+      if (!stationId) continue;
+
+      const provinceKey = normalizeProvinceKey(cols[colIdx.provincia] ?? "");
+      if (!provinceKey) continue;
+
+      const latRaw = Number.parseFloat(cols[colIdx.latitud] ?? "");
+      const lngRaw = Number.parseFloat(cols[colIdx.longitud] ?? "");
+      const validCoords =
+        Number.isFinite(latRaw) &&
+        Number.isFinite(lngRaw) &&
+        latRaw >= -56 &&
+        latRaw <= -21 &&
+        lngRaw >= -74 &&
+        lngRaw <= -53;
+
+      const updatedAt = (cols[colIdx.fecha_vigencia] ?? "").trim();
+      const updatedAtMs = parseTimestampMs(updatedAt);
+      const key = `${stationId}|${fuel}|${schedule}`;
+      const existing = deduped.get(key);
+      if (existing && existing.updatedAtMs >= updatedAtMs) {
+        continue;
+      }
+
+      deduped.set(key, {
+        stationId,
+        stationName: (cols[colIdx.empresa] ?? "").trim(),
+        address: (cols[colIdx.direccion] ?? "").trim(),
+        locality: formatTitleCase(cols[colIdx.localidad] ?? ""),
+        provinceKey,
+        provinceLabel: formatProvinceLabel(provinceKey),
+        brand,
+        fuel,
+        schedule,
+        price,
+        updatedAt,
+        updatedAtMs,
+        isStale: false,
+        lat: validCoords ? latRaw : null,
+        lng: validCoords ? lngRaw : null,
+      });
+    }
+
+    return finalizeDataset(Array.from(deduped.values()), {
+      mode: "live",
+      fetchedAt: new Date().toISOString(),
+      datasetUpdatedAt,
+    });
+  } catch {
+    // Graceful fallback to official bundled Secretaría de Energía snapshot
+    // when datos.energia.gob.ar drops connections from cloud data centers.
+    return loadBundledOfficialSnapshot();
+  }
 }
 
 export async function getDataset(forceRefresh = false): Promise<{
@@ -756,6 +830,7 @@ export async function queryFuelComparison(
       cutoffDate,
       fetchedAt: dataset.fetchedAt,
       cached,
+      mode: dataset.mode,
       totalRecordsLoaded: dataset.records.length,
       totalStationsLoaded: dataset.totalStationsLoaded,
     },

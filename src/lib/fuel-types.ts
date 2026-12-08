@@ -201,6 +201,7 @@ export interface ComparisonApiResponse {
     cutoffDate: string | null;
     fetchedAt: string;
     cached: boolean;
+    mode: "live" | "snapshot";
     totalRecordsLoaded: number;
     totalStationsLoaded: number;
   };
