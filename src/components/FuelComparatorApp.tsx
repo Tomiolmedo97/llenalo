@@ -4,8 +4,9 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import {
   ChevronDown,
+  ChevronUp,
   Clock,
-  Fuel,
+  Globe2,
   LayoutGrid,
   List,
   LocateFixed,
@@ -15,6 +16,7 @@ import {
   RefreshCw,
   SlidersHorizontal,
   Sun,
+  X,
 } from "lucide-react";
 import {
   BRAND_ORDER,
@@ -27,7 +29,8 @@ import {
   ScheduleType,
   StationPriceRow,
 } from "@/lib/fuel-types";
-import { formatDateTimeAr, formatNumber } from "@/lib/format";
+import { formatArs, formatDateTimeAr, formatNumber } from "@/lib/format";
+import { LlenaloLogo } from "./LlenaloLogo";
 import { HeroSpotlight } from "./HeroSpotlight";
 import { BrandComparisonCards } from "./BrandComparisonCards";
 import { TankCalculator } from "./TankCalculator";
@@ -53,6 +56,8 @@ const QUICK_PROVINCES = [
   { key: "CORDOBA", label: "Córdoba" },
   { key: "SANTA FE", label: "Santa Fe" },
   { key: "MENDOZA", label: "Mendoza" },
+  { key: "ENTRE RIOS", label: "Entre Ríos" },
+  { key: "TUCUMAN", label: "Tucumán" },
 ];
 
 const AUTO_REFRESH_SECONDS = 300; // 5 minutes
@@ -81,6 +86,7 @@ export function FuelComparatorApp({ initialData }: FuelComparatorAppProps) {
   const [locating, setLocating] = useState<boolean>(false);
   const [locationNotice, setLocationNotice] = useState<string | null>(null);
   const [selectedStationId, setSelectedStationId] = useState<string | null>(null);
+  const [showAllProvinces, setShowAllProvinces] = useState<boolean>(false);
   const [viewMode, setViewMode] = useState<"split" | "list" | "map">("split");
   const [mobileTab, setMobileTab] = useState<"list" | "map">("list");
   const [isLoading, setIsLoading] = useState<boolean>(false);
@@ -177,6 +183,17 @@ export function FuelComparatorApp({ initialData }: FuelComparatorAppProps) {
     setProvince(nextProvince);
     setLocality("ALL");
     setSelectedStationId(null);
+    setLocationNotice(null);
+
+    if (typeof window !== "undefined") {
+      const url = new URL(window.location.href);
+      if (nextProvince === "ALL") {
+        url.searchParams.delete("provincia");
+      } else {
+        url.searchParams.set("provincia", nextProvince);
+      }
+      window.history.replaceState({}, "", url.toString());
+    }
   };
 
   const handleToggleBrand = (brand: BrandId) => {
@@ -230,13 +247,15 @@ export function FuelComparatorApp({ initialData }: FuelComparatorAppProps) {
   };
 
   const currentFuelMeta = FUELS.find((f) => f.id === fuel) ?? FUELS[0];
+  const selectedProvinceMeta = data.availableProvinces.find(
+    (p) => p.key === province
+  );
   const locationLabel =
     province === "ALL"
       ? "Argentina"
-      : `${
-          data.availableProvinces.find((p) => p.key === province)?.label ??
-          province
-        }${locality !== "ALL" ? ` · ${locality}` : ""}`;
+      : `${selectedProvinceMeta?.label ?? province}${
+          locality !== "ALL" ? ` · ${locality}` : ""
+        }`;
 
   const minsLeft = Math.floor(secondsToRefresh / 60);
   const secsLeft = String(secondsToRefresh % 60).padStart(2, "0");
@@ -246,28 +265,40 @@ export function FuelComparatorApp({ initialData }: FuelComparatorAppProps) {
       {/* Translucent Precision Top Bar */}
       <header className="sticky top-0 z-30 border-b border-black/[0.06] bg-[#F5F5F2]/85 backdrop-blur-xl">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
-          {/* Brand Mark */}
+          {/* Llenalo Bespoke Logo + Live Badge */}
           <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#0E1013] text-white shadow-[0_2px_10px_rgba(14,16,19,0.2)]">
-              <Fuel className="h-4 w-4" />
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="text-base font-extrabold tracking-[-0.03em] text-[#0E1013] sm:text-lg">
-                NaftaAR
+            <LlenaloLogo size="md" showWordmark />
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/12 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-emerald-700 ring-1 ring-inset ring-emerald-500/20">
+              <span className="relative flex h-1.5 w-1.5">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-500" />
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/12 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-emerald-700 ring-1 ring-inset ring-emerald-500/20">
-                <span className="relative flex h-1.5 w-1.5">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-                  <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-500" />
-                </span>
-                {data.source.mode === "live" ? "En vivo" : "Oficial"}
-              </span>
-            </div>
+              {data.source.mode === "live" ? "En vivo" : "Oficial"}
+            </span>
           </div>
 
-          {/* Right Controls */}
+          {/* Right Controls + Quick Province Pill */}
           <div className="flex items-center gap-2">
-            <div className="hidden items-center gap-1.5 rounded-full border border-black/[0.06] bg-white px-3 py-1.5 text-[11px] font-medium text-[#575F6B] md:flex">
+            {/* Sticky Quick Province Selector on desktop/tablet */}
+            <div className="relative hidden md:block">
+              <MapPin className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-emerald-600" />
+              <select
+                value={province}
+                onChange={(e) => handleProvinceChange(e.target.value)}
+                aria-label="Cambio rápido de provincia"
+                className="h-9 appearance-none rounded-full border border-black/[0.09] bg-white pl-8 pr-8 text-xs font-bold text-[#0E1013] shadow-2xs transition hover:border-black/20 focus:border-[#0E1013] focus:outline-none"
+              >
+                <option value="ALL">Todo el país (24 prov.)</option>
+                {data.availableProvinces.map((p) => (
+                  <option key={p.key} value={p.key}>
+                    {p.label}
+                  </option>
+                ))}
+              </select>
+              <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#6B7380]" />
+            </div>
+
+            <div className="hidden items-center gap-1.5 rounded-full border border-black/[0.06] bg-white px-3 py-1.5 text-[11px] font-medium text-[#575F6B] xl:flex">
               <Clock className="h-3.5 w-3.5 text-[#8A929E]" />
               <span className="tabular-nums" suppressHydrationWarning>
                 Sync {formatDateTimeAr(data.source.fetchedAt)} · {minsLeft}:{secsLeft}
@@ -298,7 +329,7 @@ export function FuelComparatorApp({ initialData }: FuelComparatorAppProps) {
               className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#0E1013] px-3.5 text-xs font-semibold text-white shadow-xs transition hover:bg-[#23272E] disabled:opacity-60"
             >
               <RefreshCw className={`h-3.5 w-3.5 ${isLoading ? "animate-spin" : ""}`} />
-              <span className="hidden xs:inline sm:inline">Actualizar</span>
+              <span className="hidden sm:inline">Actualizar</span>
             </button>
           </div>
         </div>
@@ -318,15 +349,187 @@ export function FuelComparatorApp({ initialData }: FuelComparatorAppProps) {
           spreadPer50L={data.marketStats.spreadPer50L}
         />
 
-        {/* Sleek Responsive Command Dock */}
+        {/* Sleek Responsive Command Dock with First-Class Province Filtering */}
         <section
-          aria-label="Filtros de comparación"
-          className="surface-card rounded-[22px] p-3.5 sm:p-4"
+          aria-label="Filtros de provincia y combustible"
+          className="surface-card rounded-[24px] p-4 sm:p-5"
         >
-          {/* Tier 1: Horizontally scrollable Fuel Segmented Rail + Schedule & Freshness */}
+          {/* Tier 1: Prominent Province & Locality Filter */}
           <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <div className="flex items-center gap-2">
+                <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-500/12 text-emerald-700">
+                  <MapPin className="h-4 w-4" />
+                </div>
+                <div>
+                  <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#7A828F]">
+                    Filtrar por provincia
+                  </p>
+                  <p className="text-xs font-bold text-[#0E1013]">
+                    {province === "ALL"
+                      ? "Todas las provincias (24)"
+                      : selectedProvinceMeta?.label ?? province}
+                  </p>
+                </div>
+              </div>
+
+              {/* Primary 24-Province Select Dropdown with Live Avg Prices */}
+              <div className="relative flex-1 sm:flex-none">
+                <select
+                  value={province}
+                  onChange={(e) => handleProvinceChange(e.target.value)}
+                  aria-label="Elegir provincia"
+                  className="h-10 w-full min-w-[220px] appearance-none rounded-full border border-black/[0.12] bg-[#F8F8F5] pl-4 pr-9 text-xs font-bold text-[#0E1013] transition hover:border-black/25 focus:border-[#0E1013] focus:bg-white focus:outline-none sm:w-auto"
+                >
+                  <option value="ALL">
+                    Todas las provincias (Argentina)
+                  </option>
+                  {data.availableProvinces.map((p) => (
+                    <option key={p.key} value={p.key}>
+                      {p.label}
+                      {p.avgPrice !== null ? ` — ${formatArs(p.avgPrice)}` : ""} ({formatNumber(p.count)})
+                    </option>
+                  ))}
+                </select>
+                <ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#575F6B]" />
+              </div>
+
+              {/* Dynamic Locality Select when a Province is selected */}
+              {province !== "ALL" && data.availableLocalities.length > 0 && (
+                <div className="relative flex-1 sm:flex-none">
+                  <select
+                    value={locality}
+                    onChange={(e) => {
+                      setLocality(e.target.value);
+                      setSelectedStationId(null);
+                    }}
+                    aria-label="Seleccionar localidad"
+                    className="h-10 w-full max-w-[230px] appearance-none rounded-full border border-black/[0.1] bg-white pl-4 pr-8 text-xs font-semibold text-[#0E1013] focus:border-[#0E1013] focus:outline-none"
+                  >
+                    <option value="ALL">Todas las localidades</option>
+                    {data.availableLocalities.map((loc) => (
+                      <option key={loc.name} value={loc.name}>
+                        {loc.name} ({loc.count})
+                      </option>
+                    ))}
+                  </select>
+                  <ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#6B7380]" />
+                </div>
+              )}
+
+              {province !== "ALL" && (
+                <button
+                  type="button"
+                  onClick={() => handleProvinceChange("ALL")}
+                  className="inline-flex h-8 items-center gap-1 rounded-full bg-[#F3F3EF] px-2.5 text-[11px] font-semibold text-[#4E5663] transition hover:bg-[#E5E5DF] hover:text-[#0E1013]"
+                  title="Volver a todo el país"
+                >
+                  <X className="h-3 w-3" />
+                  Ver país
+                </button>
+              )}
+            </div>
+
+            {/* Expandable 24-Province Price Matrix Toggle */}
+            <button
+              type="button"
+              onClick={() => setShowAllProvinces((v) => !v)}
+              className={`inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-full border px-3.5 text-xs font-bold transition ${
+                showAllProvinces
+                  ? "border-[#0E1013] bg-[#0E1013] text-white"
+                  : "border-black/[0.1] bg-white text-[#0E1013] hover:border-black/25 hover:bg-[#F8F8F5]"
+              }`}
+            >
+              <Globe2 className="h-3.5 w-3.5" />
+              <span>Comparar las 24 provincias</span>
+              {showAllProvinces ? (
+                <ChevronUp className="h-3.5 w-3.5" />
+              ) : (
+                <ChevronDown className="h-3.5 w-3.5" />
+              )}
+            </button>
+          </div>
+
+          {/* Quick Province Chips Rail */}
+          <div className="no-scrollbar -mx-1 mt-3 flex items-center gap-1.5 overflow-x-auto px-1 pb-0.5">
+            {QUICK_PROVINCES.map((qp) => {
+              const active = province === qp.key;
+              return (
+                <button
+                  key={qp.key}
+                  type="button"
+                  onClick={() => handleProvinceChange(qp.key)}
+                  className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
+                    active
+                      ? "bg-[#0E1013] text-white shadow-2xs"
+                      : "bg-[#F4F4F0] text-[#4E5663] hover:bg-[#E8E8E2] hover:text-[#0E1013]"
+                  }`}
+                >
+                  {qp.label}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Expandable 24-Province Price Matrix */}
+          {showAllProvinces && (
+            <div className="mt-4 rounded-2xl border border-black/[0.06] bg-[#F8F8F5] p-3.5">
+              <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2 px-0.5">
+                <p className="text-[11px] font-bold uppercase tracking-wider text-[#575F6B]">
+                  Precio promedio de {currentFuelMeta.label} por provincia
+                </p>
+                <span className="text-[11px] text-[#7A828F]">
+                  Tocá cualquier provincia para filtrar el tablero
+                </span>
+              </div>
+
+              <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
+                {data.availableProvinces.map((p) => {
+                  const active = province === p.key;
+                  return (
+                    <button
+                      key={p.key}
+                      type="button"
+                      onClick={() => {
+                        handleProvinceChange(p.key);
+                        setShowAllProvinces(false);
+                      }}
+                      className={`flex flex-col items-start justify-between rounded-xl border p-2.5 text-left transition ${
+                        active
+                          ? "border-[#0E1013] bg-[#0E1013] text-white shadow-xs"
+                          : "border-black/[0.06] bg-white text-[#0E1013] hover:border-black/20 hover:shadow-2xs"
+                      }`}
+                    >
+                      <span className="line-clamp-1 text-[11px] font-bold">
+                        {p.label}
+                      </span>
+                      <div className="mt-1.5 flex w-full items-baseline justify-between gap-1 tabular-nums">
+                        <span
+                          className={`font-mono text-xs font-extrabold ${
+                            active ? "text-emerald-300" : "text-[#0E1013]"
+                          }`}
+                        >
+                          {p.avgPrice !== null ? formatArs(p.avgPrice) : "—"}
+                        </span>
+                        <span
+                          className={`text-[10px] ${
+                            active ? "text-white/65" : "text-[#8A929E]"
+                          }`}
+                        >
+                          {p.count} est.
+                        </span>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
+          {/* Tier 2: Fuel Tabs + Brand Pills + Freshness & Schedule */}
+          <div className="mt-4 flex flex-col gap-3 border-t border-black/[0.06] pt-3.5 xl:flex-row xl:items-center xl:justify-between">
             <div
-              className="no-scrollbar -mx-1 flex items-center gap-1.5 overflow-x-auto px-1 pb-0.5 lg:pb-0"
+              className="no-scrollbar -mx-1 flex items-center gap-1.5 overflow-x-auto px-1 pb-0.5 xl:pb-0"
               role="tablist"
               aria-label="Tipo de combustible"
             >
@@ -342,10 +545,10 @@ export function FuelComparatorApp({ initialData }: FuelComparatorAppProps) {
                       setFuel(f.id);
                       setSelectedStationId(null);
                     }}
-                    className={`shrink-0 rounded-full px-4 py-2 text-xs font-bold transition ${
+                    className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-bold transition ${
                       active
-                        ? "bg-[#0E1013] text-white shadow-[0_2px_10px_rgba(14,16,19,0.22)]"
-                        : "bg-[#F3F3EF] text-[#4E5663] hover:bg-[#E8E8E2] hover:text-[#0E1013]"
+                        ? "bg-emerald-600 text-white shadow-2xs"
+                        : "bg-[#F4F4F0] text-[#4E5663] hover:bg-[#E8E8E2] hover:text-[#0E1013]"
                     }`}
                   >
                     {f.label}
@@ -355,7 +558,34 @@ export function FuelComparatorApp({ initialData }: FuelComparatorAppProps) {
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
-              <div className="relative flex-1 sm:flex-none">
+              {/* Brand filter pills */}
+              <div className="flex flex-wrap items-center gap-1.5">
+                {BRAND_ORDER.map((b) => {
+                  const meta = BRANDS[b];
+                  const active = brands.includes(b);
+                  return (
+                    <button
+                      key={b}
+                      type="button"
+                      onClick={() => handleToggleBrand(b)}
+                      className={`inline-flex h-8 items-center gap-1.5 rounded-full border px-2.5 text-xs font-bold transition ${
+                        active
+                          ? "border-transparent text-white shadow-2xs"
+                          : "border-black/[0.09] bg-white text-[#7A828F] hover:border-black/20 hover:text-[#0E1013]"
+                      }`}
+                      style={active ? { backgroundColor: meta.accent } : undefined}
+                    >
+                      <span
+                        className={`h-2 w-2 rounded-full ${active ? "bg-white/90" : ""}`}
+                        style={!active ? { backgroundColor: meta.accent } : undefined}
+                      />
+                      {meta.shortName}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="relative">
                 <SlidersHorizontal className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#6B7380]" />
                 <select
                   value={freshness}
@@ -364,7 +594,7 @@ export function FuelComparatorApp({ initialData }: FuelComparatorAppProps) {
                     setSelectedStationId(null);
                   }}
                   aria-label="Filtro de vigencia de precios"
-                  className="h-9 w-full appearance-none rounded-full border border-black/[0.09] bg-[#F8F8F5] pl-8 pr-8 text-xs font-semibold text-[#0E1013] transition focus:border-[#0E1013] focus:bg-white focus:outline-none sm:w-auto"
+                  className="h-8 appearance-none rounded-full border border-black/[0.09] bg-[#F8F8F5] pl-8 pr-7 text-xs font-semibold text-[#0E1013] transition focus:border-[#0E1013] focus:bg-white focus:outline-none"
                 >
                   <option value="90d">Vigencia: 90 días</option>
                   <option value="30d">Vigencia: 30 días</option>
@@ -373,11 +603,11 @@ export function FuelComparatorApp({ initialData }: FuelComparatorAppProps) {
                 <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#6B7380]" />
               </div>
 
-              <div className="inline-flex h-9 items-center rounded-full bg-[#F3F3EF] p-1">
+              <div className="inline-flex h-8 items-center rounded-full bg-[#F3F3EF] p-0.5">
                 <button
                   type="button"
                   onClick={() => setSchedule("Diurno")}
-                  className={`inline-flex h-7 items-center gap-1.5 rounded-full px-3 text-xs font-semibold transition ${
+                  className={`inline-flex h-7 items-center gap-1 rounded-full px-2.5 text-xs font-semibold transition ${
                     schedule === "Diurno"
                       ? "bg-white text-[#0E1013] shadow-2xs"
                       : "text-[#6B7380] hover:text-[#0E1013]"
@@ -389,7 +619,7 @@ export function FuelComparatorApp({ initialData }: FuelComparatorAppProps) {
                 <button
                   type="button"
                   onClick={() => setSchedule("Nocturno")}
-                  className={`inline-flex h-7 items-center gap-1.5 rounded-full px-3 text-xs font-semibold transition ${
+                  className={`inline-flex h-7 items-center gap-1 rounded-full px-2.5 text-xs font-semibold transition ${
                     schedule === "Nocturno"
                       ? "bg-white text-[#0E1013] shadow-2xs"
                       : "text-[#6B7380] hover:text-[#0E1013]"
@@ -399,104 +629,6 @@ export function FuelComparatorApp({ initialData }: FuelComparatorAppProps) {
                   Nocturno
                 </button>
               </div>
-            </div>
-          </div>
-
-          {/* Tier 2: Geography Rail + Brand Chips */}
-          <div className="mt-3.5 flex flex-col gap-3 border-t border-black/[0.06] pt-3.5 xl:flex-row xl:items-center xl:justify-between">
-            <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center">
-              {/* Quick Province Horizontal Scroll Rail */}
-              <div className="no-scrollbar -mx-1 flex items-center gap-1.5 overflow-x-auto px-1">
-                {QUICK_PROVINCES.map((qp) => {
-                  const active = province === qp.key;
-                  return (
-                    <button
-                      key={qp.key}
-                      type="button"
-                      onClick={() => handleProvinceChange(qp.key)}
-                      className={`shrink-0 rounded-full px-3 py-1.5 text-xs font-semibold transition ${
-                        active
-                          ? "bg-[#0052A5] text-white shadow-2xs"
-                          : "bg-[#F5F5F2] text-[#4E5663] hover:bg-[#EAEAE4] hover:text-[#0E1013]"
-                      }`}
-                    >
-                      {qp.label}
-                    </button>
-                  );
-                })}
-              </div>
-
-              {/* Province & Locality Selectors */}
-              <div className="flex flex-wrap items-center gap-2">
-                <div className="relative flex-1 sm:flex-none">
-                  <MapPin className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#6B7380]" />
-                  <select
-                    value={province}
-                    onChange={(e) => handleProvinceChange(e.target.value)}
-                    aria-label="Seleccionar provincia"
-                    className="h-8 w-full appearance-none rounded-full border border-black/[0.09] bg-[#F8F8F5] pl-8 pr-7 text-xs font-semibold text-[#0E1013] focus:border-[#0E1013] focus:bg-white focus:outline-none sm:w-auto"
-                  >
-                    <option value="ALL">
-                      Todas las provincias ({data.availableProvinces.length})
-                    </option>
-                    {data.availableProvinces.map((p) => (
-                      <option key={p.key} value={p.key}>
-                        {p.label} ({formatNumber(p.count)})
-                      </option>
-                    ))}
-                  </select>
-                  <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#6B7380]" />
-                </div>
-
-                {province !== "ALL" && data.availableLocalities.length > 0 && (
-                  <div className="relative flex-1 sm:flex-none">
-                    <select
-                      value={locality}
-                      onChange={(e) => {
-                        setLocality(e.target.value);
-                        setSelectedStationId(null);
-                      }}
-                      aria-label="Seleccionar localidad"
-                      className="h-8 w-full max-w-[220px] appearance-none rounded-full border border-black/[0.09] bg-[#F8F8F5] pl-3.5 pr-7 text-xs font-semibold text-[#0E1013] focus:border-[#0E1013] focus:bg-white focus:outline-none"
-                    >
-                      <option value="ALL">Todas las localidades</option>
-                      {data.availableLocalities.map((loc) => (
-                        <option key={loc.name} value={loc.name}>
-                          {loc.name} ({loc.count})
-                        </option>
-                      ))}
-                    </select>
-                    <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#6B7380]" />
-                  </div>
-                )}
-              </div>
-            </div>
-
-            {/* Brand Filter Pills */}
-            <div className="flex flex-wrap items-center gap-1.5">
-              {BRAND_ORDER.map((b) => {
-                const meta = BRANDS[b];
-                const active = brands.includes(b);
-                return (
-                  <button
-                    key={b}
-                    type="button"
-                    onClick={() => handleToggleBrand(b)}
-                    className={`inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-xs font-bold transition ${
-                      active
-                        ? "border-transparent text-white shadow-2xs"
-                        : "border-black/[0.09] bg-white text-[#7A828F] hover:border-black/20 hover:text-[#0E1013]"
-                    }`}
-                    style={active ? { backgroundColor: meta.accent } : undefined}
-                  >
-                    <span
-                      className={`h-2 w-2 rounded-full ${active ? "bg-white/90" : ""}`}
-                      style={!active ? { backgroundColor: meta.accent } : undefined}
-                    />
-                    {meta.shortName}
-                  </button>
-                );
-              })}
             </div>
           </div>
 
@@ -536,7 +668,7 @@ export function FuelComparatorApp({ initialData }: FuelComparatorAppProps) {
           <div className="flex flex-wrap items-end justify-between gap-3 px-0.5">
             <div>
               <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#6B7380]">
-                Red de bocas de expendio
+                Red de bocas de expendio · {locationLabel}
               </p>
               <h2 className="mt-0.5 text-lg font-extrabold tracking-[-0.025em] text-[#0E1013] sm:text-xl">
                 Estaciones y mapa interactivo
@@ -670,20 +802,24 @@ export function FuelComparatorApp({ initialData }: FuelComparatorAppProps) {
           </div>
         </section>
 
-        {/* Minimal Editorial Footer */}
+        {/* Editorial Footer with Llenalo Logo */}
         <footer className="rounded-[22px] border border-black/[0.06] bg-white/80 px-5 py-4 text-xs text-[#6B7380] sm:px-6">
-          <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
-            <div>
-              <strong className="font-semibold text-[#0E1013]">Fuente oficial:</strong>{" "}
-              {data.source.name} ({data.source.resolution}) ·{" "}
-              <a
-                href="https://datos.energia.gob.ar/dataset/precios-en-surtidor"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-semibold text-[#0052A5] underline decoration-[#0052A5]/35 underline-offset-2 hover:decoration-[#0052A5]"
-              >
-                datos.energia.gob.ar
-              </a>
+          <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+            <div className="flex flex-wrap items-center gap-3">
+              <LlenaloLogo size="sm" showWordmark showDomain />
+              <span className="hidden text-black/15 sm:inline">|</span>
+              <div>
+                <strong className="font-semibold text-[#0E1013]">Fuente oficial:</strong>{" "}
+                {data.source.name} ({data.source.resolution}) ·{" "}
+                <a
+                  href="https://datos.energia.gob.ar/dataset/precios-en-surtidor"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-[#0052A5] underline decoration-[#0052A5]/35 underline-offset-2 hover:decoration-[#0052A5]"
+                >
+                  datos.energia.gob.ar
+                </a>
+              </div>
             </div>
             <div className="tabular-nums text-[11px] sm:text-xs">
               {formatNumber(data.source.totalStationsLoaded)} estaciones · Dataset{" "}

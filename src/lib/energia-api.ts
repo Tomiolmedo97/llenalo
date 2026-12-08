@@ -588,7 +588,14 @@ export async function queryFuelComparison(
   // Build per-station other fuel prices respecting the active freshness mode
   const stationPricesByFuel = new Map<string, Partial<Record<FuelId, number>>>();
   const provinceStations = new Map<string, Set<string>>();
+  const provincePrices = new Map<string, number[]>();
   const localitiesInProvince = new Map<string, Set<string>>();
+
+  // Seed all 24 official Argentine jurisdictions so every province is always selectable
+  for (const provKey of Object.keys(PROVINCE_LABELS)) {
+    provinceStations.set(provKey, new Set<string>());
+    provincePrices.set(provKey, []);
+  }
 
   for (const rec of dataset.records) {
     if (rec.schedule !== opts.schedule) continue;
@@ -601,13 +608,20 @@ export async function queryFuelComparison(
     }
     priceMap[rec.fuel] = rec.price;
 
-    if (rec.fuel === opts.fuel) {
+    if (rec.fuel === opts.fuel && activeBrands.has(rec.brand)) {
       let provSet = provinceStations.get(rec.provinceKey);
       if (!provSet) {
         provSet = new Set<string>();
         provinceStations.set(rec.provinceKey, provSet);
       }
       provSet.add(rec.stationId);
+
+      let pArr = provincePrices.get(rec.provinceKey);
+      if (!pArr) {
+        pArr = [];
+        provincePrices.set(rec.provinceKey, pArr);
+      }
+      pArr.push(rec.price);
 
       if (opts.province !== "ALL" && rec.provinceKey === opts.province && rec.locality) {
         let locSet = localitiesInProvince.get(rec.locality);
@@ -805,11 +819,19 @@ export async function queryFuelComparison(
     .slice(0, 350);
 
   const availableProvinces = Array.from(provinceStations.entries())
-    .map(([key, set]) => ({
-      key,
-      label: formatProvinceLabel(key),
-      count: set.size,
-    }))
+    .map(([key, set]) => {
+      const prices = provincePrices.get(key) ?? [];
+      const avgPrice =
+        prices.length > 0
+          ? Math.round((prices.reduce((a, b) => a + b, 0) / prices.length) * 100) / 100
+          : null;
+      return {
+        key,
+        label: formatProvinceLabel(key),
+        count: set.size,
+        avgPrice,
+      };
+    })
     .sort((a, b) => {
       if (a.key === "CAPITAL FEDERAL") return -1;
       if (b.key === "CAPITAL FEDERAL") return 1;

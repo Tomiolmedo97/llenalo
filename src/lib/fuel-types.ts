@@ -214,7 +214,12 @@ export interface ComparisonApiResponse {
     brands: BrandId[];
     query: string;
   };
-  availableProvinces: Array<{ key: string; label: string; count: number }>;
+  availableProvinces: Array<{
+    key: string;
+    label: string;
+    count: number;
+    avgPrice: number | null;
+  }>;
   availableLocalities: Array<{ name: string; count: number }>;
   brandSummaries: BrandSummary[];
   marketStats: {

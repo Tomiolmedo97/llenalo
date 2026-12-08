@@ -4,10 +4,18 @@ import { FuelComparatorApp } from "@/components/FuelComparatorApp";
 
 export const dynamic = "force-dynamic";
 
-export default async function HomePage() {
+interface HomePageProps {
+  searchParams?: Promise<{ provincia?: string }>;
+}
+
+export default async function HomePage({ searchParams }: HomePageProps) {
+  const resolved = searchParams ? await searchParams : {};
+  const rawProv = resolved.provincia?.trim().toUpperCase();
+  const initialProvince = rawProv && rawProv !== "ALL" ? rawProv : "ALL";
+
   const initialData = await queryFuelComparison({
     fuel: "nafta_super",
-    province: "ALL",
+    province: initialProvince,
     locality: "ALL",
     schedule: "Diurno",
     freshness: "90d",
