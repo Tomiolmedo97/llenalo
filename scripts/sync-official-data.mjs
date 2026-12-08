@@ -1,4 +1,4 @@
-import { writeFileSync, mkdirSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 
 const CKAN_PACKAGE_URL =
@@ -169,6 +169,25 @@ async function main() {
   };
 
   const outPath = resolve(process.cwd(), "src/data/official-snapshot.json");
+  const rowsSerialized = JSON.stringify(snapshot.rows);
+
+  if (existsSync(outPath)) {
+    try {
+      const prev = JSON.parse(readFileSync(outPath, "utf8"));
+      if (
+        prev.datasetUpdatedAt === snapshot.datasetUpdatedAt &&
+        JSON.stringify(prev.rows) === rowsSerialized
+      ) {
+        console.log(
+          `No changes detected (${snapshot.rows.length} records, dataset ${snapshot.datasetUpdatedAt}). Skipping write.`
+        );
+        return;
+      }
+    } catch {
+      // overwrite if previous file cannot be parsed
+    }
+  }
+
   mkdirSync(dirname(outPath), { recursive: true });
   writeFileSync(outPath, JSON.stringify(snapshot));
   console.log(`Wrote ${snapshot.rows.length} official records to ${outPath}`);

@@ -197,9 +197,9 @@ async function resolveActiveCsvResource(): Promise<{
   csvUrl: string;
   datasetUpdatedAt: string | null;
 }> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 3000);
   try {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 3500);
     const res = await fetch(CKAN_PACKAGE_URL, {
       signal: controller.signal,
       cache: "no-store",
@@ -250,8 +250,10 @@ async function resolveActiveCsvResource(): Promise<{
       csvUrl: FALLBACK_CSV_URL,
       datasetUpdatedAt: json.result?.metadata_modified ?? null,
     };
-  } catch {
-    return { csvUrl: FALLBACK_CSV_URL, datasetUpdatedAt: null };
+  } catch (err) {
+    clearTimeout(timer);
+    // Fail fast if datos.energia.gob.ar is unreachable from this cloud region
+    throw err;
   }
 }
 
