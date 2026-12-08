@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="16" fill="#0E1013"/>
+  <rect x="1.5" y="1.5" width="61" height="61" rx="14.5" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/>
+  <!-- Minimalist Fuel Dispenser Icon -->
+  <rect x="16" y="17" width="22" height="31" rx="4" stroke="#FFFFFF" stroke-width="3.2"/>
+  <rect x="21" y="22.5" width="12" height="8" rx="1.8" fill="#10B981"/>
+  <path d="M13 48H41" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M38 25H42.5C44.7 25 46.5 26.8 46.5 29V39.5C46.5 41.2 47.8 42.5 49.5 42.5C51.2 42.5 52.5 41.2 52.5 39.5V26.5L47.5 21.5" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Live Pulse Indicator Dot -->
+  <circle cx="50" cy="14" r="5" fill="#10B981"/>
+</svg>

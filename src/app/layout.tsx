@@ -5,6 +5,10 @@ export const metadata: Metadata = {
   title: "NaftaAR · Índice en Tiempo Real de Precios de Combustibles en Argentina",
   description:
     "Compará en tiempo real los precios de nafta súper, premium, gasoil y GNC en estaciones YPF, Shell, Axion y Puma de toda la Argentina con datos oficiales de la Secretaría de Energía.",
+  icons: {
+    icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
+    shortcut: "/icon.svg",
+  },
 };
 
 export const viewport: Viewport = {
