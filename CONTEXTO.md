@@ -20,9 +20,9 @@ Documento de contexto técnico y de producto para continuar el desarrollo de **L
 
 ## 2. Stack tecnológico
 - **Framework:** Next.js `15.5` (App Router) + React `19` + TypeScript
-- **Estilos:** Tailwind CSS v4 (`@tailwindcss/postcss`) con sistema visual inspirado en `testmuai.com` definido en `@theme` (`src/app/globals.css`): lienzo cálido `#F5F4F0`, rieles verticales arquitectónicos `#DDDCD6`, interludios oscuros `#121212`, acento naranja señal `#FF5100` y grillas suizas de `0px`.
-- **Tipografías:** `Manrope` (pesos 300–700, títulos medium con tracking ajustado y UI) + `Space Mono` (precios, telemetría y tablas) cargadas vía Google Fonts `<link>` en `src/app/layout.tsx`.
-- **Mapa:** Leaflet (`leaflet`) cargado dinámicamente en cliente (`ssr: false`) con tiles gratuitos de OpenStreetMap (`https://tile.openstreetmap.org/{z}/{x}/{y}.png`) y `ResizeObserver` para tabs móviles.
+- **Estilos:** Tailwind CSS v4 (`@tailwindcss/postcss`) con sistema visual inspirado en `testmuai.com` definido en `@theme` (`src/app/globals.css`): lienzo cálido `#F5F4F0`, rieles verticales arquitectónicos `#DDDCD6`, interludios oscuros `#121212` / `#1D1D1D` con tokens dedicados de alto contraste WCAG AAA (`--color-ink-on-dark`, `--color-ink-on-dark-secondary`, `--color-ink-on-dark-muted`, `--color-signal-darkmode`, `--color-accent-darkmode`, `--color-obsidian-border`, todos ≥ 7:1 sobre oscuro), acento naranja señal `#FF5100` y grillas suizas de `0px`.
+- **Tipografías:** `Fraunces` (serif editorial variable con optical sizing para títulos `h1`/`h2` y wordmark vía `--font-display`) + `Hanken Grotesk` (grotesca neutra fuera del top 10 para texto corrido y UI vía `--font-sans`) + `Space Mono` (precios, telemetría y tablas vía `--font-mono`), cargadas vía Google Fonts `<link>` en `src/app/layout.tsx`.
+- **Mapa:** Leaflet (`leaflet`) cargado dinámicamente en cliente (`ssr: false`) con tiles gratuitos de OpenStreetMap (`https://tile.openstreetmap.org/{z}/{x}/{y}.png`), `ResizeObserver` para tabs móviles y animaciones de fade/zoom desactivadas (`fadeAnimation: false`, `zoomAnimation: false`, `markerZoomAnimation: false`) para respuesta instantánea sin revelados artificiales.
 - **Íconos y preview:** Set mínimo propio (`src/components/Icons.tsx`, 0 dependencia de Lucide en componentes), logo oficial propio de Llenalo (`public/logos/llenalo-mark.png`, `src/app/icon.png` y `src/app/apple-icon.png`), logos oficiales de las 4 petroleras en `public/logos/` y `og:image` dinámico `1200×630` en `src/app/opengraph-image.tsx`.
 
 ---
@@ -56,6 +56,7 @@ Documento de contexto técnico y de producto para continuar el desarrollo de **L
 .
 ├── .github/workflows/sync-precios.yml   # Cron cada 6h + manual para sincronizar CSV oficial
 ├── public/logos/
+│   ├── llenalo-mark.png                 # Isotipo oficial de Llenalo (PNG transparente recortado)
 │   ├── ypf.svg                          # Logo oficial YPF
 │   ├── shell.svg                        # Logo oficial Shell (con viewBox)
 │   ├── axion.png                        # Logo oficial AXION energy (transparente)
@@ -66,23 +67,26 @@ Documento de contexto técnico y de producto para continuar el desarrollo de **L
 ├── src/
 │   ├── app/
 │   │   ├── api/precios/route.ts         # GET /api/precios (filtros, vigencia, distancia, ordenamiento)
+│   │   ├── apple-icon.png               # Ícono iOS/Apple Touch de Llenalo (180×180)
 │   │   ├── error.tsx                    # Error boundary amigable
-│   │   ├── globals.css                  # Tokens visuales, grid, precision-slider y estilos Leaflet
-│   │   ├── icon.svg                     # Favicon vectorial de Llenalo (PC)
-│   │   ├── layout.tsx                   # Metadata, OpenGraph, fuentes y favicon
+│   │   ├── globals.css                  # Tokens @theme (tipografía + paleta clara/oscura AAA), slider y estilos Leaflet
+│   │   ├── icon.png                     # Favicon oficial de Llenalo (256×256)
+│   │   ├── layout.tsx                   # Metadata, OpenGraph, fuentes (Fraunces, Hanken Grotesk, Space Mono)
+│   │   ├── opengraph-image.tsx          # Tarjeta dinámica 1200×630 para previews en WhatsApp/X
 │   │   └── page.tsx                     # SSR inicial (soporta ?provincia=CORDOBA)
 │   ├── components/
 │   │   ├── BrandComparisonCards.tsx     # 4 tarjetas de ranking por petrolera + medidor mín/prom/máx
 │   │   ├── BrandLogo.tsx                # Contenedor de logos oficiales reales de las 4 marcas
 │   │   ├── FooterFaq.tsx                # Acordeón interactivo de preguntas frecuentes en el footer oscuro
 │   │   ├── FuelComparatorApp.tsx        # App principal: navbar, filtro 24 provincias, comando, lista/mapa
-│   │   ├── HeroSpotlight.tsx            # Hero editorial + tarjeta Obsidian "Mejor promedio hoy"
+│   │   ├── HeroSpotlight.tsx            # Hero editorial + consola elevada "Mejor promedio hoy"
 │   │   ├── HistoricalPriceChart.tsx     # Gráfico SVG interactivo oficial (6M/1A/2A/Todo) por bandera
-│   │   ├── LlenaloLogo.tsx              # Logo vectorial oficial de Llenalo + wordmark
+│   │   ├── Icons.tsx                    # Set mínimo de íconos SVG propios (sin Lucide)
+│   │   ├── LlenaloLogo.tsx              # Logo oficial de Llenalo (PNG) + wordmark Fraunces
 │   │   ├── PaymentSelector.tsx          # Selector "¿Con qué pagás hoy?" (apps, bancos, billeteras y topes)
-│   │   ├── StationMap.tsx               # Mapa Leaflet con dots por marca, pines top-12 y HUD flotante
+│   │   ├── StationMap.tsx               # Mapa Leaflet sin fade/zoom-anim, dots por marca, pines top-12 y HUD flotante
 │   │   ├── StationTable.tsx             # Lista buscable/ordenable de estaciones + links Google Maps
-│   │   ├── TankCalculator.tsx           # Bento de brecha + calculadora de tanque Obsidian sincronizada con promos
+│   │   ├── TankCalculator.tsx           # Interludio oscuro de brecha + calculadora de tanque sincronizada con promos
 │   │   └── TripPlanner.tsx              # Planificador de viaje por rutas argentinas + tip de carga por provincia
 │   ├── data/
 │   │   ├── historical-series.json       # Serie histórica oficial mensual (2023–2026, 647.983 registros)
