@@ -44,7 +44,7 @@ export function LlenaloLogo({
         <div className="flex flex-col leading-none">
           <span
             className={`${wordmarkSize} font-bold tracking-[-0.03em] ${
-              isDark ? "text-surface" : "text-ink"
+              isDark ? "text-ink-on-dark" : "text-ink"
             }`}
           >
             Llenalo
@@ -52,7 +52,7 @@ export function LlenaloLogo({
           {showDomain && (
             <span
               className={`mt-0.5 font-mono text-[10px] ${
-                isDark ? "text-surface/55" : "text-ink-muted"
+                isDark ? "text-ink-on-dark-muted" : "text-ink-muted"
               }`}
             >
               llenalo-ar.vercel.app

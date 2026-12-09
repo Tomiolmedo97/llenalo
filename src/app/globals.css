@@ -15,22 +15,32 @@
   --color-surface-warm: #fbfaf7;
   --color-obsidian: #121212;
   --color-obsidian-raised: #1d1d1d;
-  --color-obsidian-line: rgba(255, 255, 255, 0.14);
+  --color-obsidian-hover: #21211f;
+  --color-obsidian-border: #30302e;
+  --color-obsidian-border-strong: #52524e;
+  --color-obsidian-track: #2b2b29;
+  --color-obsidian-watermark: #262624;
+  --color-obsidian-line: #30302e;
   --color-ink: #121212;
   --color-ink-secondary: #4d4d4d;
   --color-ink-muted: #6a6965;
   --color-ink-faint: #7f7f7e;
+  --color-ink-on-dark: #ffffff;
+  --color-ink-on-dark-secondary: #e6e5e0;
+  --color-ink-on-dark-muted: #c8c7c2;
   --color-line: #dddcd6;
   --color-line-strong: #d3d2cd;
 
   /* Signal orange brand accent + semantic status tokens */
   --color-signal: #ff5100;
   --color-signal-dark: #d94400;
+  --color-signal-darkmode: #ff8c52;
   --color-signal-soft: #fff1e5;
   --color-accent: #116329;
   --color-accent-bright: #1a7f37;
   --color-accent-dark: #0d4f20;
-  --color-accent-darkmode: #6fdd8b;
+  --color-accent-darkmode: #7ce897;
+  --color-accent-darkmode-soft: #173320;
   --color-accent-soft: #dafbe1;
   --color-accent-line: #aceebb;
   --color-cobalt: #1742df;
@@ -100,7 +110,7 @@ input[type="range"].precision-slider {
   width: 100%;
   height: 4px;
   border-radius: 2px;
-  background: rgba(255, 255, 255, 0.2);
+  background: var(--color-obsidian-border-strong);
   outline: none;
 }
 
@@ -111,7 +121,7 @@ input[type="range"].precision-slider::-webkit-slider-thumb {
   height: 16px;
   border-radius: 3px;
   background: var(--color-signal);
-  border: 2px solid #ffffff;
+  border: 2px solid var(--color-ink-on-dark);
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
   cursor: pointer;
 }
@@ -121,7 +131,7 @@ input[type="range"].precision-slider::-moz-range-thumb {
   height: 16px;
   border-radius: 3px;
   background: var(--color-signal);
-  border: 2px solid #ffffff;
+  border: 2px solid var(--color-ink-on-dark);
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
   cursor: pointer;
 }

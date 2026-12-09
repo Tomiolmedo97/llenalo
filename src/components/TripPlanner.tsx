@@ -194,12 +194,12 @@ export function TripPlanner({
               }
               className={`shrink-0 rounded-[4px] border px-3 py-1.5 text-xs font-medium transition-colors ${
                 isActive
-                  ? "border-signal bg-signal text-surface"
+                  ? "border-signal bg-signal text-ink-on-dark"
                   : "border-line bg-surface text-ink-secondary hover:border-obsidian hover:text-ink"
               }`}
             >
               {route.label}{" "}
-              <span className={isActive ? "text-surface/80" : "text-ink-muted"}>
+              <span className={isActive ? "text-ink-on-dark" : "text-ink-muted"}>
                 ({route.roadKm} km)
               </span>
             </button>
@@ -323,12 +323,12 @@ export function TripPlanner({
                     }}
                     className={`rounded-[4px] border px-2.5 py-1.5 text-xs font-medium transition-colors ${
                       active
-                        ? "border-obsidian bg-obsidian text-surface"
+                        ? "border-obsidian bg-obsidian text-ink-on-dark"
                         : "border-line bg-paper text-ink-secondary hover:border-obsidian hover:text-ink"
                     }`}
                   >
                     {v.label}{" "}
-                    <span className={active ? "text-surface/75" : "text-ink-muted"}>
+                    <span className={active ? "text-ink-on-dark-secondary" : "text-ink-muted"}>
                       {v.kmPerLiter} km/L
                     </span>
                   </button>
@@ -433,8 +433,8 @@ export function TripPlanner({
           </div>
 
           {cheapestTrip && tripSpread > 0 && (
-            <div className="mt-3 flex items-center justify-between gap-2 bg-obsidian px-3.5 py-2.5 text-xs text-surface">
-              <span className="text-surface/80">
+            <div className="mt-3 flex items-center justify-between gap-2 bg-obsidian px-3.5 py-2.5 text-xs text-ink-on-dark">
+              <span className="text-ink-on-dark-secondary">
                 Ahorro en este viaje ({BRANDS[cheapestTrip.brand].shortName} vs{" "}
                 {BRANDS[highestTrip!.brand].shortName})
               </span>

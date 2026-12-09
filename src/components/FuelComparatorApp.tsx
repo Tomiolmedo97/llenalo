@@ -269,15 +269,15 @@ export function FuelComparatorApp({ initialData }: FuelComparatorAppProps) {
   return (
     <div className="min-h-screen bg-paper text-ink">
       {/* Top Dark Charcoal Status Bar (inspired by testmuai.com announcement bar) */}
-      <div className="border-b border-white/10 bg-obsidian text-surface">
+      <div className="border-b border-obsidian-border bg-obsidian text-ink-on-dark">
         <div className="mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-2 px-4 py-2 font-mono text-[11px] sm:px-6">
-          <div className="flex items-center gap-2 text-surface/85">
+          <div className="flex items-center gap-2 text-ink-on-dark">
             <span className="h-1.5 w-1.5 rounded-[1px] bg-signal" />
             <span>
               Secretaría de Energía · {formatNumber(data.source.totalStationsLoaded)} estaciones en 24 provincias
             </span>
           </div>
-          <div className="hidden items-center gap-3 text-surface/65 sm:flex tabular-nums">
+          <div className="hidden items-center gap-3 text-ink-on-dark-secondary sm:flex tabular-nums">
             <span suppressHydrationWarning>
               Sync {formatDateTimeAr(data.source.fetchedAt)} · {minsLeft}:{secsLeft}
             </span>
@@ -495,7 +495,7 @@ export function FuelComparatorApp({ initialData }: FuelComparatorAppProps) {
                         }}
                         className={`flex flex-col items-start justify-between p-2.5 text-left transition-colors ${
                           active
-                            ? "bg-obsidian text-surface"
+                            ? "bg-obsidian text-ink-on-dark"
                             : "bg-surface text-ink hover:bg-surface-hover"
                         }`}
                       >
@@ -508,7 +508,7 @@ export function FuelComparatorApp({ initialData }: FuelComparatorAppProps) {
                           </span>
                           <span
                             className={`font-mono text-[10px] ${
-                              active ? "text-surface/65" : "text-ink-muted"
+                              active ? "text-ink-on-dark-secondary" : "text-ink-muted"
                             }`}
                           >
                             {p.count}
@@ -824,28 +824,28 @@ export function FuelComparatorApp({ initialData }: FuelComparatorAppProps) {
       </main>
 
       {/* Signature testmuai #121212 Dark Footer with FAQ & Subtle Architectural Wordmark */}
-      <footer className="border-t border-white/12 bg-obsidian text-surface">
-        <div className="mx-auto max-w-[1280px] border-x border-white/14 px-5 py-12 sm:px-8 lg:px-10">
+      <footer className="border-t border-obsidian-border bg-obsidian text-ink-on-dark">
+        <div className="mx-auto max-w-[1280px] border-x border-obsidian-border px-5 py-12 sm:px-8 lg:px-10">
           <FooterFaq />
 
-          <div className="mt-10 flex flex-col justify-between gap-6 border-b border-white/12 pb-8 md:flex-row md:items-end">
+          <div className="mt-10 flex flex-col justify-between gap-6 border-b border-obsidian-border pb-8 md:flex-row md:items-end">
             <div className="space-y-3">
               <LlenaloLogo size="md" showWordmark showDomain tone="dark" />
-              <p className="max-w-md text-xs leading-relaxed text-surface/65">
+              <p className="max-w-md text-xs leading-relaxed text-ink-on-dark-secondary">
                 Comparador independiente de precios en surtidor en Argentina. Datos oficiales de la{" "}
-                <strong className="font-medium text-surface">
+                <strong className="font-medium text-ink-on-dark">
                   {data.source.name}
                 </strong>{" "}
                 ({data.source.resolution}).
               </p>
             </div>
 
-            <div className="flex flex-col items-start gap-2 font-mono text-xs text-surface/65 md:items-end">
+            <div className="flex flex-col items-start gap-2 font-mono text-xs text-ink-on-dark-secondary md:items-end">
               <a
                 href="https://datos.energia.gob.ar/dataset/precios-en-surtidor"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-surface underline decoration-white/30 underline-offset-4 transition-colors hover:text-signal hover:decoration-signal"
+                className="text-ink-on-dark underline decoration-obsidian-border-strong underline-offset-4 transition-colors hover:text-signal-darkmode hover:decoration-signal-darkmode"
               >
                 datos.energia.gob.ar ↗
               </a>
@@ -862,10 +862,10 @@ export function FuelComparatorApp({ initialData }: FuelComparatorAppProps) {
             className="mt-6 flex items-baseline justify-between overflow-hidden select-none"
             aria-hidden="true"
           >
-            <span className="text-[48px] font-medium leading-none tracking-[-0.045em] text-surface/[0.08] sm:text-[84px] lg:text-[112px]">
+            <span className="text-[48px] font-medium leading-none tracking-[-0.045em] text-obsidian-watermark sm:text-[84px] lg:text-[112px]">
               Llenalo.
             </span>
-            <span className="hidden font-mono text-xs text-surface/40 sm:inline">
+            <span className="hidden font-mono text-xs text-ink-on-dark-muted sm:inline">
               AR · 24 JURISDICCIONES
             </span>
           </div>

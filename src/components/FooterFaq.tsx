@@ -63,20 +63,20 @@ export function FooterFaq() {
   return (
     <div
       id="preguntas-frecuentes"
-      className="grid grid-cols-1 gap-8 border-b border-white/12 pb-10 lg:grid-cols-12 lg:gap-12"
+      className="grid grid-cols-1 gap-8 border-b border-obsidian-border pb-10 lg:grid-cols-12 lg:gap-12"
     >
       {/* Left Intro Column */}
       <div className="lg:col-span-4">
-        <h2 className="text-[26px] font-medium leading-[32px] tracking-[-0.025em] text-surface sm:text-[32px] sm:leading-[38px]">
+        <h2 className="text-[26px] font-medium leading-[32px] tracking-[-0.025em] text-ink-on-dark sm:text-[32px] sm:leading-[38px]">
           Preguntas frecuentes
         </h2>
-        <p className="mt-2.5 text-sm leading-relaxed text-surface/65">
+        <p className="mt-2.5 text-sm leading-relaxed text-ink-on-dark-secondary">
           Cómo obtenemos los precios oficiales, cómo se aplican los descuentos con tope y qué tener en cuenta al comparar estaciones en Argentina.
         </p>
       </div>
 
       {/* Right Swiss Hairline Accordion */}
-      <div className="divide-y divide-white/12 border-y border-white/12 lg:col-span-8">
+      <div className="divide-y divide-obsidian-border border-y border-obsidian-border lg:col-span-8">
         {FAQ_ITEMS.map((item, idx) => {
           const isOpen = openId === item.id;
           const indexLabel = String(idx + 1).padStart(2, "0");
@@ -88,13 +88,13 @@ export function FooterFaq() {
                 onClick={() => toggle(item.id)}
                 aria-expanded={isOpen}
                 aria-controls={`faq-panel-${item.id}`}
-                className="flex w-full items-start justify-between gap-4 py-4 text-left transition-colors hover:bg-white/[0.03]"
+                className="flex w-full items-start justify-between gap-4 py-4 text-left transition-colors hover:bg-obsidian-hover"
               >
                 <div className="flex items-baseline gap-3.5 pr-2">
-                  <span className="shrink-0 font-mono text-[11px] font-bold text-signal">
+                  <span className="shrink-0 font-mono text-[11px] font-bold text-signal-darkmode">
                     {indexLabel}
                   </span>
-                  <span className="text-sm font-medium leading-snug text-surface sm:text-[15px]">
+                  <span className="text-sm font-medium leading-snug text-ink-on-dark sm:text-[15px]">
                     {item.question}
                   </span>
                 </div>
@@ -102,8 +102,8 @@ export function FooterFaq() {
                 <span
                   className={`mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-[3px] border font-mono text-xs font-bold transition-colors ${
                     isOpen
-                      ? "border-signal bg-signal text-surface"
-                      : "border-white/18 text-surface/75"
+                      ? "border-signal bg-signal text-ink-on-dark"
+                      : "border-obsidian-border-strong text-ink-on-dark"
                   }`}
                   aria-hidden="true"
                 >
@@ -114,7 +114,7 @@ export function FooterFaq() {
               {isOpen && (
                 <div
                   id={`faq-panel-${item.id}`}
-                  className="pb-5 pl-8 pr-6 text-xs leading-relaxed text-surface/70 sm:text-[13.5px] sm:leading-6"
+                  className="pb-5 pl-8 pr-6 text-xs leading-relaxed text-ink-on-dark-secondary sm:text-[13.5px] sm:leading-6"
                 >
                   {item.answer}
                 </div>

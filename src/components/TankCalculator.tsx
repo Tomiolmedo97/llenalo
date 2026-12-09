@@ -75,24 +75,24 @@ export function TankCalculator({
     /* Signature testmuai #121212 Dark Technical Interlude */
     <section
       aria-label="Análisis comparativo y calculadora de tanque"
-      className="border-y border-obsidian bg-obsidian text-surface"
+      className="border-y border-obsidian bg-obsidian text-ink-on-dark"
     >
-      <div className="mx-auto max-w-[1280px] border-x border-white/14 px-5 py-12 sm:px-8 lg:px-10 lg:py-16">
+      <div className="mx-auto max-w-[1280px] border-x border-obsidian-border px-5 py-12 sm:px-8 lg:px-10 lg:py-16">
         <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <h2 className="text-[28px] font-medium leading-[34px] tracking-[-0.025em] text-surface sm:text-[38px] sm:leading-[46px]">
+            <h2 className="text-[28px] font-medium leading-[34px] tracking-[-0.025em] text-ink-on-dark sm:text-[38px] sm:leading-[46px]">
               Brecha real y tanque lleno
             </h2>
-            <p className="mt-1.5 text-sm text-surface/65">
+            <p className="mt-1.5 text-sm text-ink-on-dark-secondary">
               {hasPromoActive
                 ? `Simulación en vivo aplicando ${activePromo.label}.`
                 : "Compará cuánto cuesta llenar tu tanque hoy en cada petrolera."}
             </p>
           </div>
 
-          <div className="font-mono text-xs text-surface/70 tabular-nums">
+          <div className="font-mono text-xs text-ink-on-dark-secondary tabular-nums">
             Diferencia máx.{" "}
-            <strong className="text-sm font-bold text-surface">
+            <strong className="text-sm font-bold text-ink-on-dark">
               {formatArs(
                 mostExpensive.evalRes.effectiveUnitPrice -
                   cheapest.evalRes.effectiveUnitPrice
@@ -102,10 +102,10 @@ export function TankCalculator({
           </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-px border border-white/14 bg-white/14 lg:grid-cols-12">
+        <div className="grid grid-cols-1 gap-px border border-obsidian-border bg-obsidian-border lg:grid-cols-12">
           {/* Left Dark Terminal Ledger: Brand Spread */}
           <div className="bg-obsidian p-5 sm:p-6 lg:col-span-7">
-            <div className="divide-y divide-white/12">
+            <div className="divide-y divide-obsidian-border">
               {computed.map(({ item, evalRes }, index) => {
                 const meta = BRANDS[item.brand];
                 const avg = evalRes.effectiveUnitPrice;
@@ -123,19 +123,19 @@ export function TankCalculator({
                   <div key={item.brand} className="py-4 first:pt-0 last:pb-0">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex items-center gap-3">
-                        <span className="font-mono text-[11px] font-bold text-surface/45">
+                        <span className="font-mono text-[11px] font-bold text-ink-on-dark-muted">
                           0{index + 1}
                         </span>
                         <BrandLogo brand={item.brand} size="sm" />
                         <div>
-                          <span className="text-sm font-semibold text-surface">
+                          <span className="text-sm font-semibold text-ink-on-dark">
                             {meta.name}
                           </span>
-                          <span className="ml-1.5 hidden text-xs text-surface/55 sm:inline">
+                          <span className="ml-1.5 hidden text-xs text-ink-on-dark-muted sm:inline">
                             · {meta.productNames[selectedFuel]}
                           </span>
                           {evalRes.applies && (
-                            <span className="ml-2 rounded-[3px] bg-accent-darkmode/15 px-1.5 py-0.5 font-mono text-[10px] font-bold text-accent-darkmode">
+                            <span className="ml-2 rounded-[3px] bg-accent-darkmode-soft px-1.5 py-0.5 font-mono text-[10px] font-bold text-accent-darkmode">
                               -{evalRes.effectiveDiscountPct}%
                             </span>
                           )}
@@ -143,26 +143,28 @@ export function TankCalculator({
                       </div>
 
                       <div className="flex items-baseline gap-3 tabular-nums">
-                        <span className="hidden font-mono text-xs text-surface/60 md:inline">
+                        <span className="hidden font-mono text-xs text-ink-on-dark-muted md:inline">
                           {effectiveAmount} {unit}:{" "}
-                          <strong className="font-bold text-surface">
+                          <strong className="font-bold text-ink-on-dark">
                             {formatArs(evalRes.netTankCost)}
                           </strong>
                         </span>
-                        <span className="font-mono text-base font-bold text-surface">
+                        <span className="font-mono text-base font-bold text-ink-on-dark">
                           {formatArs(avg)}
                         </span>
                       </div>
                     </div>
 
                     <div className="mt-3 flex items-center gap-3">
-                      <div className="h-1.5 flex-1 overflow-hidden bg-white/12">
+                      <div className="h-1.5 flex-1 overflow-hidden bg-obsidian-track">
                         <div
                           className="h-full"
                           style={{
                             width: `${pct}%`,
                             backgroundColor:
-                              index === 0 ? "#6FDD8B" : meta.accent,
+                              index === 0
+                                ? "var(--color-accent-darkmode)"
+                                : meta.accent,
                           }}
                         />
                       </div>
@@ -170,7 +172,7 @@ export function TankCalculator({
                         className={`min-w-[100px] text-right font-mono text-[11px] font-bold tabular-nums ${
                           extraTank <= 0
                             ? "text-accent-darkmode"
-                            : "text-surface/60"
+                            : "text-ink-on-dark-muted"
                         }`}
                       >
                         {extraTank <= 0
@@ -187,11 +189,11 @@ export function TankCalculator({
           {/* Right Dark Interactive Calculator */}
           <div className="flex flex-col justify-between bg-obsidian-raised p-5 sm:p-6 lg:col-span-5">
             <div>
-              <div className="flex items-center justify-between gap-3 border-b border-white/12 pb-4">
-                <span className="text-sm font-semibold text-surface">
+              <div className="flex items-center justify-between gap-3 border-b border-obsidian-border pb-4">
+                <span className="text-sm font-semibold text-ink-on-dark">
                   Capacidad del tanque
                 </span>
-                <span className="rounded-[4px] border border-white/18 bg-obsidian px-2.5 py-1 font-mono text-sm font-bold tabular-nums text-surface">
+                <span className="rounded-[4px] border border-obsidian-border-strong bg-obsidian px-2.5 py-1 font-mono text-sm font-bold tabular-nums text-ink-on-dark">
                   {effectiveAmount} {unit}
                 </span>
               </div>
@@ -215,8 +217,8 @@ export function TankCalculator({
                       onClick={() => onLitersChange(preset.value)}
                       className={`rounded-[4px] border px-2.5 py-1 text-[11px] font-medium transition-colors ${
                         effectiveAmount === preset.value
-                          ? "border-surface bg-surface text-obsidian"
-                          : "border-white/16 bg-transparent text-surface/75 hover:border-white/40 hover:text-surface"
+                          ? "border-ink-on-dark bg-ink-on-dark text-obsidian"
+                          : "border-obsidian-border-strong bg-transparent text-ink-on-dark-secondary hover:border-ink-on-dark hover:text-ink-on-dark"
                       }`}
                     >
                       {preset.label}
@@ -226,7 +228,7 @@ export function TankCalculator({
               </div>
 
               {/* 2x2 Dark Hairline Cost Grid */}
-              <div className="mt-5 grid grid-cols-2 gap-px border border-white/14 bg-white/14">
+              <div className="mt-5 grid grid-cols-2 gap-px border border-obsidian-border bg-obsidian-border">
                 {computed.map(({ item, evalRes }) => {
                   const meta = BRANDS[item.brand];
                   const isBest = item.brand === cheapest.item.brand;
@@ -238,7 +240,7 @@ export function TankCalculator({
                       }`}
                     >
                       <div className="flex items-center justify-between gap-1">
-                        <span className="text-xs font-medium text-surface/80">
+                        <span className="text-xs font-medium text-ink-on-dark-secondary">
                           {meta.shortName}
                         </span>
                         <span
@@ -248,13 +250,13 @@ export function TankCalculator({
                       </div>
                       <p
                         className={`mt-1.5 font-mono text-base font-bold tabular-nums ${
-                          isBest ? "text-accent-darkmode" : "text-surface"
+                          isBest ? "text-accent-darkmode" : "text-ink-on-dark"
                         }`}
                       >
                         {formatArs(evalRes.netTankCost)}
                       </p>
                       {evalRes.applies && (
-                        <p className="mt-0.5 font-mono text-[10px] text-accent-darkmode/85 tabular-nums">
+                        <p className="mt-0.5 font-mono text-[10px] text-accent-darkmode tabular-nums">
                           -{formatArs(evalRes.discountAmount)} promo
                         </p>
                       )}
@@ -265,25 +267,25 @@ export function TankCalculator({
             </div>
 
             {/* High-Contrast Savings Readout (no glow, pure typographic contrast) */}
-            <div className="mt-5 border-t border-white/14 pt-4">
-              <p className="text-xs text-surface/65">
+            <div className="mt-5 border-t border-obsidian-border pt-4">
+              <p className="text-xs text-ink-on-dark-secondary">
                 Ahorro eligiendo{" "}
-                <strong className="font-semibold text-surface">
+                <strong className="font-semibold text-ink-on-dark">
                   {BRANDS[cheapest.item.brand].shortName}
                 </strong>{" "}
                 vs{" "}
-                <strong className="font-semibold text-surface">
+                <strong className="font-semibold text-ink-on-dark">
                   {BRANDS[mostExpensive.item.brand].shortName}
                 </strong>
               </p>
               <div className="mt-1.5 flex items-baseline justify-between gap-3">
                 <p className="font-mono text-2xl font-bold tabular-nums text-accent-darkmode">
                   {formatArs(tankSavings)}
-                  <span className="ml-1.5 font-sans text-xs font-medium text-surface/65">
+                  <span className="ml-1.5 font-sans text-xs font-medium text-ink-on-dark-secondary">
                     por carga
                   </span>
                 </p>
-                <span className="font-mono text-xs text-surface/75 tabular-nums">
+                <span className="font-mono text-xs text-ink-on-dark-secondary tabular-nums">
                   {formatArs(monthlySavings)}/mes · {formatArs(yearlySavings)}/año
                 </span>
               </div>
