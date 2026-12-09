@@ -74,6 +74,7 @@ Documento de contexto técnico y de producto para continuar el desarrollo de **L
 │   ├── components/
 │   │   ├── BrandComparisonCards.tsx     # 4 tarjetas de ranking por petrolera + medidor mín/prom/máx
 │   │   ├── BrandLogo.tsx                # Contenedor de logos oficiales reales de las 4 marcas
+│   │   ├── FooterFaq.tsx                # Acordeón interactivo de preguntas frecuentes en el footer oscuro
 │   │   ├── FuelComparatorApp.tsx        # App principal: navbar, filtro 24 provincias, comando, lista/mapa
 │   │   ├── HeroSpotlight.tsx            # Hero editorial + tarjeta Obsidian "Mejor promedio hoy"
 │   │   ├── HistoricalPriceChart.tsx     # Gráfico SVG interactivo oficial (6M/1A/2A/Todo) por bandera

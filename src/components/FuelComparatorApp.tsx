@@ -30,6 +30,7 @@ import { TankCalculator } from "./TankCalculator";
 import { TripPlanner } from "./TripPlanner";
 import { HistoricalPriceChart } from "./HistoricalPriceChart";
 import { StationTable } from "./StationTable";
+import { FooterFaq } from "./FooterFaq";
 
 const StationMap = dynamic(() => import("./StationMap"), {
   ssr: false,
@@ -822,10 +823,12 @@ export function FuelComparatorApp({ initialData }: FuelComparatorAppProps) {
         </div>
       </main>
 
-      {/* Signature testmuai #121212 Dark Footer with Subtle Architectural Wordmark */}
+      {/* Signature testmuai #121212 Dark Footer with FAQ & Subtle Architectural Wordmark */}
       <footer className="border-t border-white/12 bg-obsidian text-surface">
-        <div className="mx-auto max-w-[1280px] border-x border-white/14 px-5 py-10 sm:px-8 lg:px-10">
-          <div className="flex flex-col justify-between gap-6 border-b border-white/12 pb-8 md:flex-row md:items-end">
+        <div className="mx-auto max-w-[1280px] border-x border-white/14 px-5 py-12 sm:px-8 lg:px-10">
+          <FooterFaq />
+
+          <div className="mt-10 flex flex-col justify-between gap-6 border-b border-white/12 pb-8 md:flex-row md:items-end">
             <div className="space-y-3">
               <LlenaloLogo size="md" showWordmark showDomain tone="dark" />
               <p className="max-w-md text-xs leading-relaxed text-surface/65">
