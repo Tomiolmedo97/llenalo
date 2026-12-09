@@ -291,7 +291,7 @@ export default function StationMap({
   }, [mapReady, selectedStationId, stations]);
 
   return (
-    <div className="panel-surface relative flex h-[540px] flex-col overflow-hidden rounded-md lg:h-[678px]">
+    <div className="panel-surface relative flex h-[540px] flex-col overflow-hidden lg:h-[678px]">
       {/* Crisp flat HUD legend bar */}
       <div className="pointer-events-none absolute inset-x-3 top-3 z-[400] flex flex-wrap items-center justify-between gap-2 pl-11">
         <div className="pointer-events-auto rounded-[4px] border border-line bg-surface/95 px-3 py-1 text-[11px] font-semibold text-ink shadow-[0_1px_4px_rgba(20,22,26,0.1)]">

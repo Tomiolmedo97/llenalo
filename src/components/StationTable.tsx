@@ -35,7 +35,7 @@ export function StationTable({
   const unit = selectedFuel === "gnc" ? "m³" : "L";
 
   return (
-    <div className="panel-surface flex flex-col overflow-hidden rounded-md">
+    <div className="panel-surface flex flex-col overflow-hidden">
       {/* Toolbar (only 2 minimal custom SVG icons total, zero per-row icons) */}
       <div className="flex flex-col gap-2.5 border-b border-line p-3.5 sm:flex-row sm:items-center sm:justify-between sm:p-4">
         <div className="relative flex-1">

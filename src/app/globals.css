@@ -2,35 +2,49 @@
 @import "leaflet/dist/leaflet.css";
 
 @theme {
-  /* Distinctive editorial typography */
-  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
-  --font-sans: "Hanken Grotesk", ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-mono: "Azeret Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  /* Typography inspired by testmuai.com: Manrope + Space Mono */
+  --font-display: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Custom editorial color palette (replaces factory Tailwind colors) */
-  --color-paper: #f4f2ed;
+  /* Warm parchment + charcoal + signal orange palette */
+  --color-paper: #f5f4f0;
   --color-surface: #ffffff;
-  --color-surface-subtle: #efece5;
-  --color-surface-hover: #e7e3da;
-  --color-obsidian: #121417;
-  --color-obsidian-raised: #1c1f24;
-  --color-ink: #14161a;
-  --color-ink-secondary: #4a4e57;
-  --color-ink-muted: #727680;
-  --color-line: #dedad0;
-  --color-line-strong: #c4bfb3;
-  --color-accent: #146c43;
-  --color-accent-dark: #0f5233;
-  --color-accent-soft: #e6f2eb;
-  --color-accent-line: #b6d8c4;
-  --color-danger: #b42318;
-  --color-danger-soft: #fbeae8;
-  --color-warn: #8a5308;
-  --color-warn-soft: #f9f1df;
-  --color-warn-line: #e4cf9f;
-  --color-info: #15538a;
-  --color-info-soft: #e8f1f8;
-  --color-info-line: #b8d2ea;
+  --color-surface-subtle: #eeede7;
+  --color-surface-hover: #e7e6df;
+  --color-surface-warm: #fbfaf7;
+  --color-obsidian: #121212;
+  --color-obsidian-raised: #1d1d1d;
+  --color-obsidian-line: rgba(255, 255, 255, 0.14);
+  --color-ink: #121212;
+  --color-ink-secondary: #4d4d4d;
+  --color-ink-muted: #6a6965;
+  --color-ink-faint: #7f7f7e;
+  --color-line: #dddcd6;
+  --color-line-strong: #d3d2cd;
+
+  /* Signal orange brand accent + semantic status tokens */
+  --color-signal: #ff5100;
+  --color-signal-dark: #d94400;
+  --color-signal-soft: #fff1e5;
+  --color-accent: #116329;
+  --color-accent-bright: #1a7f37;
+  --color-accent-dark: #0d4f20;
+  --color-accent-darkmode: #6fdd8b;
+  --color-accent-soft: #dafbe1;
+  --color-accent-line: #aceebb;
+  --color-cobalt: #1742df;
+  --color-cobalt-soft: #eef2ff;
+  --color-cobalt-line: #d8e1ff;
+  --color-danger: #cf222e;
+  --color-danger-darkmode: #ff8182;
+  --color-danger-soft: #ffebe9;
+  --color-warn: #762c00;
+  --color-warn-soft: #fff1e5;
+  --color-warn-line: #f3c8a2;
+  --color-info: #1742df;
+  --color-info-soft: #eef2ff;
+  --color-info-line: #d8e1ff;
 }
 
 html {
@@ -54,7 +68,7 @@ select {
   font-variant-numeric: tabular-nums;
 }
 
-/* Hide scrollbars cleanly for horizontal rails on mobile */
+/* Hide scrollbars cleanly for touch-friendly horizontal rails */
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
@@ -63,21 +77,30 @@ select {
   display: none;
 }
 
-/* Crisp neutral surface with short, neutral shadow */
+/* Signature testmuai elevated hero console card shadow (warm stone neutral) */
+.console-elevation {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-line);
+  box-shadow:
+    0 32px 64px -24px rgba(83, 76, 66, 0.12),
+    0 12px 28px -10px rgba(83, 75, 66, 0.08),
+    0 2px 6px rgba(18, 18, 18, 0.04);
+}
+
+/* Crisp Swiss ledger cell surface */
 .panel-surface {
   background-color: var(--color-surface);
   border: 1px solid var(--color-line);
-  box-shadow: 0 1px 2px rgba(20, 22, 26, 0.04);
 }
 
-/* Precision neutral slider (no colored glow) */
+/* Precision dark-section range slider with signal-orange thumb */
 input[type="range"].precision-slider {
   -webkit-appearance: none;
   appearance: none;
   width: 100%;
   height: 4px;
   border-radius: 2px;
-  background: rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.2);
   outline: none;
 }
 
@@ -87,8 +110,8 @@ input[type="range"].precision-slider::-webkit-slider-thumb {
   width: 16px;
   height: 16px;
   border-radius: 3px;
-  background: #ffffff;
-  border: 2px solid var(--color-obsidian);
+  background: var(--color-signal);
+  border: 2px solid #ffffff;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
   cursor: pointer;
 }
@@ -97,13 +120,13 @@ input[type="range"].precision-slider::-moz-range-thumb {
   width: 16px;
   height: 16px;
   border-radius: 3px;
-  background: #ffffff;
-  border: 2px solid var(--color-obsidian);
+  background: var(--color-signal);
+  border: 2px solid #ffffff;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
   cursor: pointer;
 }
 
-/* Custom Leaflet price markers (sharp editorial tags) */
+/* Custom Leaflet price markers */
 .nafta-marker-wrapper {
   background: transparent;
   border: none;
@@ -121,7 +144,7 @@ input[type="range"].precision-slider::-moz-range-thumb {
   letter-spacing: -0.02em;
   color: #ffffff;
   white-space: nowrap;
-  box-shadow: 0 2px 6px rgba(20, 22, 26, 0.28);
+  box-shadow: 0 2px 6px rgba(18, 18, 18, 0.28);
   border: 1.5px solid #ffffff;
   cursor: pointer;
 }
@@ -134,7 +157,7 @@ input[type="range"].precision-slider::-moz-range-thumb {
 
 .leaflet-popup-content-wrapper {
   border-radius: 6px !important;
-  box-shadow: 0 4px 16px rgba(20, 22, 26, 0.16) !important;
+  box-shadow: 0 6px 20px rgba(18, 18, 18, 0.16) !important;
   border: 1px solid var(--color-line);
   padding: 0 !important;
 }
@@ -146,7 +169,7 @@ input[type="range"].precision-slider::-moz-range-thumb {
 
 .leaflet-control-zoom {
   border: 1px solid var(--color-line) !important;
-  box-shadow: 0 1px 4px rgba(20, 22, 26, 0.1) !important;
+  box-shadow: 0 1px 4px rgba(18, 18, 18, 0.1) !important;
   border-radius: 4px !important;
   overflow: hidden;
 }

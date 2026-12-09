@@ -56,23 +56,23 @@ export function PaymentSelector({
   return (
     <section
       aria-label="Selector con qué pagás hoy"
-      className="border-t border-line pt-7"
+      className="border-t border-line bg-surface px-5 py-10 sm:px-8 lg:px-10"
     >
-      {/* Header row (no eyebrow, no icon tile) */}
       <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
         <div>
-          <h2 className="font-display text-xl font-bold tracking-[-0.02em] text-ink sm:text-2xl">
+          <h2 className="text-[28px] font-medium leading-[34px] tracking-[-0.025em] text-ink sm:text-[36px] sm:leading-[44px]">
             ¿Con qué pagás hoy?
           </h2>
-          <p className="mt-1 text-xs text-ink-secondary">
+          <p className="mt-1 text-sm text-ink-secondary">
             Aplicá descuentos de apps, bancos y billeteras según el día y su tope de reintegro.
           </p>
         </div>
 
-        {/* Day of Week Selector */}
         <div className="flex flex-wrap items-center gap-2">
-          <span className="text-xs font-semibold text-ink-secondary">Día:</span>
-          <div className="inline-flex items-center rounded-[4px] border border-line bg-surface-subtle p-0.5">
+          <span className="font-mono text-[11px] font-bold uppercase text-ink-muted">
+            Día
+          </span>
+          <div className="inline-flex items-center rounded-[4px] border border-line bg-paper p-0.5">
             {DAY_OPTIONS.map((d) => {
               const active = selectedDay === d.value;
               return (
@@ -80,7 +80,7 @@ export function PaymentSelector({
                   key={d.value}
                   type="button"
                   onClick={() => onSelectDay(d.value)}
-                  className={`rounded-[3px] px-2.5 py-1 text-[11px] font-semibold transition-colors ${
+                  className={`rounded-[3px] px-2.5 py-1 text-[11px] font-medium transition-colors ${
                     active
                       ? "bg-obsidian text-surface"
                       : "text-ink-secondary hover:text-ink"
@@ -94,8 +94,8 @@ export function PaymentSelector({
         </div>
       </div>
 
-      {/* Horizontal scrollable payment method tabs */}
-      <div className="no-scrollbar -mx-1 mt-4 flex items-center gap-1.5 overflow-x-auto px-1 pb-1">
+      {/* Horizontal scrollable payment pills */}
+      <div className="no-scrollbar -mx-1 mt-5 flex items-center gap-1.5 overflow-x-auto px-1 pb-1">
         {PAYMENT_PROMOS.map((promo) => {
           const isSelected = promo.id === selectedPromoId;
           const isDayMatch =
@@ -105,12 +105,12 @@ export function PaymentSelector({
               key={promo.id}
               type="button"
               onClick={() => onSelectPromo(promo.id)}
-              className={`inline-flex shrink-0 items-center gap-1.5 rounded-[4px] border px-3 py-1.5 text-xs font-semibold transition-colors ${
+              className={`inline-flex shrink-0 items-center gap-1.5 rounded-[4px] border px-3 py-1.5 text-xs font-medium transition-colors ${
                 isSelected
                   ? "border-obsidian bg-obsidian text-surface"
                   : isDayMatch && promo.discountPct > 0
-                  ? "border-accent-line bg-accent-soft text-ink hover:bg-surface"
-                  : "border-line bg-surface text-ink-secondary hover:border-line-strong hover:text-ink"
+                  ? "border-accent-line bg-accent-soft text-ink hover:border-obsidian"
+                  : "border-line bg-paper text-ink-secondary hover:border-obsidian hover:text-ink"
               }`}
             >
               <span>{promo.shortLabel}</span>
@@ -118,10 +118,10 @@ export function PaymentSelector({
                 <span
                   className={`rounded-[2px] px-1.5 py-0.5 font-mono text-[10px] font-bold ${
                     isSelected
-                      ? "bg-accent text-surface"
+                      ? "bg-signal text-surface"
                       : isDayMatch
-                      ? "bg-accent/15 text-accent"
-                      : "bg-surface-subtle text-ink-muted"
+                      ? "bg-accent text-surface"
+                      : "bg-surface-hover text-ink-muted"
                   }`}
                 >
                   -{promo.discountPct}%
@@ -132,56 +132,56 @@ export function PaymentSelector({
         })}
       </div>
 
-      {/* Active promo detail + Net Comparison Grid */}
       {selectedPromoId !== "none" && (
-        <div className="panel-surface mt-4 rounded-md p-4">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-3">
+        <div className="mt-5 border border-line bg-paper p-4 sm:p-5">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-3.5">
             <div className="text-xs">
-              <span className="font-bold text-ink">{activePromo.label}</span>
-              <span className="mx-1.5 text-line-strong">·</span>
-              <span className="font-semibold text-accent">
+              <span className="font-semibold text-ink">{activePromo.label}</span>
+              <span className="mx-2 text-line-strong">/</span>
+              <span className="font-mono font-bold text-accent">
                 {activePromo.daysLabel}
               </span>
               {activePromo.capPeriod && (
                 <>
-                  <span className="mx-1.5 text-line-strong">·</span>
+                  <span className="mx-2 text-line-strong">/</span>
                   <span className="text-ink-secondary">
                     {activePromo.capPeriod}
                   </span>
                 </>
               )}
-              <p className="mt-0.5 text-[11px] text-ink-muted">
-                {activePromo.note}
-              </p>
+              <p className="mt-1 text-[11px] text-ink-muted">{activePromo.note}</p>
             </div>
 
             {anyApplies && bestResult && (
-              <div className="rounded-[4px] bg-accent px-3 py-1.5 font-mono text-xs font-bold text-surface tabular-nums">
-                Mejor final: {BRANDS[bestResult.summary.brand].shortName}{" "}
-                {formatArs(bestResult.evalRes.effectiveUnitPrice)}/{unit}
+              <div className="rounded-[4px] bg-obsidian px-3 py-1.5 font-mono text-xs font-bold text-surface tabular-nums">
+                Mejor final:{" "}
+                <span className="text-accent-darkmode">
+                  {BRANDS[bestResult.summary.brand].shortName}{" "}
+                  {formatArs(bestResult.evalRes.effectiveUnitPrice)}/{unit}
+                </span>
               </div>
             )}
           </div>
 
-          <div className="mt-3.5 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-4 grid grid-cols-1 gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
             {evaluated.map(({ summary, evalRes }, idx) => {
               const meta = BRANDS[summary.brand];
               const isWinner = idx === 0 && evalRes.applies;
               return (
                 <div
                   key={summary.brand}
-                  className={`rounded-[4px] border p-3 ${
+                  className={`p-4 ${
                     isWinner
-                      ? "border-accent bg-accent-soft/45"
+                      ? "bg-surface outline-2 -outline-offset-2 outline-obsidian"
                       : evalRes.applies
-                      ? "border-line bg-paper/60"
-                      : "border-line bg-paper/40 opacity-70"
+                      ? "bg-surface"
+                      : "bg-surface/70 opacity-70"
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
                       <BrandLogo brand={summary.brand} size="xs" />
-                      <span className="text-xs font-bold text-ink">
+                      <span className="text-xs font-semibold text-ink">
                         {meta.shortName}
                       </span>
                     </div>
@@ -190,18 +190,18 @@ export function PaymentSelector({
                         -{evalRes.effectiveDiscountPct}%
                       </span>
                     ) : (
-                      <span className="text-[10px] font-medium text-ink-muted">
+                      <span className="text-[10px] text-ink-muted">
                         {evalRes.reasonIfNot ?? "Sin promo"}
                       </span>
                     )}
                   </div>
 
-                  <div className="mt-2.5 flex items-baseline justify-between gap-2 tabular-nums">
+                  <div className="mt-3 flex items-baseline justify-between gap-2 tabular-nums">
                     <div>
                       <span className="font-mono text-lg font-bold text-ink">
                         {formatArs(evalRes.effectiveUnitPrice)}
                       </span>
-                      <span className="ml-0.5 text-[10px] font-medium text-ink-muted">
+                      <span className="ml-0.5 font-mono text-[10px] text-ink-muted">
                         /{unit}
                       </span>
                     </div>
@@ -212,10 +212,10 @@ export function PaymentSelector({
                     )}
                   </div>
 
-                  <div className="mt-1.5 flex items-center justify-between border-t border-line pt-1.5 text-[11px] tabular-nums">
+                  <div className="mt-2 flex items-center justify-between border-t border-line pt-2 text-[11px] tabular-nums">
                     <span className="text-ink-secondary">
                       {liters} {unit}:{" "}
-                      <strong className="font-bold text-ink">
+                      <strong className="font-semibold text-ink">
                         {formatArs(evalRes.netTankCost)}
                       </strong>
                     </span>

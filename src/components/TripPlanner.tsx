@@ -140,24 +140,23 @@ export function TripPlanner({
   return (
     <section
       aria-label="Planificador de viaje"
-      className="border-t border-line pt-7"
+      className="px-5 py-10 sm:px-8 lg:px-10 lg:py-12"
     >
-      {/* Header (no icon tile, no eyebrow) */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h2 className="font-display text-xl font-bold tracking-[-0.02em] text-ink sm:text-2xl">
+          <h2 className="text-[28px] font-medium leading-[34px] tracking-[-0.025em] text-ink sm:text-[36px] sm:leading-[44px]">
             ¿Cuánto me sale el viaje en nafta?
           </h2>
-          <p className="mt-1 text-xs text-ink-secondary">
+          <p className="mt-1 text-sm text-ink-secondary">
             Estimá el costo en ruta según tu consumo y compará entre las 4 petroleras.
           </p>
         </div>
 
-        <div className="inline-flex self-start rounded-[4px] border border-line bg-surface-subtle p-0.5 sm:self-auto">
+        <div className="inline-flex self-start rounded-[4px] border border-line bg-surface p-0.5 sm:self-auto">
           <button
             type="button"
             onClick={() => setRoundTrip(false)}
-            className={`rounded-[3px] px-3 py-1.5 text-xs font-semibold transition-colors ${
+            className={`rounded-[3px] px-3 py-1.5 text-xs font-medium transition-colors ${
               !roundTrip
                 ? "bg-obsidian text-surface"
                 : "text-ink-secondary hover:text-ink"
@@ -168,7 +167,7 @@ export function TripPlanner({
           <button
             type="button"
             onClick={() => setRoundTrip(true)}
-            className={`rounded-[3px] px-3 py-1.5 text-xs font-semibold transition-colors ${
+            className={`rounded-[3px] px-3 py-1.5 text-xs font-medium transition-colors ${
               roundTrip
                 ? "bg-obsidian text-surface"
                 : "text-ink-secondary hover:text-ink"
@@ -180,7 +179,7 @@ export function TripPlanner({
       </div>
 
       {/* Popular Routes Strip */}
-      <div className="no-scrollbar -mx-1 mt-4 flex items-center gap-1.5 overflow-x-auto px-1 pb-1">
+      <div className="no-scrollbar -mx-1 mt-5 flex items-center gap-1.5 overflow-x-auto px-1 pb-1">
         {POPULAR_ROUTES.map((route) => {
           const isActive =
             originId === route.originId &&
@@ -193,10 +192,10 @@ export function TripPlanner({
               onClick={() =>
                 handleSelectPopular(route.originId, route.destId, route.roadKm)
               }
-              className={`shrink-0 rounded-[4px] border px-3 py-1.5 text-xs font-semibold transition-colors ${
+              className={`shrink-0 rounded-[4px] border px-3 py-1.5 text-xs font-medium transition-colors ${
                 isActive
-                  ? "border-accent bg-accent text-surface"
-                  : "border-line bg-surface text-ink-secondary hover:border-line-strong hover:text-ink"
+                  ? "border-signal bg-signal text-surface"
+                  : "border-line bg-surface text-ink-secondary hover:border-obsidian hover:text-ink"
               }`}
             >
               {route.label}{" "}
@@ -208,12 +207,12 @@ export function TripPlanner({
         })}
       </div>
 
-      <div className="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-12">
+      <div className="mt-6 grid grid-cols-1 gap-px border border-line bg-line lg:grid-cols-12">
         {/* Left Controls */}
-        <div className="space-y-4 lg:col-span-6">
+        <div className="space-y-4 bg-surface p-5 sm:p-6 lg:col-span-6">
           <div className="grid grid-cols-1 items-end gap-2.5 sm:grid-cols-[1fr_auto_1fr]">
             <div>
-              <label className="mb-1 block text-xs font-semibold text-ink-secondary">
+              <label className="mb-1 block text-xs font-medium text-ink-secondary">
                 Origen
               </label>
               <div className="relative">
@@ -223,7 +222,7 @@ export function TripPlanner({
                     setOriginId(e.target.value);
                     setCustomKm(null);
                   }}
-                  className="h-9 w-full appearance-none rounded-[4px] border border-line-strong bg-surface pl-3 pr-8 text-xs font-semibold text-ink focus:border-obsidian focus:outline-none"
+                  className="h-9 w-full appearance-none rounded-[4px] border border-line-strong bg-paper pl-3 pr-8 text-xs font-medium text-ink focus:border-obsidian focus:bg-surface focus:outline-none"
                 >
                   {ARGENTINE_CITIES.map((c) => (
                     <option key={c.id} value={c.id}>
@@ -238,7 +237,7 @@ export function TripPlanner({
             <button
               type="button"
               onClick={handleSwap}
-              className="flex h-9 w-9 items-center justify-center self-end rounded-[4px] border border-line-strong bg-surface text-ink-secondary transition-colors hover:bg-surface-subtle hover:text-ink"
+              className="flex h-9 w-9 items-center justify-center self-end rounded-[4px] border border-line-strong bg-surface text-ink-secondary transition-colors hover:border-obsidian hover:bg-surface-hover hover:text-ink"
               title="Invertir origen y destino"
               aria-label="Invertir origen y destino"
             >
@@ -246,7 +245,7 @@ export function TripPlanner({
             </button>
 
             <div>
-              <label className="mb-1 block text-xs font-semibold text-ink-secondary">
+              <label className="mb-1 block text-xs font-medium text-ink-secondary">
                 Destino
               </label>
               <div className="relative">
@@ -256,7 +255,7 @@ export function TripPlanner({
                     setDestId(e.target.value);
                     setCustomKm(null);
                   }}
-                  className="h-9 w-full appearance-none rounded-[4px] border border-line-strong bg-surface pl-3 pr-8 text-xs font-semibold text-ink focus:border-obsidian focus:outline-none"
+                  className="h-9 w-full appearance-none rounded-[4px] border border-line-strong bg-paper pl-3 pr-8 text-xs font-medium text-ink focus:border-obsidian focus:bg-surface focus:outline-none"
                 >
                   {ARGENTINE_CITIES.map((c) => (
                     <option key={c.id} value={c.id}>
@@ -271,7 +270,7 @@ export function TripPlanner({
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="mb-1 block text-xs font-semibold text-ink-secondary">
+              <label className="mb-1 block text-xs font-medium text-ink-secondary">
                 Distancia ida (km)
               </label>
               <input
@@ -284,12 +283,12 @@ export function TripPlanner({
                   const v = Number(e.target.value);
                   setCustomKm(Number.isFinite(v) && v >= 0 ? v : 0);
                 }}
-                className="h-9 w-full rounded-[4px] border border-line-strong bg-surface px-3 font-mono text-sm font-semibold text-ink focus:border-obsidian focus:outline-none"
+                className="h-9 w-full rounded-[4px] border border-line-strong bg-paper px-3 font-mono text-sm font-bold text-ink focus:border-obsidian focus:bg-surface focus:outline-none"
               />
             </div>
 
             <div>
-              <label className="mb-1 block text-xs font-semibold text-ink-secondary">
+              <label className="mb-1 block text-xs font-medium text-ink-secondary">
                 Consumo (km / L)
               </label>
               <input
@@ -302,13 +301,13 @@ export function TripPlanner({
                   const v = Number(e.target.value);
                   if (Number.isFinite(v) && v > 0) setKmPerLiter(v);
                 }}
-                className="h-9 w-full rounded-[4px] border border-line-strong bg-surface px-3 font-mono text-sm font-semibold text-ink focus:border-obsidian focus:outline-none"
+                className="h-9 w-full rounded-[4px] border border-line-strong bg-paper px-3 font-mono text-sm font-bold text-ink focus:border-obsidian focus:bg-surface focus:outline-none"
               />
             </div>
           </div>
 
           <div>
-            <p className="mb-2 text-xs font-semibold text-ink-secondary">
+            <p className="mb-2 text-xs font-medium text-ink-secondary">
               Tipo de vehículo
             </p>
             <div className="flex flex-wrap gap-1.5">
@@ -322,10 +321,10 @@ export function TripPlanner({
                       setKmPerLiter(v.kmPerLiter);
                       setTankSize(v.tankLiters);
                     }}
-                    className={`rounded-[4px] border px-2.5 py-1.5 text-xs font-semibold transition-colors ${
+                    className={`rounded-[4px] border px-2.5 py-1.5 text-xs font-medium transition-colors ${
                       active
                         ? "border-obsidian bg-obsidian text-surface"
-                        : "border-line bg-surface text-ink-secondary hover:border-line-strong hover:text-ink"
+                        : "border-line bg-paper text-ink-secondary hover:border-obsidian hover:text-ink"
                     }`}
                   >
                     {v.label}{" "}
@@ -339,8 +338,8 @@ export function TripPlanner({
           </div>
 
           {routeTip && (
-            <div className="rounded-[4px] border-l-[3px] border-accent bg-accent-soft px-3.5 py-3 text-xs text-ink">
-              <p className="font-bold text-accent-dark">
+            <div className="border-l-2 border-accent bg-accent-soft px-3.5 py-3 text-xs text-ink">
+              <p className="font-semibold text-accent-dark">
                 Tip de ruta: ahorrás cargando en {routeTip.cheaperProvince}
               </p>
               <p className="mt-0.5 leading-relaxed text-ink-secondary">
@@ -350,39 +349,45 @@ export function TripPlanner({
           )}
         </div>
 
-        {/* Right Results Panel */}
-        <div className="panel-surface flex flex-col justify-between rounded-md p-4 sm:p-5 lg:col-span-6">
+        {/* Right Results Ledger */}
+        <div className="flex flex-col justify-between bg-surface-warm p-5 sm:p-6 lg:col-span-6">
           <div>
-            {/* Top KPI Strip */}
             <div className="grid grid-cols-3 divide-x divide-line border-b border-line pb-4">
               <div className="pr-3">
-                <p className="text-[11px] font-medium text-ink-muted">Recorrido</p>
+                <p className="font-mono text-[10px] uppercase text-ink-muted">
+                  Recorrido
+                </p>
                 <p className="mt-1 font-mono text-base font-bold tabular-nums text-ink sm:text-lg">
                   {formatNumber(totalKm)}{" "}
-                  <span className="text-[11px] font-medium text-ink-muted">km</span>
+                  <span className="text-[11px] font-normal text-ink-muted">km</span>
                 </p>
               </div>
 
               <div className="px-3">
-                <p className="text-[11px] font-medium text-ink-muted">Combustible</p>
+                <p className="font-mono text-[10px] uppercase text-ink-muted">
+                  Combustible
+                </p>
                 <p className="mt-1 font-mono text-base font-bold tabular-nums text-ink sm:text-lg">
                   {unitsNeeded.toFixed(1).replace(".", ",")}{" "}
-                  <span className="text-[11px] font-medium text-ink-muted">{unit}</span>
+                  <span className="text-[11px] font-normal text-ink-muted">
+                    {unit}
+                  </span>
                 </p>
               </div>
 
               <div className="pl-3">
-                <p className="text-[11px] font-medium text-ink-muted">Paradas est.</p>
+                <p className="font-mono text-[10px] uppercase text-ink-muted">
+                  Paradas est.
+                </p>
                 <p className="mt-1 font-mono text-base font-bold tabular-nums text-ink sm:text-lg">
                   {refuelStops}{" "}
-                  <span className="text-[11px] font-medium text-ink-muted">
+                  <span className="text-[11px] font-normal text-ink-muted">
                     {refuelStops === 1 ? "carga" : "cargas"}
                   </span>
                 </p>
               </div>
             </div>
 
-            {/* 4-Brand Trip Cost Table */}
             <div className="mt-2 divide-y divide-line">
               {brandTripCosts.map((item, idx) => {
                 const meta = BRANDS[item.brand];
@@ -395,7 +400,9 @@ export function TripPlanner({
                     <div className="flex items-center gap-2.5">
                       <BrandLogo brand={item.brand} size="xs" />
                       <div>
-                        <p className="text-xs font-bold text-ink">{meta.name}</p>
+                        <p className="text-xs font-semibold text-ink">
+                          {meta.name}
+                        </p>
                         <p className="font-mono text-[10px] text-ink-muted tabular-nums">
                           {formatArs(item.unitPrice)}/{unit}
                           {item.appliesPromo
@@ -410,11 +417,11 @@ export function TripPlanner({
                         {formatArs(item.netCost)}
                       </p>
                       {isCheapest ? (
-                        <span className="text-[10px] font-bold text-accent">
-                          Opción más económica
+                        <span className="font-mono text-[10px] font-bold text-accent">
+                          Más económica
                         </span>
                       ) : (
-                        <span className="font-mono text-[10px] font-medium text-ink-muted">
+                        <span className="font-mono text-[10px] text-ink-muted">
                           +{formatArs(item.netCost - (cheapestTrip?.netCost ?? 0))}
                         </span>
                       )}
@@ -426,12 +433,12 @@ export function TripPlanner({
           </div>
 
           {cheapestTrip && tripSpread > 0 && (
-            <div className="mt-3 flex items-center justify-between gap-2 rounded-[4px] bg-obsidian px-3.5 py-2.5 text-xs text-surface">
+            <div className="mt-3 flex items-center justify-between gap-2 bg-obsidian px-3.5 py-2.5 text-xs text-surface">
               <span className="text-surface/80">
                 Ahorro en este viaje ({BRANDS[cheapestTrip.brand].shortName} vs{" "}
                 {BRANDS[highestTrip!.brand].shortName})
               </span>
-              <span className="font-mono text-sm font-bold tabular-nums text-surface">
+              <span className="font-mono text-sm font-bold tabular-nums text-accent-darkmode">
                 {formatArs(tripSpread)}
               </span>
             </div>

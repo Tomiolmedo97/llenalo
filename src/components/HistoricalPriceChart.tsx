@@ -188,20 +188,19 @@ export function HistoricalPriceChart({
   return (
     <section
       aria-label="Evolución histórica oficial de precios"
-      className="panel-surface rounded-md p-5 sm:p-6"
+      className="border-t border-line bg-surface px-5 py-10 sm:px-8 lg:px-10"
     >
-      {/* Header (no icon tile, no eyebrow) */}
-      <div className="flex flex-col gap-3 border-b border-line pb-4 lg:flex-row lg:items-end lg:justify-between">
+      <div className="flex flex-col gap-3 border-b border-line pb-5 lg:flex-row lg:items-end lg:justify-between">
         <div>
-          <h2 className="font-display text-xl font-bold tracking-[-0.02em] text-ink sm:text-2xl">
+          <h2 className="text-[28px] font-medium leading-[34px] tracking-[-0.025em] text-ink sm:text-[36px] sm:leading-[44px]">
             Evolución de {fuelMeta.label} en el tiempo
           </h2>
-          <p className="mt-1 text-xs text-ink-secondary">
+          <p className="mt-1 text-sm text-ink-secondary">
             Serie histórica oficial de la Secretaría de Energía (ene 2023 – nov 2026).
           </p>
         </div>
 
-        <div className="inline-flex self-start rounded-[4px] border border-line bg-surface-subtle p-0.5 lg:self-auto">
+        <div className="inline-flex self-start rounded-[4px] border border-line bg-paper p-0.5 lg:self-auto">
           {(
             [
               { id: "6m", label: "6M" },
@@ -324,8 +323,8 @@ export function HistoricalPriceChart({
         >
           <defs>
             <linearGradient id="hist-area" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#14161A" stopOpacity="0.06" />
-              <stop offset="100%" stopColor="#14161A" stopOpacity="0.0" />
+              <stop offset="0%" stopColor="#121212" stopOpacity="0.06" />
+              <stop offset="100%" stopColor="#121212" stopOpacity="0.0" />
             </linearGradient>
           </defs>
 
@@ -338,7 +337,7 @@ export function HistoricalPriceChart({
                   x2={W - padR}
                   y1={y}
                   y2={y}
-                  stroke="#DEDAD0"
+                  stroke="#DDDCD6"
                   strokeDasharray="3 4"
                 />
                 <text

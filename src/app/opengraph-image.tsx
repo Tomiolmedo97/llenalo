@@ -18,10 +18,10 @@ export default function OpenGraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          backgroundColor: "#F4F2ED",
+          backgroundColor: "#F5F4F0",
           padding: "64px 72px",
           fontFamily: "system-ui, sans-serif",
-          color: "#14161A",
+          color: "#121212",
         }}
       >
         {/* Top brand bar */}
@@ -38,11 +38,11 @@ export default function OpenGraphImage() {
                 width: "56px",
                 height: "56px",
                 borderRadius: "8px",
-                backgroundColor: "#121417",
+                backgroundColor: "#121212",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                color: "#34D399",
+                color: "#FF5100",
                 fontSize: "28px",
                 fontWeight: 800,
               }}
@@ -139,7 +139,7 @@ export default function OpenGraphImage() {
             style={{
               fontSize: "18px",
               fontWeight: 600,
-              color: "#146C43",
+              color: "#FF5100",
             }}
           >
             Datos oficiales · Secretaría de Energía

@@ -20,10 +20,10 @@ Documento de contexto técnico y de producto para continuar el desarrollo de **L
 
 ## 2. Stack tecnológico
 - **Framework:** Next.js `15.5` (App Router) + React `19` + TypeScript
-- **Estilos:** Tailwind CSS v4 (`@tailwindcss/postcss`) + CSS tokens en `src/app/globals.css`
-- **Tipografías:** `Plus Jakarta Sans` (UI), `Instrument Serif` (acento editorial), `JetBrains Mono` (precios tabulares) cargadas vía Google Fonts `<link>` en `src/app/layout.tsx` (evita fallo de `next/font` en entornos sin salida a internet durante build).
+- **Estilos:** Tailwind CSS v4 (`@tailwindcss/postcss`) con sistema visual inspirado en `testmuai.com` definido en `@theme` (`src/app/globals.css`): lienzo cálido `#F5F4F0`, rieles verticales arquitectónicos `#DDDCD6`, interludios oscuros `#121212`, acento naranja señal `#FF5100` y grillas suizas de `0px`.
+- **Tipografías:** `Manrope` (pesos 300–700, títulos medium con tracking ajustado y UI) + `Space Mono` (precios, telemetría y tablas) cargadas vía Google Fonts `<link>` en `src/app/layout.tsx`.
 - **Mapa:** Leaflet (`leaflet`) cargado dinámicamente en cliente (`ssr: false`) con tiles gratuitos de OpenStreetMap (`https://tile.openstreetmap.org/{z}/{x}/{y}.png`) y `ResizeObserver` para tabs móviles.
-- **Íconos:** `lucide-react` + logo propio de Llenalo (`LlenaloLogo.tsx` y `src/app/icon.svg`) + logos oficiales reales de las 4 petroleras en `public/logos/`.
+- **Íconos y preview:** Set mínimo propio (`src/components/Icons.tsx`, 0 dependencia de Lucide en componentes), logo propio de Llenalo (`LlenaloLogo.tsx` y `src/app/icon.svg` con acento `#FF5100`), logos oficiales reales en `public/logos/` y `og:image` dinámico `1200×630` en `src/app/opengraph-image.tsx`.
 
 ---
 
