@@ -39,7 +39,7 @@ export function StationTable({
       {/* Toolbar (only 2 minimal custom SVG icons total, zero per-row icons) */}
       <div className="flex flex-col gap-2.5 border-b border-line p-3.5 sm:flex-row sm:items-center sm:justify-between sm:p-4">
         <div className="relative flex-1">
-          <IconSearch className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-ink-muted" />
+          <IconSearch className="pointer-events-none absolute left-3 inset-y-0 my-auto h-3.5 w-3.5 text-ink-muted" />
           <input
             type="search"
             value={searchQuery}
@@ -65,7 +65,7 @@ export function StationTable({
             <option value="updated">Más recientes</option>
             {hasLocation && <option value="distance">Más cercanas</option>}
           </select>
-          <IconChevronDown className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-ink-muted" />
+          <IconChevronDown className="pointer-events-none absolute right-2.5 inset-y-0 my-auto h-3.5 w-3.5 text-ink-muted" />
         </div>
       </div>
 

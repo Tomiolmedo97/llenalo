@@ -43,9 +43,9 @@ export function HeroSpotlight({
       className="px-5 py-10 sm:px-8 sm:py-14 lg:px-10 lg:py-16"
     >
       <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
-        {/* Left Editorial Column (testmuai two-tone Manrope 500 headline + signal orange CTA) */}
+        {/* Left Editorial Column (Fraunces display headline + signal orange CTA) */}
         <div className="lg:col-span-7">
-          <h1 className="text-[34px] font-medium leading-[40px] tracking-[-0.03em] text-ink sm:text-[46px] sm:leading-[54px] lg:text-[54px] lg:leading-[62px] lg:tracking-[-0.035em]">
+          <h1 className="font-display text-[34px] font-medium leading-[40px] tracking-[-0.025em] text-ink sm:text-[46px] sm:leading-[54px] lg:text-[54px] lg:leading-[60px] lg:tracking-[-0.03em]">
             Compará el surtidor hoy.
             <span className="block text-ink-secondary">
               Precios reales en las 24 provincias.

@@ -67,7 +67,7 @@ export function FooterFaq() {
     >
       {/* Left Intro Column */}
       <div className="lg:col-span-4">
-        <h2 className="text-[26px] font-medium leading-[32px] tracking-[-0.025em] text-ink-on-dark sm:text-[32px] sm:leading-[38px]">
+        <h2 className="font-display text-[26px] font-medium leading-[32px] tracking-[-0.025em] text-ink-on-dark sm:text-[32px] sm:leading-[38px]">
           Preguntas frecuentes
         </h2>
         <p className="mt-2.5 text-sm leading-relaxed text-ink-on-dark-secondary">

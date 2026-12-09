@@ -80,7 +80,7 @@ export function TankCalculator({
       <div className="mx-auto max-w-[1280px] border-x border-obsidian-border px-5 py-12 sm:px-8 lg:px-10 lg:py-16">
         <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <h2 className="text-[28px] font-medium leading-[34px] tracking-[-0.025em] text-ink-on-dark sm:text-[38px] sm:leading-[46px]">
+            <h2 className="font-display text-[28px] font-medium leading-[34px] tracking-[-0.025em] text-ink-on-dark sm:text-[38px] sm:leading-[46px]">
               Brecha real y tanque lleno
             </h2>
             <p className="mt-1.5 text-sm text-ink-on-dark-secondary">

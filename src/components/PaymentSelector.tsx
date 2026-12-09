@@ -60,7 +60,7 @@ export function PaymentSelector({
     >
       <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
         <div>
-          <h2 className="text-[28px] font-medium leading-[34px] tracking-[-0.025em] text-ink sm:text-[36px] sm:leading-[44px]">
+          <h2 className="font-display text-[28px] font-medium leading-[34px] tracking-[-0.025em] text-ink sm:text-[36px] sm:leading-[44px]">
             ¿Con qué pagás hoy?
           </h2>
           <p className="mt-1 text-sm text-ink-secondary">

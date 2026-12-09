@@ -296,7 +296,7 @@ export function FuelComparatorApp({ initialData }: FuelComparatorAppProps) {
           <div className="flex items-center gap-2">
             {/* Quick Province Selector */}
             <div className="relative hidden md:block">
-              <IconPin className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-signal" />
+              <IconPin className="pointer-events-none absolute left-2.5 inset-y-0 my-auto h-3.5 w-3.5 text-signal" />
               <select
                 value={province}
                 onChange={(e) => handleProvinceChange(e.target.value)}
@@ -310,7 +310,7 @@ export function FuelComparatorApp({ initialData }: FuelComparatorAppProps) {
                   </option>
                 ))}
               </select>
-              <IconChevronDown className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-ink-muted" />
+              <IconChevronDown className="pointer-events-none absolute right-2.5 inset-y-0 my-auto h-3.5 w-3.5 text-ink-muted" />
             </div>
 
             <button
@@ -395,7 +395,7 @@ export function FuelComparatorApp({ initialData }: FuelComparatorAppProps) {
                       </option>
                     ))}
                   </select>
-                  <IconChevronDown className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-ink-muted" />
+                  <IconChevronDown className="pointer-events-none absolute right-2.5 inset-y-0 my-auto h-3.5 w-3.5 text-ink-muted" />
                 </div>
 
                 {province !== "ALL" && data.availableLocalities.length > 0 && (
@@ -416,7 +416,7 @@ export function FuelComparatorApp({ initialData }: FuelComparatorAppProps) {
                         </option>
                       ))}
                     </select>
-                    <IconChevronDown className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-ink-muted" />
+                    <IconChevronDown className="pointer-events-none absolute right-2.5 inset-y-0 my-auto h-3.5 w-3.5 text-ink-muted" />
                   </div>
                 )}
 
@@ -595,7 +595,7 @@ export function FuelComparatorApp({ initialData }: FuelComparatorAppProps) {
                     <option value="30d">Vigencia: 30 días</option>
                     <option value="all">Todas (incl. viejas)</option>
                   </select>
-                  <IconChevronDown className="pointer-events-none absolute right-2 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-ink-muted" />
+                  <IconChevronDown className="pointer-events-none absolute right-2 inset-y-0 my-auto h-3.5 w-3.5 text-ink-muted" />
                 </div>
 
                 <div className="inline-flex h-8 items-center rounded-[4px] border border-line bg-paper p-0.5">
@@ -693,7 +693,7 @@ export function FuelComparatorApp({ initialData }: FuelComparatorAppProps) {
           >
             <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
               <div>
-                <h2 className="text-[28px] font-medium leading-[34px] tracking-[-0.025em] text-ink sm:text-[36px] sm:leading-[44px]">
+                <h2 className="font-display text-[28px] font-medium leading-[34px] tracking-[-0.025em] text-ink sm:text-[36px] sm:leading-[44px]">
                   Estaciones y mapa · {locationLabel}
                 </h2>
                 <p className="mt-1 text-sm text-ink-secondary">
@@ -862,7 +862,7 @@ export function FuelComparatorApp({ initialData }: FuelComparatorAppProps) {
             className="mt-6 flex items-baseline justify-between overflow-hidden select-none"
             aria-hidden="true"
           >
-            <span className="text-[48px] font-medium leading-none tracking-[-0.045em] text-obsidian-watermark sm:text-[84px] lg:text-[112px]">
+            <span className="font-display text-[48px] font-medium leading-none tracking-[-0.04em] text-obsidian-watermark sm:text-[84px] lg:text-[112px]">
               Llenalo.
             </span>
             <span className="hidden font-mono text-xs text-ink-on-dark-muted sm:inline">

@@ -43,7 +43,7 @@ export function LlenaloLogo({
       {showWordmark && (
         <div className="flex flex-col leading-none">
           <span
-            className={`${wordmarkSize} font-bold tracking-[-0.03em] ${
+            className={`font-display ${wordmarkSize} font-semibold tracking-[-0.025em] ${
               isDark ? "text-ink-on-dark" : "text-ink"
             }`}
           >

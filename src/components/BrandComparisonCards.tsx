@@ -50,7 +50,7 @@ export function BrandComparisonCards({
     >
       <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h2 className="text-[28px] font-medium leading-[34px] tracking-[-0.025em] text-ink sm:text-[36px] sm:leading-[44px]">
+          <h2 className="font-display text-[28px] font-medium leading-[34px] tracking-[-0.025em] text-ink sm:text-[36px] sm:leading-[44px]">
             Precio promedio en surtidor
           </h2>
           <p className="mt-1 text-sm text-ink-secondary">
@@ -192,7 +192,7 @@ export function BrandComparisonCards({
                           }}
                         />
                         <div
-                          className="absolute top-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 border border-surface"
+                          className="absolute -top-[3px] h-3 w-3 -translate-x-1/2 border border-surface"
                           style={{
                             left: `${avgPos}%`,
                             backgroundColor: meta.accent,

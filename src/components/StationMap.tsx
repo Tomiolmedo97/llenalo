@@ -107,6 +107,9 @@ export default function StationMap({
         zoom: 11,
         zoomControl: true,
         preferCanvas: true,
+        fadeAnimation: false,
+        zoomAnimation: false,
+        markerZoomAnimation: false,
       });
 
       L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
@@ -214,7 +217,7 @@ export default function StationMap({
       const icon = L.divIcon({
         className: "nafta-marker-wrapper",
         html: `<div class="nafta-price-pin ${isSelected ? "is-selected" : ""}" style="background:${meta.accent};">
-          <span style="opacity:0.9;">${meta.shortName}</span>
+          <span>${meta.shortName}</span>
           <span>${escapeHtml(formatArs(st.price))}</span>
         </div>`,
         iconSize: [96, 26],
@@ -245,10 +248,10 @@ export default function StationMap({
     ) {
       prevStationsKeyRef.current = stationsKey;
       if (boundsPoints.length === 1) {
-        map.setView(boundsPoints[0], 14);
+        map.setView(boundsPoints[0], 14, { animate: false });
       } else {
         const bounds = L.latLngBounds(boundsPoints);
-        map.fitBounds(bounds, { padding: [36, 36], maxZoom: 13 });
+        map.fitBounds(bounds, { padding: [36, 36], maxZoom: 13, animate: false });
       }
     }
   }, [mapReady, stations, selectedFuel, selectedStationId, zoomLevel]);
@@ -280,8 +283,8 @@ export default function StationMap({
     const target = stations.find((s) => s.stationId === selectedStationId);
     if (target && target.lat !== null && target.lng !== null) {
       map.invalidateSize();
-      map.flyTo([target.lat, target.lng], Math.max(map.getZoom(), 14), {
-        duration: 0.55,
+      map.setView([target.lat, target.lng], Math.max(map.getZoom(), 14), {
+        animate: false,
       });
       const existingLayer = layerByIdRef.current.get(selectedStationId);
       if (existingLayer && "openPopup" in existingLayer) {

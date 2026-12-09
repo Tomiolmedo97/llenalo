@@ -2,9 +2,9 @@
 @import "leaflet/dist/leaflet.css";
 
 @theme {
-  /* Typography inspired by testmuai.com: Manrope + Space Mono */
-  --font-display: "Manrope", system-ui, -apple-system, sans-serif;
-  --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
+  /* Editorial display serif (Fraunces) + neutral grotesque body (Hanken Grotesk) + tabular mono (Space Mono) */
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Hanken Grotesk", system-ui, -apple-system, sans-serif;
   --font-mono: "Space Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* Warm parchment + charcoal + signal orange palette */
@@ -66,6 +66,12 @@ body {
   background-color: var(--color-paper);
   color: var(--color-ink);
   overflow-x: hidden;
+}
+
+h1,
+h2 {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
 }
 
 select {
