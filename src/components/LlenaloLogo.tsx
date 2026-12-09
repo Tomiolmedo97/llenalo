@@ -110,7 +110,7 @@ export function LlenaloLogo({
           </span>
           {showDomain && (
             <span className="mt-0.5 font-mono text-[10px] font-medium text-[#7A828F]">
-              llenalo.vercel.app
+              llenalo-ar.vercel.app
             </span>
           )}
         </div>

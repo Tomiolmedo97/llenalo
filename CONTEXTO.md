@@ -7,7 +7,7 @@ Documento de contexto técnico y de producto para continuar el desarrollo de **L
 ## 1. Resumen del proyecto
 - **Nombre de la app:** Llenalo
 - **Objetivo:** Aplicación web responsive para comparar precios de combustibles en Argentina entre **YPF, Shell, Axion Energy y Puma Energy**, con filtro por las **24 provincias** y localidades, calculadora de tanque lleno, tabla detallada y mapa interactivo.
-- **Repositorio GitHub:** `https://github.com/Tomiolmedo97/nafta-ar` (rama principal: `main`)
+- **Repositorio GitHub:** `https://github.com/Tomiolmedo97/llenalo` (rama principal: `main`)
 - **Producción en Vercel:**
   - URL principal: `https://llenalo-ar.vercel.app`
   - URL secundaria activa: `https://nafta-ar.vercel.app`
@@ -95,8 +95,8 @@ Documento de contexto técnico y de producto para continuar el desarrollo de **L
 ## 5. Cómo continuar desde otra PC
 
 ```bash
-git clone https://github.com/Tomiolmedo97/nafta-ar.git
-cd nafta-ar
+git clone https://github.com/Tomiolmedo97/llenalo.git
+cd llenalo
 npm install
 npm run dev
 ```
@@ -114,5 +114,5 @@ Abrir `http://localhost:3000`.
 1. **Validar GitHub Actions (`sync-precios.yml`):** ejecutar `Run workflow` en GitHub para verificar si Azure llega a `datos.energia.gob.ar`. Si da timeout, implementar sincronizador desde IP argentina hacia **Vercel Blob**.
 2. **Reportes colaborativos de precios (prioridad alta para cubrir YPF):** agregar base de datos (ej. Neon Postgres o Supabase desde Vercel Marketplace) para que los usuarios puedan cargar/actualizar precios de surtidor en tiempo real en cualquiera de las ~3.300 estaciones del país (especialmente las 1.516 YPF afectadas por la derogación de la Res. 314/2016 y el *micropricing*).
 3. **Descuentos y promociones vigentes:** sumar comparativa de precio final con descuentos de **App YPF, Shell Box, ON Axion, Puma Pris** y bancos/MODO.
-4. **Dominio definitivo:** actualizar `metadataBase` / `openGraph.url` en `src/app/layout.tsx` y `showDomain` en `src/components/LlenaloLogo.tsx` a `llenalo-ar.vercel.app` (o al dominio definitivo `.com.ar` que elijas).
+4. **Dominio definitivo:** actualmente la web corre en `https://llenalo-ar.vercel.app` (si más adelante comprás un dominio propio `.com.ar`, solo hay que vincularlo en Vercel y actualizar `metadataBase`).
 5. **Ajustes visuales pendientes:** pulir el doble ícono de flecha en `<select>` en Windows Chrome y cualquier mejora de UI que quieras sumar en la próxima iteración.

@@ -5,12 +5,12 @@ export const metadata: Metadata = {
   title: "Llenalo · Comparador de Precios de Nafta y Combustibles en Argentina",
   description:
     "Compará precios de nafta súper, premium, gasoil y GNC por provincia en estaciones YPF, Shell, Axion y Puma de toda la Argentina con datos oficiales de la Secretaría de Energía.",
-  metadataBase: new URL("https://llenalo.vercel.app"),
+  metadataBase: new URL("https://llenalo-ar.vercel.app"),
   openGraph: {
     title: "Llenalo · Precios de Nafta en Argentina por Provincia",
     description:
       "Compará en un vistazo los precios oficiales de YPF, Shell, Axion y Puma en las 24 provincias de Argentina y calculá cuánto ahorrás al llenar el tanque.",
-    url: "https://llenalo.vercel.app",
+    url: "https://llenalo-ar.vercel.app",
     siteName: "Llenalo",
     locale: "es_AR",
     type: "website",

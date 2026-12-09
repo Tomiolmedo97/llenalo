@@ -1,6 +1,6 @@
 # Llenalo — Comparador de Precios de Combustibles en Argentina
 
-Aplicación web (`https://llenalo.vercel.app`) para comparar precios de combustibles por provincia en estaciones de servicio **YPF, Shell, Axion Energy y Puma Energy** en toda la Argentina.
+Aplicación web (`https://llenalo-ar.vercel.app`) para comparar precios de combustibles por provincia en estaciones de servicio **YPF, Shell, Axion Energy y Puma Energy** en toda la Argentina.
 
 ## Fuente oficial de datos
 Los precios provienen del portal de datos abiertos de la **Secretaría de Energía de la Nación** ([Precios en Surtidor — Resolución 314/2016](https://datos.energia.gob.ar/dataset/precios-en-surtidor)), filtrando automáticamente declaraciones históricas vencidas para mostrar precios reales vigentes.
