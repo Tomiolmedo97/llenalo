@@ -1,7 +1,6 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { LineChart, TrendingUp } from "lucide-react";
 import { BRAND_ORDER, BRANDS, BrandId, FUELS, FuelId } from "@/lib/fuel-types";
 import { formatArs } from "@/lib/format";
 import historicalRaw from "@/data/historical-series.json";
@@ -82,7 +81,6 @@ export function HistoricalPriceChart({
     });
   };
 
-  // Compute KPI metrics from the selected series
   const kpis = useMemo(() => {
     if (series.length < 2) {
       return {
@@ -119,17 +117,15 @@ export function HistoricalPriceChart({
     return null;
   }
 
-  // SVG chart geometry
   const W = 900;
   const H = 310;
-  const padL = 64;
+  const padL = 68;
   const padR = 22;
   const padT = 20;
   const padB = 38;
   const plotW = W - padL - padR;
   const plotH = H - padT - padB;
 
-  // Y scale across visible brands + avg
   const allVals: number[] = [];
   for (const pt of series) {
     for (const b of visibleBrands) {
@@ -146,14 +142,15 @@ export function HistoricalPriceChart({
   const ySpan = Math.max(yMax - yMin, 1);
 
   const xFor = (i: number) =>
-    series.length > 1 ? padL + (i / (series.length - 1)) * plotW : padL + plotW / 2;
+    series.length > 1
+      ? padL + (i / (series.length - 1)) * plotW
+      : padL + plotW / 2;
   const yFor = (val: number) => padT + (1 - (val - yMin) / ySpan) * plotH;
 
   const yTicks = [0, 0.25, 0.5, 0.75, 1].map((t) =>
     Math.round(yMin + t * ySpan)
   );
 
-  // Build polyline path for a brand (skipping null gaps cleanly)
   const buildPath = (brand: BrandId) => {
     let d = "";
     let penDown = false;
@@ -171,7 +168,6 @@ export function HistoricalPriceChart({
     return d.trim();
   };
 
-  // Market average subtle area fill
   const avgPoints = series
     .map((pt, idx) =>
       typeof pt.avg === "number" ? { x: xFor(idx), y: yFor(pt.avg) } : null
@@ -187,89 +183,78 @@ export function HistoricalPriceChart({
 
   const activeIndex = hoverIdx !== null ? hoverIdx : series.length - 1;
   const activePoint = series[activeIndex];
-
-  // X axis labels (~6 labels evenly spaced)
   const xStep = Math.max(1, Math.ceil(series.length / 7));
 
   return (
     <section
       aria-label="Evolución histórica oficial de precios"
-      className="surface-card rounded-[24px] p-5 sm:p-6"
+      className="panel-surface rounded-md p-5 sm:p-6"
     >
-      {/* Header */}
-      <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-        <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F3F3EF] text-[#0E1013]">
-            <LineChart className="h-5 w-5" />
-          </div>
-          <div>
-            <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#7A828F]">
-              Dataset histórico oficial · Secretaría de Energía
-            </p>
-            <h2 className="text-base font-extrabold tracking-[-0.02em] text-[#0E1013] sm:text-lg">
-              Evolución de {fuelMeta.label} en el tiempo
-            </h2>
-          </div>
+      {/* Header (no icon tile, no eyebrow) */}
+      <div className="flex flex-col gap-3 border-b border-line pb-4 lg:flex-row lg:items-end lg:justify-between">
+        <div>
+          <h2 className="font-display text-xl font-bold tracking-[-0.02em] text-ink sm:text-2xl">
+            Evolución de {fuelMeta.label} en el tiempo
+          </h2>
+          <p className="mt-1 text-xs text-ink-secondary">
+            Serie histórica oficial de la Secretaría de Energía (ene 2023 – nov 2026).
+          </p>
         </div>
 
-        {/* Range Switcher */}
-        <div className="flex flex-wrap items-center gap-2">
-          <div className="inline-flex items-center rounded-full bg-[#F3F3EF] p-1">
-            {(
-              [
-                { id: "6m", label: "6M" },
-                { id: "12m", label: "1A" },
-                { id: "24m", label: "2A" },
-                { id: "all", label: "Todo" },
-              ] as Array<{ id: RangeKey; label: string }>
-            ).map((r) => (
-              <button
-                key={r.id}
-                type="button"
-                onClick={() => {
-                  setRange(r.id);
-                  setHoverIdx(null);
-                }}
-                className={`rounded-full px-3 py-1 text-xs font-bold transition ${
-                  range === r.id
-                    ? "bg-[#0E1013] text-white shadow-2xs"
-                    : "text-[#575F6B] hover:text-[#0E1013]"
-                }`}
-              >
-                {r.label}
-              </button>
-            ))}
-          </div>
+        <div className="inline-flex self-start rounded-[4px] border border-line bg-surface-subtle p-0.5 lg:self-auto">
+          {(
+            [
+              { id: "6m", label: "6M" },
+              { id: "12m", label: "1A" },
+              { id: "24m", label: "2A" },
+              { id: "all", label: "Todo" },
+            ] as Array<{ id: RangeKey; label: string }>
+          ).map((r) => (
+            <button
+              key={r.id}
+              type="button"
+              onClick={() => {
+                setRange(r.id);
+                setHoverIdx(null);
+              }}
+              className={`rounded-[3px] px-3 py-1 text-xs font-semibold transition-colors ${
+                range === r.id
+                  ? "bg-obsidian text-surface"
+                  : "text-ink-secondary hover:text-ink"
+              }`}
+            >
+              {r.label}
+            </button>
+          ))}
         </div>
       </div>
 
-      {/* KPI Strip + Brand Line Toggles */}
+      {/* KPI Row + Brand Toggles */}
       <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex flex-wrap items-center gap-2.5 text-xs">
-          <div className="rounded-xl bg-[#F8F8F5] px-3 py-2 ring-1 ring-black/[0.05]">
-            <span className="block text-[10px] font-bold uppercase tracking-wider text-[#7A828F]">
+        <div className="flex flex-wrap items-center gap-5 text-xs">
+          <div>
+            <span className="block text-[11px] font-medium text-ink-muted">
               Mes {formatMonthLabel(activePoint.month)}
             </span>
-            <p className="mt-0.5 font-mono text-sm font-extrabold tabular-nums text-[#0E1013]">
+            <p className="mt-0.5 font-mono text-sm font-bold tabular-nums text-ink">
               {formatArs(activePoint.avg)}/{unit}
             </p>
           </div>
 
           {kpis.periodDeltaPct !== null && (
-            <div className="rounded-xl bg-[#F8F8F5] px-3 py-2 ring-1 ring-black/[0.05]">
-              <span className="block text-[10px] font-bold uppercase tracking-wider text-[#7A828F]">
+            <div className="border-l border-line pl-5">
+              <span className="block text-[11px] font-medium text-ink-muted">
                 Variación en el período
               </span>
               <p
-                className={`mt-0.5 inline-flex items-center gap-1 font-mono text-sm font-extrabold tabular-nums ${
-                  kpis.periodDeltaPct >= 0 ? "text-rose-600" : "text-emerald-700"
+                className={`mt-0.5 font-mono text-sm font-bold tabular-nums ${
+                  kpis.periodDeltaPct >= 0 ? "text-danger" : "text-accent"
                 }`}
               >
-                <TrendingUp className="h-3.5 w-3.5" />
-                {kpis.periodDeltaPct >= 0 ? "+" : ""}
+                {kpis.periodDeltaPct >= 0 ? "↑ +" : "↓ "}
                 {kpis.periodDeltaPct.toFixed(1).replace(".", ",")}%
                 {kpis.periodDeltaArs !== null && (
-                  <span className="text-[11px] font-semibold text-[#6B7380]">
+                  <span className="ml-1.5 text-[11px] font-medium text-ink-secondary">
                     ({kpis.periodDeltaArs >= 0 ? "+" : ""}
                     {formatArs(kpis.periodDeltaArs)})
                   </span>
@@ -279,13 +264,13 @@ export function HistoricalPriceChart({
           )}
 
           {kpis.momDeltaPct !== null && (
-            <div className="hidden rounded-xl bg-[#F8F8F5] px-3 py-2 ring-1 ring-black/[0.05] sm:block">
-              <span className="block text-[10px] font-bold uppercase tracking-wider text-[#7A828F]">
+            <div className="hidden border-l border-line pl-5 sm:block">
+              <span className="block text-[11px] font-medium text-ink-muted">
                 Último mes
               </span>
               <p
-                className={`mt-0.5 font-mono text-sm font-extrabold tabular-nums ${
-                  kpis.momDeltaPct >= 0 ? "text-rose-600" : "text-emerald-700"
+                className={`mt-0.5 font-mono text-sm font-bold tabular-nums ${
+                  kpis.momDeltaPct >= 0 ? "text-danger" : "text-accent"
                 }`}
               >
                 {kpis.momDeltaPct >= 0 ? "+" : ""}
@@ -295,7 +280,7 @@ export function HistoricalPriceChart({
           )}
         </div>
 
-        {/* Brand series visibility toggles */}
+        {/* Brand toggles */}
         <div className="flex flex-wrap items-center gap-1.5">
           {BRAND_ORDER.map((b) => {
             const meta = BRANDS[b];
@@ -306,19 +291,19 @@ export function HistoricalPriceChart({
                 key={b}
                 type="button"
                 onClick={() => toggleBrand(b)}
-                className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-bold transition ${
+                className={`inline-flex items-center gap-1.5 rounded-[4px] border px-2.5 py-1 text-[11px] font-semibold transition-colors ${
                   active
-                    ? "border-black/[0.1] bg-white text-[#0E1013] shadow-2xs"
-                    : "border-transparent bg-[#F4F4F0] text-[#9098A5] opacity-60 hover:opacity-90"
+                    ? "border-line-strong bg-surface text-ink"
+                    : "border-transparent bg-surface-subtle text-ink-muted opacity-60 hover:opacity-90"
                 }`}
               >
                 <span
-                  className="h-2.5 w-2.5 rounded-full"
+                  className="h-2 w-2 rounded-[1px]"
                   style={{ backgroundColor: meta.accent }}
                 />
                 <span>{meta.shortName}</span>
                 {val !== null && (
-                  <span className="font-mono text-[10px] font-extrabold tabular-nums text-[#575F6B]">
+                  <span className="font-mono text-[10px] font-bold tabular-nums text-ink-secondary">
                     {formatArs(val)}
                   </span>
                 )}
@@ -328,7 +313,7 @@ export function HistoricalPriceChart({
         </div>
       </div>
 
-      {/* Interactive Responsive SVG Chart */}
+      {/* Interactive SVG Chart */}
       <div className="relative mt-4 w-full overflow-x-auto">
         <svg
           viewBox={`0 0 ${W} ${H}`}
@@ -339,12 +324,11 @@ export function HistoricalPriceChart({
         >
           <defs>
             <linearGradient id="hist-area" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#0E1013" stopOpacity="0.08" />
-              <stop offset="100%" stopColor="#0E1013" stopOpacity="0.0" />
+              <stop offset="0%" stopColor="#14161A" stopOpacity="0.06" />
+              <stop offset="100%" stopColor="#14161A" stopOpacity="0.0" />
             </linearGradient>
           </defs>
 
-          {/* Horizontal grid lines & Y labels */}
           {yTicks.map((tick) => {
             const y = yFor(tick);
             return (
@@ -354,14 +338,14 @@ export function HistoricalPriceChart({
                   x2={W - padR}
                   y1={y}
                   y2={y}
-                  stroke="rgba(14,16,19,0.07)"
+                  stroke="#DEDAD0"
                   strokeDasharray="3 4"
                 />
                 <text
                   x={padL - 10}
                   y={y + 4}
                   textAnchor="end"
-                  className="fill-[#7A828F] font-mono text-[10px] font-semibold"
+                  className="fill-ink-muted font-mono text-[10px] font-medium"
                 >
                   {formatArs(tick)}
                 </text>
@@ -369,10 +353,8 @@ export function HistoricalPriceChart({
             );
           })}
 
-          {/* Subtle market average fill */}
           {avgAreaPath && <path d={avgAreaPath} fill="url(#hist-area)" />}
 
-          {/* Brand lines */}
           {visibleBrands.map((b) => {
             const d = buildPath(b);
             if (!d) return null;
@@ -382,21 +364,21 @@ export function HistoricalPriceChart({
                 d={d}
                 fill="none"
                 stroke={BRANDS[b].accent}
-                strokeWidth="2.6"
+                strokeWidth="2.4"
                 strokeLinecap="round"
                 strokeLinejoin="round"
               />
             );
           })}
 
-          {/* Active vertical crosshair + dots */}
           <line
             x1={xFor(activeIndex)}
             x2={xFor(activeIndex)}
             y1={padT}
             y2={padT + plotH}
-            stroke="rgba(14,16,19,0.22)"
-            strokeWidth="1.2"
+            stroke="#14161A"
+            strokeOpacity="0.24"
+            strokeWidth="1"
             strokeDasharray="3 3"
           />
 
@@ -408,15 +390,14 @@ export function HistoricalPriceChart({
                 key={`dot-${b}`}
                 cx={xFor(activeIndex)}
                 cy={yFor(v)}
-                r="5"
+                r="4.5"
                 fill={BRANDS[b].accent}
                 stroke="#ffffff"
-                strokeWidth="2.2"
+                strokeWidth="2"
               />
             );
           })}
 
-          {/* X axis month labels */}
           {series.map((pt, idx) => {
             const show =
               idx === 0 || idx === series.length - 1 || idx % xStep === 0;
@@ -427,14 +408,13 @@ export function HistoricalPriceChart({
                 x={xFor(idx)}
                 y={H - 12}
                 textAnchor="middle"
-                className="fill-[#7A828F] font-mono text-[10px] font-semibold"
+                className="fill-ink-muted font-mono text-[10px] font-medium"
               >
                 {formatMonthLabel(pt.month)}
               </text>
             );
           })}
 
-          {/* Invisible interactive hit columns for smooth hover */}
           {series.map((pt, idx) => {
             const colW = plotW / Math.max(series.length - 1, 1);
             return (
@@ -454,8 +434,8 @@ export function HistoricalPriceChart({
         </svg>
       </div>
 
-      <p className="mt-2 text-[11px] text-[#7A828F]">
-        Fuente: {dataset.source} · Promedio mensual ponderado por declaraciones vigentes en horario diurno (pasá el cursor o tocá cualquier mes para ver el detalle por bandera).
+      <p className="mt-2 text-[11px] text-ink-muted">
+        Fuente: {dataset.source} · Promedio mensual ponderado en horario diurno (pasá el cursor o tocá cualquier mes para ver el detalle por bandera).
       </p>
     </section>
   );

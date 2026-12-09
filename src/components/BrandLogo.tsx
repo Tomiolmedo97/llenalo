@@ -9,31 +9,27 @@ interface BrandLogoProps {
 
 const LOGO_ASSETS: Record<
   BrandId,
-  { src: string; alt: string; padding: string; imgClass: string }
+  { src: string; alt: string; padding: string }
 > = {
   YPF: {
     src: "/logos/ypf.svg",
     alt: "YPF",
-    padding: "px-2 py-1.5",
-    imgClass: "max-h-full max-w-full object-contain",
+    padding: "px-2 py-1",
   },
   SHELL: {
     src: "/logos/shell.svg",
     alt: "Shell",
-    padding: "p-1.5",
-    imgClass: "max-h-full max-w-full object-contain",
+    padding: "p-1",
   },
   AXION: {
     src: "/logos/axion.png",
     alt: "Axion Energy",
     padding: "px-1.5 py-1",
-    imgClass: "max-h-full max-w-full object-contain",
   },
   PUMA: {
     src: "/logos/puma.svg",
     alt: "Puma Energy",
-    padding: "px-1.5 py-1.5",
-    imgClass: "max-h-full max-w-full object-contain",
+    padding: "px-1.5 py-1",
   },
 };
 
@@ -42,23 +38,23 @@ export function BrandLogo({ brand, size = "md" }: BrandLogoProps) {
 
   const containerDims =
     size === "xs"
-      ? "h-7 w-11 rounded-lg"
+      ? "h-6 w-11 rounded-[3px]"
       : size === "sm"
-      ? "h-8 w-14 rounded-[10px]"
+      ? "h-7 w-13 rounded-[4px]"
       : size === "lg"
-      ? "h-12 w-[72px] rounded-2xl"
-      : "h-10 w-16 rounded-xl";
+      ? "h-11 w-[70px] rounded-[4px]"
+      : "h-9 w-15 rounded-[4px]";
 
   return (
     <div
-      className={`${containerDims} ${asset.padding} inline-flex shrink-0 items-center justify-center overflow-hidden bg-white ring-1 ring-inset ring-black/[0.08] shadow-[0_1px_3px_rgba(14,16,19,0.07)]`}
+      className={`${containerDims} ${asset.padding} inline-flex shrink-0 items-center justify-center overflow-hidden border border-line bg-surface`}
       aria-label={asset.alt}
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={asset.src}
         alt={asset.alt}
-        className={asset.imgClass}
+        className="max-h-full max-w-full object-contain"
         loading="eager"
         decoding="async"
       />

@@ -1,6 +1,5 @@
 "use client";
 
-import { BarChart3, Calculator, PiggyBank } from "lucide-react";
 import { BRANDS, BrandSummary, FuelId } from "@/lib/fuel-types";
 import { DayOfWeek, PromoRule, evaluatePromoForBrand } from "@/lib/promos";
 import { formatArs } from "@/lib/format";
@@ -45,7 +44,6 @@ export function TankCalculator({
   const unit = isGnc ? "m³" : "L";
   const presets = isGnc ? GNC_PRESETS : LIQUID_PRESETS;
 
-  // Evaluate each brand with active payment promo so tank calculator reflects real final price
   const computed = validSummaries
     .map((item) => {
       const evalRes = evaluatePromoForBrand({
@@ -78,41 +76,36 @@ export function TankCalculator({
       className="grid grid-cols-1 gap-5 lg:grid-cols-12"
       aria-label="Análisis comparativo y calculadora de tanque"
     >
-      {/* Left Bento Panel: Visual Brand Spread */}
-      <div className="surface-card flex flex-col justify-between rounded-[24px] p-5 sm:p-6 lg:col-span-7">
+      {/* Left Panel: Visual Brand Spread (no icon tile, no eyebrow) */}
+      <div className="panel-surface flex flex-col justify-between rounded-md p-5 sm:p-6 lg:col-span-7">
         <div>
-          <div className="flex flex-wrap items-start justify-between gap-3">
-            <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F3F3EF] text-[#0E1013]">
-                <BarChart3 className="h-4 w-4" />
-              </div>
-              <div>
-                <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#7A828F]">
-                  {hasPromoActive
-                    ? `Dispersión final · ${activePromo.shortLabel}`
-                    : "Dispersión de pizarra"}
+          <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-line pb-4">
+            <div>
+              <h2 className="font-display text-xl font-bold tracking-[-0.02em] text-ink">
+                Brecha real entre petroleras
+              </h2>
+              {hasPromoActive && (
+                <p className="mt-0.5 text-xs text-accent font-medium">
+                  Calculado con {activePromo.shortLabel}
                 </p>
-                <h2 className="text-base font-extrabold tracking-[-0.02em] text-[#0E1013] sm:text-lg">
-                  Brecha real entre petroleras
-                </h2>
-              </div>
+              )}
             </div>
 
-            <div className="rounded-2xl bg-[#F6F6F2] px-3.5 py-2 text-right">
-              <p className="text-[10px] font-bold uppercase tracking-wider text-[#7A828F]">
-                Diferencia máx.
-              </p>
-              <p className="font-mono text-sm font-extrabold tabular-nums text-[#0E1013]">
+            <div className="text-right">
+              <span className="text-[11px] font-medium text-ink-muted">
+                Diferencia máx.{" "}
+              </span>
+              <span className="font-mono text-sm font-bold tabular-nums text-ink">
                 {formatArs(
                   mostExpensive.evalRes.effectiveUnitPrice -
                     cheapest.evalRes.effectiveUnitPrice
                 )}{" "}
                 / {unit}
-              </p>
+              </span>
             </div>
           </div>
 
-          <div className="mt-6 space-y-4">
+          <div className="mt-4 divide-y divide-line">
             {computed.map(({ item, evalRes }, index) => {
               const meta = BRANDS[item.brand];
               const avg = evalRes.effectiveUnitPrice;
@@ -124,25 +117,22 @@ export function TankCalculator({
               const extraTank = evalRes.netTankCost - cheapest.evalRes.netTankCost;
 
               return (
-                <div
-                  key={item.brand}
-                  className="rounded-2xl border border-black/[0.04] bg-[#FAFAF8] p-3.5 transition hover:border-black/[0.09] hover:bg-white"
-                >
+                <div key={item.brand} className="py-3.5 first:pt-1 last:pb-0">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-2.5">
-                      <span className="font-mono text-[11px] font-bold text-[#9098A5]">
+                      <span className="font-mono text-[11px] font-bold text-ink-muted">
                         0{index + 1}
                       </span>
                       <BrandLogo brand={item.brand} size="sm" />
                       <div>
-                        <span className="text-sm font-bold text-[#0E1013]">
+                        <span className="text-sm font-bold text-ink">
                           {meta.name}
                         </span>
-                        <span className="ml-1.5 hidden text-xs text-[#7A828F] sm:inline">
+                        <span className="ml-1.5 hidden text-xs text-ink-muted sm:inline">
                           · {meta.productNames[selectedFuel]}
                         </span>
                         {evalRes.applies && (
-                          <span className="ml-1.5 rounded-full bg-emerald-500/12 px-1.5 py-0.5 font-mono text-[10px] font-bold text-emerald-700">
+                          <span className="ml-1.5 rounded-[2px] bg-accent-soft px-1.5 py-0.5 font-mono text-[10px] font-bold text-accent">
                             -{evalRes.effectiveDiscountPct}%
                           </span>
                         )}
@@ -150,22 +140,22 @@ export function TankCalculator({
                     </div>
 
                     <div className="flex items-baseline gap-3 tabular-nums">
-                      <span className="hidden text-xs text-[#6B7380] md:inline">
+                      <span className="hidden text-xs text-ink-secondary md:inline">
                         {effectiveAmount} {unit}:{" "}
-                        <strong className="font-semibold text-[#0E1013]">
+                        <strong className="font-semibold text-ink">
                           {formatArs(evalRes.netTankCost)}
                         </strong>
                       </span>
-                      <span className="font-mono text-base font-extrabold text-[#0E1013]">
+                      <span className="font-mono text-base font-bold text-ink">
                         {formatArs(avg)}
                       </span>
                     </div>
                   </div>
 
                   <div className="mt-2.5 flex items-center gap-3">
-                    <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-[#ECECE7]">
+                    <div className="h-2 flex-1 overflow-hidden rounded-[2px] bg-surface-subtle">
                       <div
-                        className="h-full rounded-full transition-all duration-500 ease-out"
+                        className="h-full rounded-[2px]"
                         style={{
                           width: `${pct}%`,
                           backgroundColor: meta.accent,
@@ -174,7 +164,7 @@ export function TankCalculator({
                     </div>
                     <span
                       className={`min-w-[92px] text-right font-mono text-[11px] font-bold tabular-nums ${
-                        extraTank <= 0 ? "text-emerald-700" : "text-[#6B7380]"
+                        extraTank <= 0 ? "text-accent" : "text-ink-muted"
                       }`}
                     >
                       {extraTank <= 0
@@ -189,32 +179,27 @@ export function TankCalculator({
         </div>
       </div>
 
-      {/* Right Bento Panel: Tactile Obsidian Tank Calculator */}
-      <div className="relative flex flex-col justify-between overflow-hidden rounded-[24px] bg-[#0E1013] p-5 text-white shadow-[0_24px_48px_-18px_rgba(14,16,19,0.45)] ring-1 ring-white/10 sm:p-6 lg:col-span-5">
-        <div className="pointer-events-none absolute -bottom-20 -right-16 h-56 w-56 rounded-full bg-emerald-500/20 blur-3xl" />
-
-        <div className="relative z-10">
-          <div className="flex items-start justify-between gap-3">
-            <div className="flex items-center gap-2.5">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/[0.08] text-emerald-400 ring-1 ring-inset ring-white/10">
-                <Calculator className="h-4 w-4" />
-              </div>
-              <div>
-                <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-white/50">
-                  {hasPromoActive ? `Con ${activePromo.shortLabel}` : "Simulador de carga"}
+      {/* Right Panel: Obsidian Tank Calculator (no blur blob, no colored glow shadow, no icon tiles) */}
+      <div className="flex flex-col justify-between rounded-md border border-obsidian-raised bg-obsidian p-5 text-surface shadow-[0_2px_6px_rgba(20,22,26,0.12)] sm:p-6 lg:col-span-5">
+        <div>
+          <div className="flex items-baseline justify-between gap-3 border-b border-surface/10 pb-4">
+            <div>
+              <h2 className="font-display text-xl font-bold tracking-[-0.02em] text-surface">
+                Calculadora de tanque
+              </h2>
+              {hasPromoActive && (
+                <p className="mt-0.5 text-xs text-surface/65">
+                  Con {activePromo.shortLabel}
                 </p>
-                <h2 className="text-base font-extrabold tracking-[-0.02em] text-white">
-                  Calculadora de tanque
-                </h2>
-              </div>
+              )}
             </div>
 
-            <div className="rounded-xl bg-white/[0.1] px-3 py-1.5 font-mono text-sm font-extrabold tabular-nums text-white ring-1 ring-inset ring-white/10">
+            <div className="rounded-[4px] bg-obsidian-raised px-2.5 py-1 font-mono text-sm font-bold tabular-nums text-surface">
               {effectiveAmount} {unit}
             </div>
           </div>
 
-          {/* Precision dark slider + vehicle presets */}
+          {/* Slider + vehicle presets */}
           <div className="mt-5">
             <input
               type="range"
@@ -232,10 +217,10 @@ export function TankCalculator({
                   key={preset.label}
                   type="button"
                   onClick={() => onLitersChange(preset.value)}
-                  className={`rounded-full px-3 py-1 text-[11px] font-semibold transition ${
+                  className={`rounded-[3px] px-2.5 py-1 text-[11px] font-semibold transition-colors ${
                     effectiveAmount === preset.value
-                      ? "bg-white text-[#0E1013]"
-                      : "bg-white/[0.08] text-white/75 hover:bg-white/[0.14] hover:text-white"
+                      ? "bg-surface text-obsidian"
+                      : "bg-obsidian-raised text-surface/75 hover:text-surface"
                   }`}
                 >
                   {preset.label}
@@ -244,34 +229,34 @@ export function TankCalculator({
             </div>
           </div>
 
-          {/* 2x2 Glassmorphic Cost Tiles */}
-          <div className="mt-5 grid grid-cols-2 gap-2.5">
+          {/* 2x2 Cost Tiles */}
+          <div className="mt-5 grid grid-cols-2 gap-2">
             {computed.map(({ item, evalRes }) => {
               const meta = BRANDS[item.brand];
               const isBest = item.brand === cheapest.item.brand;
               return (
                 <div
                   key={item.brand}
-                  className={`rounded-2xl p-3.5 transition ${
+                  className={`rounded-[4px] border p-3 ${
                     isBest
-                      ? "bg-emerald-500/15 ring-1 ring-inset ring-emerald-400/45"
-                      : "bg-white/[0.05] ring-1 ring-inset ring-white/[0.08]"
+                      ? "border-accent bg-obsidian-raised"
+                      : "border-surface/10 bg-obsidian-raised/60"
                   }`}
                 >
                   <div className="flex items-center justify-between gap-1">
-                    <span className="text-xs font-bold text-white/90">
+                    <span className="text-xs font-semibold text-surface/85">
                       {meta.shortName}
                     </span>
                     <span
-                      className="h-2 w-2 rounded-full"
+                      className="h-2 w-2 rounded-[1px]"
                       style={{ backgroundColor: meta.accent }}
                     />
                   </div>
-                  <p className="mt-1.5 font-mono text-lg font-extrabold tabular-nums text-white">
+                  <p className="mt-1.5 font-mono text-base font-bold tabular-nums text-surface">
                     {formatArs(evalRes.netTankCost)}
                   </p>
                   {evalRes.applies && (
-                    <p className="mt-0.5 font-mono text-[10px] font-semibold text-emerald-300 tabular-nums">
+                    <p className="mt-0.5 font-mono text-[10px] font-medium text-surface/65 tabular-nums">
                       -{formatArs(evalRes.discountAmount)} promo
                     </p>
                   )}
@@ -281,36 +266,29 @@ export function TankCalculator({
           </div>
         </div>
 
-        {/* Luminous Savings Summary */}
-        <div className="relative z-10 mt-5 rounded-2xl bg-gradient-to-br from-emerald-500 to-emerald-600 p-4 text-white shadow-[0_12px_28px_-10px_rgba(16,185,129,0.55)]">
-          <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/15">
-              <PiggyBank className="h-5 w-5" />
-            </div>
-            <div className="min-w-0">
-              <p className="text-[11px] font-semibold text-emerald-50/90">
-                Eligiendo {BRANDS[cheapest.item.brand].shortName} vs{" "}
-                {BRANDS[mostExpensive.item.brand].shortName}
-              </p>
-              <p className="mt-0.5 font-mono text-lg font-extrabold leading-tight tabular-nums">
-                {formatArs(tankSavings)}{" "}
-                <span className="font-sans text-xs font-semibold text-emerald-100">
-                  por carga
-                </span>
-              </p>
-            </div>
-          </div>
+        {/* Clean flat solid savings block (no glow, no gradient, no icon tile) */}
+        <div className="mt-5 rounded-[4px] bg-accent p-4 text-surface">
+          <p className="text-[11px] font-medium text-surface/85">
+            Ahorro eligiendo {BRANDS[cheapest.item.brand].shortName} vs{" "}
+            {BRANDS[mostExpensive.item.brand].shortName}
+          </p>
+          <p className="mt-1 font-mono text-xl font-bold leading-tight tabular-nums">
+            {formatArs(tankSavings)}{" "}
+            <span className="font-sans text-xs font-medium text-surface/85">
+              por carga
+            </span>
+          </p>
 
-          <div className="mt-3 grid grid-cols-2 gap-2 border-t border-white/20 pt-2.5 text-[11px]">
+          <div className="mt-3 grid grid-cols-2 gap-2 border-t border-surface/20 pt-2.5 text-[11px]">
             <div>
-              <span className="text-emerald-100/90">Mensual (4 cargas)</span>
-              <p className="font-mono text-xs font-extrabold tabular-nums">
+              <span className="text-surface/80">Mensual (4 cargas)</span>
+              <p className="font-mono text-xs font-bold tabular-nums">
                 {formatArs(monthlySavings)}
               </p>
             </div>
             <div>
-              <span className="text-emerald-100/90">Anual estimado</span>
-              <p className="font-mono text-xs font-extrabold tabular-nums">
+              <span className="text-surface/80">Anual estimado</span>
+              <p className="font-mono text-xs font-bold tabular-nums">
                 {formatArs(yearlySavings)}
               </p>
             </div>

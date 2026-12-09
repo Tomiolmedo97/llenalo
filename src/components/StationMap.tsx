@@ -291,22 +291,22 @@ export default function StationMap({
   }, [mapReady, selectedStationId, stations]);
 
   return (
-    <div className="surface-card relative flex h-[540px] flex-col overflow-hidden rounded-[22px] lg:h-[678px]">
-      {/* Floating glassmorphic HUD bar overlaid cleanly */}
+    <div className="panel-surface relative flex h-[540px] flex-col overflow-hidden rounded-md lg:h-[678px]">
+      {/* Crisp flat HUD legend bar */}
       <div className="pointer-events-none absolute inset-x-3 top-3 z-[400] flex flex-wrap items-center justify-between gap-2 pl-11">
-        <div className="pointer-events-auto rounded-full border border-black/[0.08] bg-white/90 px-3.5 py-1.5 text-[11px] font-semibold text-[#0E1013] shadow-sm backdrop-blur-md">
+        <div className="pointer-events-auto rounded-[4px] border border-line bg-surface/95 px-3 py-1 text-[11px] font-semibold text-ink shadow-[0_1px_4px_rgba(20,22,26,0.1)]">
           <span className="tabular-nums font-bold">{stations.length}</span> estaciones
-          <span className="hidden text-[#6B7380] sm:inline">
+          <span className="hidden text-ink-muted sm:inline">
             {" "}
             · Acercá para ver todos los pines
           </span>
         </div>
 
-        <div className="pointer-events-auto hidden items-center gap-2.5 rounded-full border border-black/[0.08] bg-white/90 px-3.5 py-1.5 text-[11px] font-semibold text-[#3D444E] shadow-sm backdrop-blur-md sm:flex">
+        <div className="pointer-events-auto hidden items-center gap-2.5 rounded-[4px] border border-line bg-surface/95 px-3 py-1 text-[11px] font-semibold text-ink-secondary shadow-[0_1px_4px_rgba(20,22,26,0.1)] sm:flex">
           {(["YPF", "SHELL", "AXION", "PUMA"] as const).map((brand) => (
             <span key={brand} className="inline-flex items-center gap-1.5">
               <span
-                className="h-2.5 w-2.5 rounded-full ring-1 ring-black/10"
+                className="h-2 w-2 rounded-[1px]"
                 style={{ backgroundColor: BRANDS[brand].accent }}
               />
               {BRANDS[brand].shortName}
@@ -315,7 +315,7 @@ export default function StationMap({
         </div>
       </div>
 
-      <div ref={containerRef} className="h-full w-full flex-1 bg-[#EAECE8]" />
+      <div ref={containerRef} className="h-full w-full flex-1 bg-surface-subtle" />
     </div>
   );
 }

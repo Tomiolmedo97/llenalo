@@ -1,19 +1,36 @@
 @import "tailwindcss";
 @import "leaflet/dist/leaflet.css";
 
-@theme inline {
-  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-serif: "Instrument Serif", Georgia, serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-}
+@theme {
+  /* Distinctive editorial typography */
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "Hanken Grotesk", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "Azeret Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-:root {
-  --surface-canvas: #f5f5f2;
-  --surface-card: #ffffff;
-  --surface-obsidian: #0e1013;
-  --border-hairline: rgba(14, 16, 19, 0.08);
-  --shadow-card: 0 1px 2px rgba(14, 16, 19, 0.03), 0 12px 32px -16px rgba(14, 16, 19, 0.09);
-  --shadow-card-hover: 0 2px 6px rgba(14, 16, 19, 0.05), 0 20px 44px -18px rgba(14, 16, 19, 0.14);
+  /* Custom editorial color palette (replaces factory Tailwind colors) */
+  --color-paper: #f4f2ed;
+  --color-surface: #ffffff;
+  --color-surface-subtle: #efece5;
+  --color-surface-hover: #e7e3da;
+  --color-obsidian: #121417;
+  --color-obsidian-raised: #1c1f24;
+  --color-ink: #14161a;
+  --color-ink-secondary: #4a4e57;
+  --color-ink-muted: #727680;
+  --color-line: #dedad0;
+  --color-line-strong: #c4bfb3;
+  --color-accent: #146c43;
+  --color-accent-dark: #0f5233;
+  --color-accent-soft: #e6f2eb;
+  --color-accent-line: #b6d8c4;
+  --color-danger: #b42318;
+  --color-danger-soft: #fbeae8;
+  --color-warn: #8a5308;
+  --color-warn-soft: #f9f1df;
+  --color-warn-line: #e4cf9f;
+  --color-info: #15538a;
+  --color-info-soft: #e8f1f8;
+  --color-info-line: #b8d2ea;
 }
 
 html {
@@ -22,6 +39,8 @@ html {
 
 body {
   font-family: var(--font-sans);
+  background-color: var(--color-paper);
+  color: var(--color-ink);
   overflow-x: hidden;
 }
 
@@ -31,21 +50,11 @@ select {
   appearance: none;
 }
 
-.font-editorial {
-  font-family: var(--font-serif);
-}
-
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
-/* Subtle architectural dot grid for hero atmosphere */
-.bg-architectural-grid {
-  background-image: radial-gradient(rgba(14, 16, 19, 0.075) 1px, transparent 1px);
-  background-size: 22px 22px;
-}
-
-/* Hide scrollbars cleanly for touch-friendly horizontal filter rails on mobile */
+/* Hide scrollbars cleanly for horizontal rails on mobile */
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
@@ -54,68 +63,47 @@ select {
   display: none;
 }
 
-/* Elevated high-taste card surface */
-.surface-card {
-  background: var(--surface-card);
-  border: 1px solid var(--border-hairline);
-  box-shadow: var(--shadow-card);
+/* Crisp neutral surface with short, neutral shadow */
+.panel-surface {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-line);
+  box-shadow: 0 1px 2px rgba(20, 22, 26, 0.04);
 }
 
-.surface-card-interactive {
-  background: var(--surface-card);
-  border: 1px solid var(--border-hairline);
-  box-shadow: var(--shadow-card);
-  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 220ms ease;
-}
-
-.surface-card-interactive:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-card-hover);
-  border-color: rgba(14, 16, 19, 0.14);
-}
-
-/* Custom precision dark slider for Tank Calculator */
+/* Precision neutral slider (no colored glow) */
 input[type="range"].precision-slider {
   -webkit-appearance: none;
   appearance: none;
   width: 100%;
-  height: 6px;
-  border-radius: 9999px;
-  background: rgba(255, 255, 255, 0.14);
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.22);
   outline: none;
 }
 
 input[type="range"].precision-slider::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 20px;
-  height: 20px;
-  border-radius: 9999px;
+  width: 16px;
+  height: 16px;
+  border-radius: 3px;
   background: #ffffff;
-  border: 3px solid #10b981;
-  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.2), 0 4px 12px rgba(0, 0, 0, 0.35);
+  border: 2px solid var(--color-obsidian);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
   cursor: pointer;
-  transition: transform 150ms ease, box-shadow 150ms ease;
-}
-
-input[type="range"].precision-slider::-webkit-slider-thumb:hover {
-  transform: scale(1.12);
-  box-shadow: 0 0 0 6px rgba(16, 185, 129, 0.26), 0 6px 16px rgba(0, 0, 0, 0.4);
 }
 
 input[type="range"].precision-slider::-moz-range-thumb {
-  width: 20px;
-  height: 20px;
-  border-radius: 9999px;
+  width: 16px;
+  height: 16px;
+  border-radius: 3px;
   background: #ffffff;
-  border: 3px solid #10b981;
-  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.2), 0 4px 12px rgba(0, 0, 0, 0.35);
+  border: 2px solid var(--color-obsidian);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
   cursor: pointer;
 }
 
-/* Custom Leaflet price pill markers */
+/* Custom Leaflet price markers (sharp editorial tags) */
 .nafta-marker-wrapper {
   background: transparent;
   border: none;
@@ -125,31 +113,29 @@ input[type="range"].precision-slider::-moz-range-thumb {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 4px 9px;
-  border-radius: 9999px;
-  font-family: var(--font-sans);
+  padding: 3px 7px;
+  border-radius: 4px;
+  font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 700;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
   color: #ffffff;
   white-space: nowrap;
-  box-shadow: 0 4px 14px rgba(14, 16, 19, 0.26), 0 1px 2px rgba(14, 16, 19, 0.16);
-  border: 2px solid rgba(255, 255, 255, 0.96);
-  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 160ms ease;
+  box-shadow: 0 2px 6px rgba(20, 22, 26, 0.28);
+  border: 1.5px solid #ffffff;
   cursor: pointer;
 }
 
 .nafta-price-pin:hover,
 .nafta-price-pin.is-selected {
-  transform: scale(1.12);
-  box-shadow: 0 10px 24px rgba(14, 16, 19, 0.36);
   z-index: 1000 !important;
+  outline: 2px solid var(--color-obsidian);
 }
 
 .leaflet-popup-content-wrapper {
-  border-radius: 16px !important;
-  box-shadow: 0 18px 40px -10px rgba(14, 16, 19, 0.22) !important;
-  border: 1px solid rgba(14, 16, 19, 0.08);
+  border-radius: 6px !important;
+  box-shadow: 0 4px 16px rgba(20, 22, 26, 0.16) !important;
+  border: 1px solid var(--color-line);
   padding: 0 !important;
 }
 
@@ -159,18 +145,18 @@ input[type="range"].precision-slider::-moz-range-thumb {
 }
 
 .leaflet-control-zoom {
-  border: none !important;
-  box-shadow: 0 4px 16px rgba(14, 16, 19, 0.12) !important;
-  border-radius: 12px !important;
+  border: 1px solid var(--color-line) !important;
+  box-shadow: 0 1px 4px rgba(20, 22, 26, 0.1) !important;
+  border-radius: 4px !important;
   overflow: hidden;
 }
 
 .leaflet-control-zoom a {
-  color: #0e1013 !important;
-  border-bottom: 1px solid rgba(14, 16, 19, 0.08) !important;
-  width: 34px !important;
-  height: 34px !important;
-  line-height: 34px !important;
+  color: var(--color-ink) !important;
+  border-bottom: 1px solid var(--color-line) !important;
+  width: 32px !important;
+  height: 32px !important;
+  line-height: 32px !important;
 }
 
 .leaflet-container {
