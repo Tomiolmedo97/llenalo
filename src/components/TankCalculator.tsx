@@ -1,14 +1,18 @@
 "use client";
 
-import { useState } from "react";
 import { BarChart3, Calculator, PiggyBank } from "lucide-react";
 import { BRANDS, BrandSummary, FuelId } from "@/lib/fuel-types";
+import { DayOfWeek, PromoRule, evaluatePromoForBrand } from "@/lib/promos";
 import { formatArs } from "@/lib/format";
 import { BrandLogo } from "./BrandLogo";
 
 interface TankCalculatorProps {
   summaries: BrandSummary[];
   selectedFuel: FuelId;
+  liters: number;
+  onLitersChange: (nextLiters: number) => void;
+  activePromo: PromoRule;
+  selectedDay: DayOfWeek;
 }
 
 const LIQUID_PRESETS = [
@@ -25,10 +29,15 @@ const GNC_PRESETS = [
   { label: "26 m³", value: 26 },
 ];
 
-export function TankCalculator({ summaries, selectedFuel }: TankCalculatorProps) {
+export function TankCalculator({
+  summaries,
+  selectedFuel,
+  liters,
+  onLitersChange,
+  activePromo,
+  selectedDay,
+}: TankCalculatorProps) {
   const isGnc = selectedFuel === "gnc";
-  const [liters, setLiters] = useState<number>(isGnc ? 14 : 50);
-
   const validSummaries = summaries.filter((s) => s.avgPrice !== null);
   if (validSummaries.length === 0) return null;
 
@@ -36,17 +45,33 @@ export function TankCalculator({ summaries, selectedFuel }: TankCalculatorProps)
   const unit = isGnc ? "m³" : "L";
   const presets = isGnc ? GNC_PRESETS : LIQUID_PRESETS;
 
-  const cheapest = validSummaries[0];
-  const mostExpensive = validSummaries[validSummaries.length - 1];
-  const maxAvg = mostExpensive.avgPrice ?? 1;
-  const minAvg = cheapest.avgPrice ?? 1;
+  // Evaluate each brand with active payment promo so tank calculator reflects real final price
+  const computed = validSummaries
+    .map((item) => {
+      const evalRes = evaluatePromoForBrand({
+        promo: activePromo,
+        brand: item.brand,
+        fuel: selectedFuel,
+        unitPrice: item.avgPrice!,
+        liters: effectiveAmount,
+        dayOfWeek: selectedDay,
+      });
+      return { item, evalRes };
+    })
+    .sort((a, b) => a.evalRes.netTankCost - b.evalRes.netTankCost);
 
-  const tankSavings =
-    cheapest.avgPrice !== null && mostExpensive.avgPrice !== null
-      ? Math.round((mostExpensive.avgPrice - cheapest.avgPrice) * effectiveAmount)
-      : 0;
+  const cheapest = computed[0];
+  const mostExpensive = computed[computed.length - 1];
+  const maxAvg = mostExpensive.evalRes.effectiveUnitPrice || 1;
+  const minAvg = cheapest.evalRes.effectiveUnitPrice || 1;
+
+  const tankSavings = Math.max(
+    0,
+    mostExpensive.evalRes.netTankCost - cheapest.evalRes.netTankCost
+  );
   const monthlySavings = tankSavings * 4;
   const yearlySavings = tankSavings * 48;
+  const hasPromoActive = computed.some((c) => c.evalRes.applies);
 
   return (
     <section
@@ -63,7 +88,9 @@ export function TankCalculator({ summaries, selectedFuel }: TankCalculatorProps)
               </div>
               <div>
                 <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#7A828F]">
-                  Dispersión de pizarra
+                  {hasPromoActive
+                    ? `Dispersión final · ${activePromo.shortLabel}`
+                    : "Dispersión de pizarra"}
                 </p>
                 <h2 className="text-base font-extrabold tracking-[-0.02em] text-[#0E1013] sm:text-lg">
                   Brecha real entre petroleras
@@ -71,32 +98,30 @@ export function TankCalculator({ summaries, selectedFuel }: TankCalculatorProps)
               </div>
             </div>
 
-            {cheapest.avgPrice !== null && mostExpensive.avgPrice !== null && (
-              <div className="rounded-2xl bg-[#F6F6F2] px-3.5 py-2 text-right">
-                <p className="text-[10px] font-bold uppercase tracking-wider text-[#7A828F]">
-                  Diferencia máx.
-                </p>
-                <p className="font-mono text-sm font-extrabold tabular-nums text-[#0E1013]">
-                  {formatArs(mostExpensive.avgPrice - cheapest.avgPrice)} / {unit}
-                </p>
-              </div>
-            )}
+            <div className="rounded-2xl bg-[#F6F6F2] px-3.5 py-2 text-right">
+              <p className="text-[10px] font-bold uppercase tracking-wider text-[#7A828F]">
+                Diferencia máx.
+              </p>
+              <p className="font-mono text-sm font-extrabold tabular-nums text-[#0E1013]">
+                {formatArs(
+                  mostExpensive.evalRes.effectiveUnitPrice -
+                    cheapest.evalRes.effectiveUnitPrice
+                )}{" "}
+                / {unit}
+              </p>
+            </div>
           </div>
 
           <div className="mt-6 space-y-4">
-            {validSummaries.map((item, index) => {
+            {computed.map(({ item, evalRes }, index) => {
               const meta = BRANDS[item.brand];
-              const avg = item.avgPrice ?? 0;
+              const avg = evalRes.effectiveUnitPrice;
               const floor = Math.max(0, minAvg * 0.85);
               const pct =
                 maxAvg > floor
                   ? Math.max(22, Math.min(100, ((avg - floor) / (maxAvg - floor)) * 100))
                   : 100;
-              const totalTank = Math.round(avg * effectiveAmount);
-              const extraTank =
-                cheapest.avgPrice !== null
-                  ? Math.round((avg - cheapest.avgPrice) * effectiveAmount)
-                  : 0;
+              const extraTank = evalRes.netTankCost - cheapest.evalRes.netTankCost;
 
               return (
                 <div
@@ -116,6 +141,11 @@ export function TankCalculator({ summaries, selectedFuel }: TankCalculatorProps)
                         <span className="ml-1.5 hidden text-xs text-[#7A828F] sm:inline">
                           · {meta.productNames[selectedFuel]}
                         </span>
+                        {evalRes.applies && (
+                          <span className="ml-1.5 rounded-full bg-emerald-500/12 px-1.5 py-0.5 font-mono text-[10px] font-bold text-emerald-700">
+                            -{evalRes.effectiveDiscountPct}%
+                          </span>
+                        )}
                       </div>
                     </div>
 
@@ -123,7 +153,7 @@ export function TankCalculator({ summaries, selectedFuel }: TankCalculatorProps)
                       <span className="hidden text-xs text-[#6B7380] md:inline">
                         {effectiveAmount} {unit}:{" "}
                         <strong className="font-semibold text-[#0E1013]">
-                          {formatArs(totalTank)}
+                          {formatArs(evalRes.netTankCost)}
                         </strong>
                       </span>
                       <span className="font-mono text-base font-extrabold text-[#0E1013]">
@@ -171,7 +201,7 @@ export function TankCalculator({ summaries, selectedFuel }: TankCalculatorProps)
               </div>
               <div>
                 <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-white/50">
-                  Simulador de carga
+                  {hasPromoActive ? `Con ${activePromo.shortLabel}` : "Simulador de carga"}
                 </p>
                 <h2 className="text-base font-extrabold tracking-[-0.02em] text-white">
                   Calculadora de tanque
@@ -192,7 +222,7 @@ export function TankCalculator({ summaries, selectedFuel }: TankCalculatorProps)
               max={isGnc ? 32 : 90}
               step={isGnc ? 1 : 5}
               value={effectiveAmount}
-              onChange={(e) => setLiters(Number(e.target.value))}
+              onChange={(e) => onLitersChange(Number(e.target.value))}
               className="precision-slider"
               aria-label={`Cantidad de ${unit} a cargar`}
             />
@@ -201,7 +231,7 @@ export function TankCalculator({ summaries, selectedFuel }: TankCalculatorProps)
                 <button
                   key={preset.label}
                   type="button"
-                  onClick={() => setLiters(preset.value)}
+                  onClick={() => onLitersChange(preset.value)}
                   className={`rounded-full px-3 py-1 text-[11px] font-semibold transition ${
                     effectiveAmount === preset.value
                       ? "bg-white text-[#0E1013]"
@@ -216,10 +246,9 @@ export function TankCalculator({ summaries, selectedFuel }: TankCalculatorProps)
 
           {/* 2x2 Glassmorphic Cost Tiles */}
           <div className="mt-5 grid grid-cols-2 gap-2.5">
-            {validSummaries.map((item) => {
+            {computed.map(({ item, evalRes }) => {
               const meta = BRANDS[item.brand];
-              const cost = Math.round((item.avgPrice ?? 0) * effectiveAmount);
-              const isBest = item.brand === cheapest.brand;
+              const isBest = item.brand === cheapest.item.brand;
               return (
                 <div
                   key={item.brand}
@@ -239,8 +268,13 @@ export function TankCalculator({ summaries, selectedFuel }: TankCalculatorProps)
                     />
                   </div>
                   <p className="mt-1.5 font-mono text-lg font-extrabold tabular-nums text-white">
-                    {formatArs(cost)}
+                    {formatArs(evalRes.netTankCost)}
                   </p>
+                  {evalRes.applies && (
+                    <p className="mt-0.5 font-mono text-[10px] font-semibold text-emerald-300 tabular-nums">
+                      -{formatArs(evalRes.discountAmount)} promo
+                    </p>
+                  )}
                 </div>
               );
             })}
@@ -255,8 +289,8 @@ export function TankCalculator({ summaries, selectedFuel }: TankCalculatorProps)
             </div>
             <div className="min-w-0">
               <p className="text-[11px] font-semibold text-emerald-50/90">
-                Eligiendo {BRANDS[cheapest.brand].shortName} vs{" "}
-                {BRANDS[mostExpensive.brand].shortName}
+                Eligiendo {BRANDS[cheapest.item.brand].shortName} vs{" "}
+                {BRANDS[mostExpensive.item.brand].shortName}
               </p>
               <p className="mt-0.5 font-mono text-lg font-extrabold leading-tight tabular-nums">
                 {formatArs(tankSavings)}{" "}

@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "sync-data": "node scripts/sync-official-data.mjs"
+    "sync-data": "node scripts/sync-official-data.mjs",
+    "sync-historical": "node scripts/sync-historical-data.mjs"
   },
   "dependencies": {
     "leaflet": "^1.9.4",

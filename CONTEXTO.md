@@ -61,7 +61,8 @@ Documento de contexto técnico y de producto para continuar el desarrollo de **L
 │   ├── axion.png                        # Logo oficial AXION energy (transparente)
 │   └── puma.svg                         # Logo oficial Puma Energy
 ├── scripts/
-│   └── sync-official-data.mjs           # Descarga CSV oficial y actualiza src/data/official-snapshot.json
+│   ├── sync-official-data.mjs           # Descarga CSV oficial vigente y actualiza official-snapshot.json
+│   └── sync-historical-data.mjs         # Streamea CSV histórico oficial (793 MB) -> historical-series.json (47 meses)
 ├── src/
 │   ├── app/
 │   │   ├── api/precios/route.ts         # GET /api/precios (filtros, vigencia, distancia, ordenamiento)
@@ -75,16 +76,22 @@ Documento de contexto técnico y de producto para continuar el desarrollo de **L
 │   │   ├── BrandLogo.tsx                # Contenedor de logos oficiales reales de las 4 marcas
 │   │   ├── FuelComparatorApp.tsx        # App principal: navbar, filtro 24 provincias, comando, lista/mapa
 │   │   ├── HeroSpotlight.tsx            # Hero editorial + tarjeta Obsidian "Mejor promedio hoy"
+│   │   ├── HistoricalPriceChart.tsx     # Gráfico SVG interactivo oficial (6M/1A/2A/Todo) por bandera
 │   │   ├── LlenaloLogo.tsx              # Logo vectorial oficial de Llenalo + wordmark
+│   │   ├── PaymentSelector.tsx          # Selector "¿Con qué pagás hoy?" (apps, bancos, billeteras y topes)
 │   │   ├── StationMap.tsx               # Mapa Leaflet con dots por marca, pines top-12 y HUD flotante
 │   │   ├── StationTable.tsx             # Lista buscable/ordenable de estaciones + links Google Maps
-│   │   └── TankCalculator.tsx           # Bento de brecha + calculadora de tanque Obsidian (carga/mes/año)
+│   │   ├── TankCalculator.tsx           # Bento de brecha + calculadora de tanque Obsidian sincronizada con promos
+│   │   └── TripPlanner.tsx              # Planificador de viaje por rutas argentinas + tip de carga por provincia
 │   ├── data/
+│   │   ├── historical-series.json       # Serie histórica oficial mensual (2023–2026, 647.983 registros)
 │   │   └── official-snapshot.json       # Snapshot oficial compacto (28.419 registros)
 │   └── lib/
 │       ├── energia-api.ts               # Parser RFC-4180 CSV, caché en memoria, fallback y agregaciones
 │       ├── format.ts                    # Formateadores ARS y fecha determinista (America/Argentina/Buenos_Aires)
-│       └── fuel-types.ts                # Tipos y metadatos de marcas/combustibles
+│       ├── fuel-types.ts                # Tipos y metadatos de marcas/combustibles
+│       ├── promos.ts                    # Motor de descuentos argentinos (App YPF, Shell Box, ON, Pris, MODO/bancos)
+│       └── routes-ar.ts                 # Ciudades, rutas populares y consumos de vehículos en Argentina
 ├── package.json
 ├── README.md
 └── CONTEXTO.md                          # Este archivo
@@ -107,12 +114,12 @@ Abrir `http://localhost:3000`.
 - `npm run build`: build de producción.
 - `npx tsc --noEmit`: chequeo estricto de TypeScript.
 - `npm run sync-data`: actualiza `src/data/official-snapshot.json` desde `datos.energia.gob.ar`.
+- `npm run sync-historical`: regenera `src/data/historical-series.json` streameando el CSV histórico oficial.
 
 ---
 
 ## 6. Próximos pasos sugeridos (roadmap pendiente)
 1. **Validar GitHub Actions (`sync-precios.yml`):** ejecutar `Run workflow` en GitHub para verificar si Azure llega a `datos.energia.gob.ar`. Si da timeout, implementar sincronizador desde IP argentina hacia **Vercel Blob**.
 2. **Reportes colaborativos de precios (prioridad alta para cubrir YPF):** agregar base de datos (ej. Neon Postgres o Supabase desde Vercel Marketplace) para que los usuarios puedan cargar/actualizar precios de surtidor en tiempo real en cualquiera de las ~3.300 estaciones del país (especialmente las 1.516 YPF afectadas por la derogación de la Res. 314/2016 y el *micropricing*).
-3. **Descuentos y promociones vigentes:** sumar comparativa de precio final con descuentos de **App YPF, Shell Box, ON Axion, Puma Pris** y bancos/MODO.
+3. **PWA instalable + estaciones favoritas:** manifiesto web, caché offline y alertas de aumento para las estaciones habituales del usuario.
 4. **Dominio definitivo:** actualmente la web corre en `https://llenalo-ar.vercel.app` (si más adelante comprás un dominio propio `.com.ar`, solo hay que vincularlo en Vercel y actualizar `metadataBase`).
-5. **Ajustes visuales pendientes:** pulir el doble ícono de flecha en `<select>` en Windows Chrome y cualquier mejora de UI que quieras sumar en la próxima iteración.

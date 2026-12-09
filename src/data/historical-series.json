@@ -1,0 +1,2134 @@
+{
+  "source": "Secretaría de Energía de la Nación — Precios Históricos (Res. 314/2016)",
+  "datasetModifiedAt": "2026-11-26T15:16:19.407345",
+  "syncedAt": "2026-12-09T00:34:33.955Z",
+  "totalRowsScanned": 3384194,
+  "matchedRows": 647983,
+  "seriesByFuel": {
+    "nafta_super": [
+      {
+        "month": "2023-01",
+        "YPF": 172,
+        "SHELL": 182,
+        "AXION": 176,
+        "PUMA": 170,
+        "avg": 175,
+        "samples": 3960
+      },
+      {
+        "month": "2023-02",
+        "YPF": 181,
+        "SHELL": 192,
+        "AXION": 183,
+        "PUMA": 179,
+        "avg": 184,
+        "samples": 4276
+      },
+      {
+        "month": "2023-03",
+        "YPF": 191,
+        "SHELL": 202,
+        "AXION": 192,
+        "PUMA": 190,
+        "avg": 194,
+        "samples": 4715
+      },
+      {
+        "month": "2023-04",
+        "YPF": 203,
+        "SHELL": 215,
+        "AXION": 206,
+        "PUMA": 203,
+        "avg": 207,
+        "samples": 3950
+      },
+      {
+        "month": "2023-05",
+        "YPF": 213,
+        "SHELL": 225,
+        "AXION": 217,
+        "PUMA": 214,
+        "avg": 218,
+        "samples": 4362
+      },
+      {
+        "month": "2023-06",
+        "YPF": 226,
+        "SHELL": 239,
+        "AXION": 229,
+        "PUMA": 228,
+        "avg": 230,
+        "samples": 3700
+      },
+      {
+        "month": "2023-07",
+        "YPF": 236,
+        "SHELL": 251,
+        "AXION": 241,
+        "PUMA": 239,
+        "avg": 241,
+        "samples": 3496
+      },
+      {
+        "month": "2023-08",
+        "YPF": 262,
+        "SHELL": 284,
+        "AXION": 275,
+        "PUMA": 268,
+        "avg": 272,
+        "samples": 7612
+      },
+      {
+        "month": "2023-09",
+        "YPF": 285,
+        "SHELL": 308,
+        "AXION": 292,
+        "PUMA": 288,
+        "avg": 301,
+        "samples": 1231
+      },
+      {
+        "month": "2023-10",
+        "YPF": 286,
+        "SHELL": 330,
+        "AXION": 316,
+        "PUMA": 308,
+        "avg": 310,
+        "samples": 5031
+      },
+      {
+        "month": "2023-11",
+        "YPF": 336,
+        "SHELL": 377,
+        "AXION": 363,
+        "PUMA": 355,
+        "avg": 353,
+        "samples": 7035
+      },
+      {
+        "month": "2023-12",
+        "YPF": 529,
+        "SHELL": 550,
+        "AXION": 558,
+        "PUMA": 548,
+        "avg": 543,
+        "samples": 8642
+      },
+      {
+        "month": "2024-01",
+        "YPF": 772,
+        "SHELL": 813,
+        "AXION": 792,
+        "PUMA": 792,
+        "avg": 790,
+        "samples": 4391
+      },
+      {
+        "month": "2024-02",
+        "YPF": 819,
+        "SHELL": 868,
+        "AXION": 846,
+        "PUMA": 823,
+        "avg": 841,
+        "samples": 4847
+      },
+      {
+        "month": "2024-03",
+        "YPF": 880,
+        "SHELL": 925,
+        "AXION": 899,
+        "PUMA": 883,
+        "avg": 895,
+        "samples": 3938
+      },
+      {
+        "month": "2024-04",
+        "YPF": 922,
+        "SHELL": 963,
+        "AXION": 938,
+        "PUMA": 922,
+        "avg": 935,
+        "samples": 3800
+      },
+      {
+        "month": "2024-05",
+        "YPF": 961,
+        "SHELL": 1001,
+        "AXION": 973,
+        "PUMA": 965,
+        "avg": 973,
+        "samples": 3803
+      },
+      {
+        "month": "2024-06",
+        "YPF": 998,
+        "SHELL": 1040,
+        "AXION": 1012,
+        "PUMA": 1005,
+        "avg": 1012,
+        "samples": 4120
+      },
+      {
+        "month": "2024-07",
+        "YPF": 1027,
+        "SHELL": 1076,
+        "AXION": 1051,
+        "PUMA": 1025,
+        "avg": 1045,
+        "samples": 3644
+      },
+      {
+        "month": "2024-08",
+        "YPF": 1051,
+        "SHELL": 1106,
+        "AXION": 1079,
+        "PUMA": 1069,
+        "avg": 1072,
+        "samples": 3798
+      },
+      {
+        "month": "2024-09",
+        "YPF": 1098,
+        "SHELL": 1151,
+        "AXION": 1120,
+        "PUMA": 1101,
+        "avg": 1116,
+        "samples": 3570
+      },
+      {
+        "month": "2024-10",
+        "YPF": 1087,
+        "SHELL": 1148,
+        "AXION": 1111,
+        "PUMA": 1093,
+        "avg": 1105,
+        "samples": 3392
+      },
+      {
+        "month": "2024-11",
+        "YPF": 1120,
+        "SHELL": 1180,
+        "AXION": 1146,
+        "PUMA": 1116,
+        "avg": 1139,
+        "samples": 3615
+      },
+      {
+        "month": "2024-12",
+        "YPF": 1143,
+        "SHELL": 1213,
+        "AXION": 1178,
+        "PUMA": 1161,
+        "avg": 1169,
+        "samples": 3717
+      },
+      {
+        "month": "2025-01",
+        "YPF": 1166,
+        "SHELL": 1236,
+        "AXION": 1205,
+        "PUMA": 1176,
+        "avg": 1195,
+        "samples": 4196
+      },
+      {
+        "month": "2025-02",
+        "YPF": 1190,
+        "SHELL": 1268,
+        "AXION": 1216,
+        "PUMA": 1194,
+        "avg": 1213,
+        "samples": 3341
+      },
+      {
+        "month": "2025-03",
+        "YPF": 1213,
+        "SHELL": 1295,
+        "AXION": 1247,
+        "PUMA": 1218,
+        "avg": 1239,
+        "samples": 3411
+      },
+      {
+        "month": "2025-04",
+        "YPF": 1236,
+        "SHELL": 1318,
+        "AXION": 1262,
+        "PUMA": 1251,
+        "avg": 1262,
+        "samples": 3293
+      },
+      {
+        "month": "2025-05",
+        "YPF": 1213,
+        "SHELL": 1304,
+        "AXION": 1235,
+        "PUMA": 1225,
+        "avg": 1230,
+        "samples": 5378
+      },
+      {
+        "month": "2025-06",
+        "YPF": 1228,
+        "SHELL": 1352,
+        "AXION": 1286,
+        "PUMA": 1271,
+        "avg": 1284,
+        "samples": 4568
+      },
+      {
+        "month": "2025-07",
+        "YPF": 1296,
+        "SHELL": 1406,
+        "AXION": 1328,
+        "PUMA": 1321,
+        "avg": 1352,
+        "samples": 2257
+      },
+      {
+        "month": "2025-08",
+        "YPF": 1342,
+        "SHELL": 1465,
+        "AXION": 1393,
+        "PUMA": 1388,
+        "avg": 1427,
+        "samples": 3475
+      },
+      {
+        "month": "2025-09",
+        "YPF": 1408,
+        "SHELL": 1532,
+        "AXION": 1454,
+        "PUMA": 1434,
+        "avg": 1493,
+        "samples": 2863
+      },
+      {
+        "month": "2025-10",
+        "YPF": 1446,
+        "SHELL": 1571,
+        "AXION": 1490,
+        "PUMA": 1494,
+        "avg": 1521,
+        "samples": 2408
+      },
+      {
+        "month": "2025-11",
+        "YPF": 1541,
+        "SHELL": 1653,
+        "AXION": 1585,
+        "PUMA": 1582,
+        "avg": 1617,
+        "samples": 3679
+      },
+      {
+        "month": "2025-12",
+        "YPF": 1637,
+        "SHELL": 1743,
+        "AXION": 1687,
+        "PUMA": 1652,
+        "avg": 1704,
+        "samples": 1825
+      },
+      {
+        "month": "2026-01",
+        "YPF": 1623,
+        "SHELL": 1743,
+        "AXION": 1676,
+        "PUMA": 1666,
+        "avg": 1694,
+        "samples": 889
+      },
+      {
+        "month": "2026-02",
+        "YPF": 1642,
+        "SHELL": 1754,
+        "AXION": 1695,
+        "PUMA": 1670,
+        "avg": 1707,
+        "samples": 1428
+      },
+      {
+        "month": "2026-03",
+        "YPF": 1793,
+        "SHELL": 1939,
+        "AXION": 1917,
+        "PUMA": 1853,
+        "avg": 1911,
+        "samples": 5422
+      },
+      {
+        "month": "2026-04",
+        "YPF": 2021,
+        "SHELL": 2141,
+        "AXION": 2107,
+        "PUMA": 2092,
+        "avg": 2110,
+        "samples": 387
+      },
+      {
+        "month": "2026-05",
+        "YPF": 1988,
+        "SHELL": 2154,
+        "AXION": 2135,
+        "PUMA": 2054,
+        "avg": 2114,
+        "samples": 1403
+      },
+      {
+        "month": "2026-06",
+        "YPF": 1994,
+        "SHELL": 2177,
+        "AXION": 2069,
+        "PUMA": 2075,
+        "avg": 2050,
+        "samples": 355
+      },
+      {
+        "month": "2026-07",
+        "YPF": 2042,
+        "SHELL": 2189,
+        "AXION": 2094,
+        "PUMA": 2132,
+        "avg": 2130,
+        "samples": 428
+      },
+      {
+        "month": "2026-08",
+        "YPF": 2132,
+        "SHELL": 2139,
+        "AXION": 2144,
+        "PUMA": 2116,
+        "avg": 2134,
+        "samples": 350
+      },
+      {
+        "month": "2026-09",
+        "YPF": 2146,
+        "SHELL": 2234,
+        "AXION": 2188,
+        "PUMA": 2153,
+        "avg": 2195,
+        "samples": 889
+      },
+      {
+        "month": "2026-10",
+        "YPF": 2183,
+        "SHELL": 2254,
+        "AXION": 2135,
+        "PUMA": 2168,
+        "avg": 2209,
+        "samples": 695
+      },
+      {
+        "month": "2026-11",
+        "YPF": 2230,
+        "SHELL": 2256,
+        "AXION": 2227,
+        "PUMA": 2211,
+        "avg": 2241,
+        "samples": 131
+      }
+    ],
+    "nafta_premium": [
+      {
+        "month": "2023-01",
+        "YPF": 219,
+        "SHELL": 226,
+        "AXION": 224,
+        "PUMA": 215,
+        "avg": 222,
+        "samples": 4389
+      },
+      {
+        "month": "2023-02",
+        "YPF": 231,
+        "SHELL": 238,
+        "AXION": 234,
+        "PUMA": 227,
+        "avg": 233,
+        "samples": 4399
+      },
+      {
+        "month": "2023-03",
+        "YPF": 241,
+        "SHELL": 250,
+        "AXION": 244,
+        "PUMA": 240,
+        "avg": 245,
+        "samples": 4658
+      },
+      {
+        "month": "2023-04",
+        "YPF": 255,
+        "SHELL": 265,
+        "AXION": 259,
+        "PUMA": 254,
+        "avg": 258,
+        "samples": 3889
+      },
+      {
+        "month": "2023-05",
+        "YPF": 266,
+        "SHELL": 277,
+        "AXION": 270,
+        "PUMA": 267,
+        "avg": 270,
+        "samples": 4341
+      },
+      {
+        "month": "2023-06",
+        "YPF": 287,
+        "SHELL": 298,
+        "AXION": 288,
+        "PUMA": 288,
+        "avg": 290,
+        "samples": 3715
+      },
+      {
+        "month": "2023-07",
+        "YPF": 300,
+        "SHELL": 313,
+        "AXION": 304,
+        "PUMA": 303,
+        "avg": 304,
+        "samples": 3533
+      },
+      {
+        "month": "2023-08",
+        "YPF": 333,
+        "SHELL": 353,
+        "AXION": 345,
+        "PUMA": 340,
+        "avg": 342,
+        "samples": 7537
+      },
+      {
+        "month": "2023-09",
+        "YPF": 359,
+        "SHELL": 383,
+        "AXION": 366,
+        "PUMA": 361,
+        "avg": 375,
+        "samples": 1216
+      },
+      {
+        "month": "2023-10",
+        "YPF": 363,
+        "SHELL": 407,
+        "AXION": 393,
+        "PUMA": 388,
+        "avg": 387,
+        "samples": 4911
+      },
+      {
+        "month": "2023-11",
+        "YPF": 424,
+        "SHELL": 464,
+        "AXION": 456,
+        "PUMA": 448,
+        "avg": 442,
+        "samples": 7024
+      },
+      {
+        "month": "2023-12",
+        "YPF": 643,
+        "SHELL": 666,
+        "AXION": 677,
+        "PUMA": 673,
+        "avg": 660,
+        "samples": 8543
+      },
+      {
+        "month": "2024-01",
+        "YPF": 938,
+        "SHELL": 988,
+        "AXION": 966,
+        "PUMA": 964,
+        "avg": 961,
+        "samples": 4385
+      },
+      {
+        "month": "2024-02",
+        "YPF": 995,
+        "SHELL": 1052,
+        "AXION": 1027,
+        "PUMA": 1006,
+        "avg": 1022,
+        "samples": 4830
+      },
+      {
+        "month": "2024-03",
+        "YPF": 1069,
+        "SHELL": 1121,
+        "AXION": 1090,
+        "PUMA": 1073,
+        "avg": 1086,
+        "samples": 3889
+      },
+      {
+        "month": "2024-04",
+        "YPF": 1120,
+        "SHELL": 1173,
+        "AXION": 1145,
+        "PUMA": 1124,
+        "avg": 1138,
+        "samples": 3744
+      },
+      {
+        "month": "2024-05",
+        "YPF": 1167,
+        "SHELL": 1219,
+        "AXION": 1184,
+        "PUMA": 1180,
+        "avg": 1184,
+        "samples": 3740
+      },
+      {
+        "month": "2024-06",
+        "YPF": 1214,
+        "SHELL": 1268,
+        "AXION": 1238,
+        "PUMA": 1221,
+        "avg": 1232,
+        "samples": 4070
+      },
+      {
+        "month": "2024-07",
+        "YPF": 1249,
+        "SHELL": 1311,
+        "AXION": 1280,
+        "PUMA": 1244,
+        "avg": 1271,
+        "samples": 3610
+      },
+      {
+        "month": "2024-08",
+        "YPF": 1279,
+        "SHELL": 1347,
+        "AXION": 1321,
+        "PUMA": 1299,
+        "avg": 1306,
+        "samples": 3810
+      },
+      {
+        "month": "2024-09",
+        "YPF": 1336,
+        "SHELL": 1400,
+        "AXION": 1373,
+        "PUMA": 1336,
+        "avg": 1358,
+        "samples": 3579
+      },
+      {
+        "month": "2024-10",
+        "YPF": 1322,
+        "SHELL": 1396,
+        "AXION": 1363,
+        "PUMA": 1325,
+        "avg": 1345,
+        "samples": 3375
+      },
+      {
+        "month": "2024-11",
+        "YPF": 1362,
+        "SHELL": 1433,
+        "AXION": 1393,
+        "PUMA": 1358,
+        "avg": 1385,
+        "samples": 3522
+      },
+      {
+        "month": "2024-12",
+        "YPF": 1389,
+        "SHELL": 1473,
+        "AXION": 1445,
+        "PUMA": 1407,
+        "avg": 1423,
+        "samples": 3682
+      },
+      {
+        "month": "2025-01",
+        "YPF": 1417,
+        "SHELL": 1498,
+        "AXION": 1470,
+        "PUMA": 1425,
+        "avg": 1452,
+        "samples": 4157
+      },
+      {
+        "month": "2025-02",
+        "YPF": 1447,
+        "SHELL": 1538,
+        "AXION": 1489,
+        "PUMA": 1451,
+        "avg": 1476,
+        "samples": 3310
+      },
+      {
+        "month": "2025-03",
+        "YPF": 1475,
+        "SHELL": 1568,
+        "AXION": 1527,
+        "PUMA": 1477,
+        "avg": 1506,
+        "samples": 3369
+      },
+      {
+        "month": "2025-04",
+        "YPF": 1503,
+        "SHELL": 1595,
+        "AXION": 1543,
+        "PUMA": 1514,
+        "avg": 1533,
+        "samples": 3235
+      },
+      {
+        "month": "2025-05",
+        "YPF": 1414,
+        "SHELL": 1539,
+        "AXION": 1512,
+        "PUMA": 1445,
+        "avg": 1449,
+        "samples": 5556
+      },
+      {
+        "month": "2025-06",
+        "YPF": 1432,
+        "SHELL": 1591,
+        "AXION": 1550,
+        "PUMA": 1481,
+        "avg": 1512,
+        "samples": 4603
+      },
+      {
+        "month": "2025-07",
+        "YPF": 1512,
+        "SHELL": 1654,
+        "AXION": 1602,
+        "PUMA": 1587,
+        "avg": 1604,
+        "samples": 2236
+      },
+      {
+        "month": "2025-08",
+        "YPF": 1567,
+        "SHELL": 1722,
+        "AXION": 1678,
+        "PUMA": 1663,
+        "avg": 1690,
+        "samples": 3327
+      },
+      {
+        "month": "2025-09",
+        "YPF": 1634,
+        "SHELL": 1807,
+        "AXION": 1743,
+        "PUMA": 1722,
+        "avg": 1771,
+        "samples": 2898
+      },
+      {
+        "month": "2025-10",
+        "YPF": 1689,
+        "SHELL": 1855,
+        "AXION": 1798,
+        "PUMA": 1783,
+        "avg": 1801,
+        "samples": 2014
+      },
+      {
+        "month": "2025-11",
+        "YPF": 1772,
+        "SHELL": 1930,
+        "AXION": 1889,
+        "PUMA": 1869,
+        "avg": 1898,
+        "samples": 3336
+      },
+      {
+        "month": "2025-12",
+        "YPF": 1855,
+        "SHELL": 2021,
+        "AXION": 1981,
+        "PUMA": 1926,
+        "avg": 1980,
+        "samples": 1614
+      },
+      {
+        "month": "2026-01",
+        "YPF": 1840,
+        "SHELL": 2017,
+        "AXION": 1984,
+        "PUMA": 1929,
+        "avg": 1961,
+        "samples": 845
+      },
+      {
+        "month": "2026-02",
+        "YPF": 1874,
+        "SHELL": 2033,
+        "AXION": 1994,
+        "PUMA": 1942,
+        "avg": 1985,
+        "samples": 1408
+      },
+      {
+        "month": "2026-03",
+        "YPF": 1980,
+        "SHELL": 2208,
+        "AXION": 2195,
+        "PUMA": 2092,
+        "avg": 2170,
+        "samples": 4628
+      },
+      {
+        "month": "2026-04",
+        "YPF": 2214,
+        "SHELL": 2405,
+        "AXION": 2370,
+        "PUMA": 2343,
+        "avg": 2366,
+        "samples": 368
+      },
+      {
+        "month": "2026-05",
+        "YPF": 2200,
+        "SHELL": 2428,
+        "AXION": 2403,
+        "PUMA": 2311,
+        "avg": 2377,
+        "samples": 1419
+      },
+      {
+        "month": "2026-06",
+        "YPF": 2212,
+        "SHELL": 2448,
+        "AXION": 2384,
+        "PUMA": 2324,
+        "avg": 2295,
+        "samples": 310
+      },
+      {
+        "month": "2026-07",
+        "YPF": 2249,
+        "SHELL": 2470,
+        "AXION": 2370,
+        "PUMA": 2407,
+        "avg": 2387,
+        "samples": 377
+      },
+      {
+        "month": "2026-08",
+        "YPF": 2312,
+        "SHELL": 2426,
+        "AXION": 2433,
+        "PUMA": 2380,
+        "avg": 2383,
+        "samples": 362
+      },
+      {
+        "month": "2026-09",
+        "YPF": 2327,
+        "SHELL": 2521,
+        "AXION": 2480,
+        "PUMA": 2423,
+        "avg": 2472,
+        "samples": 863
+      },
+      {
+        "month": "2026-10",
+        "YPF": 2365,
+        "SHELL": 2532,
+        "AXION": 2443,
+        "PUMA": 2440,
+        "avg": 2451,
+        "samples": 397
+      },
+      {
+        "month": "2026-11",
+        "YPF": 2389,
+        "SHELL": 2533,
+        "AXION": 2530,
+        "PUMA": 2486,
+        "avg": 2516,
+        "samples": 135
+      }
+    ],
+    "gasoil_g2": [
+      {
+        "month": "2023-01",
+        "YPF": 194,
+        "SHELL": 207,
+        "AXION": 210,
+        "PUMA": 203,
+        "avg": 201,
+        "samples": 3794
+      },
+      {
+        "month": "2023-02",
+        "YPF": 204,
+        "SHELL": 217,
+        "AXION": 219,
+        "PUMA": 212,
+        "avg": 212,
+        "samples": 4118
+      },
+      {
+        "month": "2023-03",
+        "YPF": 213,
+        "SHELL": 228,
+        "AXION": 228,
+        "PUMA": 221,
+        "avg": 221,
+        "samples": 4464
+      },
+      {
+        "month": "2023-04",
+        "YPF": 224,
+        "SHELL": 240,
+        "AXION": 242,
+        "PUMA": 233,
+        "avg": 233,
+        "samples": 3861
+      },
+      {
+        "month": "2023-05",
+        "YPF": 235,
+        "SHELL": 250,
+        "AXION": 255,
+        "PUMA": 245,
+        "avg": 244,
+        "samples": 4310
+      },
+      {
+        "month": "2023-06",
+        "YPF": 249,
+        "SHELL": 267,
+        "AXION": 269,
+        "PUMA": 263,
+        "avg": 259,
+        "samples": 3670
+      },
+      {
+        "month": "2023-07",
+        "YPF": 261,
+        "SHELL": 280,
+        "AXION": 282,
+        "PUMA": 272,
+        "avg": 270,
+        "samples": 3458
+      },
+      {
+        "month": "2023-08",
+        "YPF": 289,
+        "SHELL": 317,
+        "AXION": 320,
+        "PUMA": 305,
+        "avg": 304,
+        "samples": 7428
+      },
+      {
+        "month": "2023-09",
+        "YPF": 307,
+        "SHELL": 344,
+        "AXION": 341,
+        "PUMA": 334,
+        "avg": 342,
+        "samples": 1250
+      },
+      {
+        "month": "2023-10",
+        "YPF": 316,
+        "SHELL": 366,
+        "AXION": 365,
+        "PUMA": 349,
+        "avg": 346,
+        "samples": 4917
+      },
+      {
+        "month": "2023-11",
+        "YPF": 368,
+        "SHELL": 416,
+        "AXION": 416,
+        "PUMA": 401,
+        "avg": 391,
+        "samples": 6928
+      },
+      {
+        "month": "2023-12",
+        "YPF": 572,
+        "SHELL": 604,
+        "AXION": 644,
+        "PUMA": 613,
+        "avg": 601,
+        "samples": 8589
+      },
+      {
+        "month": "2024-01",
+        "YPF": 834,
+        "SHELL": 876,
+        "AXION": 893,
+        "PUMA": 879,
+        "avg": 864,
+        "samples": 4354
+      },
+      {
+        "month": "2024-02",
+        "YPF": 887,
+        "SHELL": 919,
+        "AXION": 939,
+        "PUMA": 905,
+        "avg": 908,
+        "samples": 4651
+      },
+      {
+        "month": "2024-03",
+        "YPF": 952,
+        "SHELL": 987,
+        "AXION": 998,
+        "PUMA": 966,
+        "avg": 971,
+        "samples": 3971
+      },
+      {
+        "month": "2024-04",
+        "YPF": 999,
+        "SHELL": 1028,
+        "AXION": 1047,
+        "PUMA": 1010,
+        "avg": 1016,
+        "samples": 3734
+      },
+      {
+        "month": "2024-05",
+        "YPF": 1038,
+        "SHELL": 1067,
+        "AXION": 1089,
+        "PUMA": 1052,
+        "avg": 1054,
+        "samples": 3739
+      },
+      {
+        "month": "2024-06",
+        "YPF": 1066,
+        "SHELL": 1098,
+        "AXION": 1122,
+        "PUMA": 1079,
+        "avg": 1084,
+        "samples": 3921
+      },
+      {
+        "month": "2024-07",
+        "YPF": 1099,
+        "SHELL": 1133,
+        "AXION": 1165,
+        "PUMA": 1108,
+        "avg": 1118,
+        "samples": 3352
+      },
+      {
+        "month": "2024-08",
+        "YPF": 1124,
+        "SHELL": 1165,
+        "AXION": 1199,
+        "PUMA": 1142,
+        "avg": 1149,
+        "samples": 3713
+      },
+      {
+        "month": "2024-09",
+        "YPF": 1153,
+        "SHELL": 1191,
+        "AXION": 1222,
+        "PUMA": 1163,
+        "avg": 1176,
+        "samples": 3494
+      },
+      {
+        "month": "2024-10",
+        "YPF": 1131,
+        "SHELL": 1173,
+        "AXION": 1210,
+        "PUMA": 1144,
+        "avg": 1152,
+        "samples": 3341
+      },
+      {
+        "month": "2024-11",
+        "YPF": 1165,
+        "SHELL": 1208,
+        "AXION": 1235,
+        "PUMA": 1174,
+        "avg": 1188,
+        "samples": 3479
+      },
+      {
+        "month": "2024-12",
+        "YPF": 1187,
+        "SHELL": 1240,
+        "AXION": 1271,
+        "PUMA": 1204,
+        "avg": 1217,
+        "samples": 3627
+      },
+      {
+        "month": "2025-01",
+        "YPF": 1209,
+        "SHELL": 1260,
+        "AXION": 1284,
+        "PUMA": 1220,
+        "avg": 1239,
+        "samples": 4082
+      },
+      {
+        "month": "2025-02",
+        "YPF": 1233,
+        "SHELL": 1294,
+        "AXION": 1317,
+        "PUMA": 1250,
+        "avg": 1262,
+        "samples": 3387
+      },
+      {
+        "month": "2025-03",
+        "YPF": 1260,
+        "SHELL": 1321,
+        "AXION": 1344,
+        "PUMA": 1274,
+        "avg": 1290,
+        "samples": 3294
+      },
+      {
+        "month": "2025-04",
+        "YPF": 1283,
+        "SHELL": 1343,
+        "AXION": 1371,
+        "PUMA": 1297,
+        "avg": 1312,
+        "samples": 3180
+      },
+      {
+        "month": "2025-05",
+        "YPF": 1247,
+        "SHELL": 1321,
+        "AXION": 1333,
+        "PUMA": 1263,
+        "avg": 1270,
+        "samples": 5327
+      },
+      {
+        "month": "2025-06",
+        "YPF": 1264,
+        "SHELL": 1365,
+        "AXION": 1385,
+        "PUMA": 1320,
+        "avg": 1327,
+        "samples": 4631
+      },
+      {
+        "month": "2025-07",
+        "YPF": 1339,
+        "SHELL": 1423,
+        "AXION": 1438,
+        "PUMA": 1399,
+        "avg": 1407,
+        "samples": 2185
+      },
+      {
+        "month": "2025-08",
+        "YPF": 1400,
+        "SHELL": 1481,
+        "AXION": 1509,
+        "PUMA": 1459,
+        "avg": 1478,
+        "samples": 3224
+      },
+      {
+        "month": "2025-09",
+        "YPF": 1496,
+        "SHELL": 1543,
+        "AXION": 1557,
+        "PUMA": 1519,
+        "avg": 1540,
+        "samples": 2761
+      },
+      {
+        "month": "2025-10",
+        "YPF": 1548,
+        "SHELL": 1594,
+        "AXION": 1595,
+        "PUMA": 1578,
+        "avg": 1586,
+        "samples": 2097
+      },
+      {
+        "month": "2025-11",
+        "YPF": 1646,
+        "SHELL": 1651,
+        "AXION": 1694,
+        "PUMA": 1654,
+        "avg": 1664,
+        "samples": 3572
+      },
+      {
+        "month": "2025-12",
+        "YPF": 1755,
+        "SHELL": 1747,
+        "AXION": 1796,
+        "PUMA": 1735,
+        "avg": 1758,
+        "samples": 1611
+      },
+      {
+        "month": "2026-01",
+        "YPF": 1766,
+        "SHELL": 1783,
+        "AXION": 1826,
+        "PUMA": 1766,
+        "avg": 1793,
+        "samples": 665
+      },
+      {
+        "month": "2026-02",
+        "YPF": 1809,
+        "SHELL": 1808,
+        "AXION": 1855,
+        "PUMA": 1795,
+        "avg": 1818,
+        "samples": 1924
+      },
+      {
+        "month": "2026-03",
+        "YPF": 2003,
+        "SHELL": 2029,
+        "AXION": 2078,
+        "PUMA": 2021,
+        "avg": 2040,
+        "samples": 5391
+      },
+      {
+        "month": "2026-04",
+        "YPF": 2197,
+        "SHELL": 2265,
+        "AXION": 2329,
+        "PUMA": 2254,
+        "avg": 2280,
+        "samples": 393
+      },
+      {
+        "month": "2026-05",
+        "YPF": 2244,
+        "SHELL": 2263,
+        "AXION": 2293,
+        "PUMA": 2254,
+        "avg": 2266,
+        "samples": 1331
+      },
+      {
+        "month": "2026-06",
+        "YPF": 2255,
+        "SHELL": 2285,
+        "AXION": 2332,
+        "PUMA": 2254,
+        "avg": 2270,
+        "samples": 327
+      },
+      {
+        "month": "2026-07",
+        "YPF": 2255,
+        "SHELL": 2301,
+        "AXION": 2352,
+        "PUMA": 2236,
+        "avg": 2287,
+        "samples": 398
+      },
+      {
+        "month": "2026-08",
+        "YPF": 2269,
+        "SHELL": 2230,
+        "AXION": 2319,
+        "PUMA": 2282,
+        "avg": 2290,
+        "samples": 390
+      },
+      {
+        "month": "2026-09",
+        "YPF": 2280,
+        "SHELL": 2404,
+        "AXION": 2438,
+        "PUMA": 2390,
+        "avg": 2406,
+        "samples": 974
+      },
+      {
+        "month": "2026-10",
+        "YPF": 2387,
+        "SHELL": 2437,
+        "AXION": 2506,
+        "PUMA": 2407,
+        "avg": 2442,
+        "samples": 1015
+      },
+      {
+        "month": "2026-11",
+        "YPF": 2425,
+        "SHELL": 2436,
+        "AXION": 2647,
+        "PUMA": 2416,
+        "avg": 2440,
+        "samples": 85
+      }
+    ],
+    "gasoil_g3": [
+      {
+        "month": "2023-01",
+        "YPF": 270,
+        "SHELL": 274,
+        "AXION": 271,
+        "PUMA": 270,
+        "avg": 271,
+        "samples": 4308
+      },
+      {
+        "month": "2023-02",
+        "YPF": 284,
+        "SHELL": 289,
+        "AXION": 283,
+        "PUMA": 284,
+        "avg": 286,
+        "samples": 4384
+      },
+      {
+        "month": "2023-03",
+        "YPF": 293,
+        "SHELL": 301,
+        "AXION": 295,
+        "PUMA": 297,
+        "avg": 296,
+        "samples": 4617
+      },
+      {
+        "month": "2023-04",
+        "YPF": 300,
+        "SHELL": 309,
+        "AXION": 307,
+        "PUMA": 306,
+        "avg": 305,
+        "samples": 3874
+      },
+      {
+        "month": "2023-05",
+        "YPF": 313,
+        "SHELL": 321,
+        "AXION": 317,
+        "PUMA": 318,
+        "avg": 317,
+        "samples": 4328
+      },
+      {
+        "month": "2023-06",
+        "YPF": 323,
+        "SHELL": 332,
+        "AXION": 328,
+        "PUMA": 331,
+        "avg": 327,
+        "samples": 3741
+      },
+      {
+        "month": "2023-07",
+        "YPF": 337,
+        "SHELL": 347,
+        "AXION": 341,
+        "PUMA": 348,
+        "avg": 341,
+        "samples": 3459
+      },
+      {
+        "month": "2023-08",
+        "YPF": 374,
+        "SHELL": 390,
+        "AXION": 383,
+        "PUMA": 388,
+        "avg": 382,
+        "samples": 7475
+      },
+      {
+        "month": "2023-09",
+        "YPF": 389,
+        "SHELL": 422,
+        "AXION": 408,
+        "PUMA": 416,
+        "avg": 416,
+        "samples": 1227
+      },
+      {
+        "month": "2023-10",
+        "YPF": 408,
+        "SHELL": 447,
+        "AXION": 434,
+        "PUMA": 437,
+        "avg": 430,
+        "samples": 4897
+      },
+      {
+        "month": "2023-11",
+        "YPF": 473,
+        "SHELL": 507,
+        "AXION": 494,
+        "PUMA": 502,
+        "avg": 489,
+        "samples": 7003
+      },
+      {
+        "month": "2023-12",
+        "YPF": 687,
+        "SHELL": 710,
+        "AXION": 726,
+        "PUMA": 719,
+        "avg": 705,
+        "samples": 8568
+      },
+      {
+        "month": "2024-01",
+        "YPF": 996,
+        "SHELL": 1030,
+        "AXION": 1015,
+        "PUMA": 1012,
+        "avg": 1011,
+        "samples": 4372
+      },
+      {
+        "month": "2024-02",
+        "YPF": 1059,
+        "SHELL": 1090,
+        "AXION": 1078,
+        "PUMA": 1067,
+        "avg": 1073,
+        "samples": 4616
+      },
+      {
+        "month": "2024-03",
+        "YPF": 1137,
+        "SHELL": 1170,
+        "AXION": 1146,
+        "PUMA": 1147,
+        "avg": 1148,
+        "samples": 3888
+      },
+      {
+        "month": "2024-04",
+        "YPF": 1193,
+        "SHELL": 1225,
+        "AXION": 1207,
+        "PUMA": 1200,
+        "avg": 1204,
+        "samples": 3736
+      },
+      {
+        "month": "2024-05",
+        "YPF": 1241,
+        "SHELL": 1274,
+        "AXION": 1258,
+        "PUMA": 1251,
+        "avg": 1253,
+        "samples": 3784
+      },
+      {
+        "month": "2024-06",
+        "YPF": 1274,
+        "SHELL": 1308,
+        "AXION": 1297,
+        "PUMA": 1284,
+        "avg": 1287,
+        "samples": 4001
+      },
+      {
+        "month": "2024-07",
+        "YPF": 1312,
+        "SHELL": 1348,
+        "AXION": 1345,
+        "PUMA": 1319,
+        "avg": 1328,
+        "samples": 3545
+      },
+      {
+        "month": "2024-08",
+        "YPF": 1344,
+        "SHELL": 1386,
+        "AXION": 1378,
+        "PUMA": 1356,
+        "avg": 1362,
+        "samples": 3690
+      },
+      {
+        "month": "2024-09",
+        "YPF": 1375,
+        "SHELL": 1411,
+        "AXION": 1412,
+        "PUMA": 1385,
+        "avg": 1392,
+        "samples": 3575
+      },
+      {
+        "month": "2024-10",
+        "YPF": 1349,
+        "SHELL": 1393,
+        "AXION": 1389,
+        "PUMA": 1360,
+        "avg": 1366,
+        "samples": 3475
+      },
+      {
+        "month": "2024-11",
+        "YPF": 1388,
+        "SHELL": 1432,
+        "AXION": 1429,
+        "PUMA": 1396,
+        "avg": 1407,
+        "samples": 3546
+      },
+      {
+        "month": "2024-12",
+        "YPF": 1414,
+        "SHELL": 1470,
+        "AXION": 1468,
+        "PUMA": 1432,
+        "avg": 1440,
+        "samples": 3672
+      },
+      {
+        "month": "2025-01",
+        "YPF": 1440,
+        "SHELL": 1493,
+        "AXION": 1486,
+        "PUMA": 1450,
+        "avg": 1466,
+        "samples": 4142
+      },
+      {
+        "month": "2025-02",
+        "YPF": 1469,
+        "SHELL": 1534,
+        "AXION": 1523,
+        "PUMA": 1488,
+        "avg": 1496,
+        "samples": 3284
+      },
+      {
+        "month": "2025-03",
+        "YPF": 1500,
+        "SHELL": 1559,
+        "AXION": 1555,
+        "PUMA": 1516,
+        "avg": 1525,
+        "samples": 3380
+      },
+      {
+        "month": "2025-04",
+        "YPF": 1527,
+        "SHELL": 1586,
+        "AXION": 1578,
+        "PUMA": 1541,
+        "avg": 1551,
+        "samples": 3223
+      },
+      {
+        "month": "2025-05",
+        "YPF": 1408,
+        "SHELL": 1523,
+        "AXION": 1533,
+        "PUMA": 1455,
+        "avg": 1447,
+        "samples": 5556
+      },
+      {
+        "month": "2025-06",
+        "YPF": 1427,
+        "SHELL": 1574,
+        "AXION": 1570,
+        "PUMA": 1498,
+        "avg": 1511,
+        "samples": 4723
+      },
+      {
+        "month": "2025-07",
+        "YPF": 1515,
+        "SHELL": 1638,
+        "AXION": 1616,
+        "PUMA": 1597,
+        "avg": 1603,
+        "samples": 2196
+      },
+      {
+        "month": "2025-08",
+        "YPF": 1587,
+        "SHELL": 1703,
+        "AXION": 1689,
+        "PUMA": 1658,
+        "avg": 1684,
+        "samples": 3263
+      },
+      {
+        "month": "2025-09",
+        "YPF": 1704,
+        "SHELL": 1771,
+        "AXION": 1749,
+        "PUMA": 1720,
+        "avg": 1754,
+        "samples": 2713
+      },
+      {
+        "month": "2025-10",
+        "YPF": 1756,
+        "SHELL": 1812,
+        "AXION": 1803,
+        "PUMA": 1780,
+        "avg": 1796,
+        "samples": 2067
+      },
+      {
+        "month": "2025-11",
+        "YPF": 1842,
+        "SHELL": 1887,
+        "AXION": 1883,
+        "PUMA": 1853,
+        "avg": 1879,
+        "samples": 3500
+      },
+      {
+        "month": "2025-12",
+        "YPF": 1919,
+        "SHELL": 1979,
+        "AXION": 1988,
+        "PUMA": 1932,
+        "avg": 1968,
+        "samples": 1410
+      },
+      {
+        "month": "2026-01",
+        "YPF": 1943,
+        "SHELL": 2014,
+        "AXION": 2001,
+        "PUMA": 1954,
+        "avg": 1987,
+        "samples": 799
+      },
+      {
+        "month": "2026-02",
+        "YPF": 1986,
+        "SHELL": 2061,
+        "AXION": 2045,
+        "PUMA": 1988,
+        "avg": 2040,
+        "samples": 1881
+      },
+      {
+        "month": "2026-03",
+        "YPF": 2174,
+        "SHELL": 2278,
+        "AXION": 2280,
+        "PUMA": 2201,
+        "avg": 2260,
+        "samples": 5114
+      },
+      {
+        "month": "2026-04",
+        "YPF": 2377,
+        "SHELL": 2507,
+        "AXION": 2505,
+        "PUMA": 2466,
+        "avg": 2486,
+        "samples": 403
+      },
+      {
+        "month": "2026-05",
+        "YPF": 2431,
+        "SHELL": 2523,
+        "AXION": 2521,
+        "PUMA": 2473,
+        "avg": 2503,
+        "samples": 1419
+      },
+      {
+        "month": "2026-06",
+        "YPF": 2451,
+        "SHELL": 2551,
+        "AXION": 2545,
+        "PUMA": 2465,
+        "avg": 2479,
+        "samples": 300
+      },
+      {
+        "month": "2026-07",
+        "YPF": 2457,
+        "SHELL": 2573,
+        "AXION": 2547,
+        "PUMA": 2485,
+        "avg": 2525,
+        "samples": 323
+      },
+      {
+        "month": "2026-08",
+        "YPF": 2456,
+        "SHELL": 2567,
+        "AXION": 2556,
+        "PUMA": 2505,
+        "avg": 2514,
+        "samples": 372
+      },
+      {
+        "month": "2026-09",
+        "YPF": 2475,
+        "SHELL": 2674,
+        "AXION": 2669,
+        "PUMA": 2616,
+        "avg": 2642,
+        "samples": 893
+      },
+      {
+        "month": "2026-10",
+        "YPF": 2584,
+        "SHELL": 2729,
+        "AXION": 2705,
+        "PUMA": 2655,
+        "avg": 2696,
+        "samples": 906
+      },
+      {
+        "month": "2026-11",
+        "YPF": 2611,
+        "SHELL": 2750,
+        "AXION": 2726,
+        "PUMA": 2685,
+        "avg": 2728,
+        "samples": 153
+      }
+    ],
+    "gnc": [
+      {
+        "month": "2023-01",
+        "YPF": 89,
+        "SHELL": 92,
+        "AXION": 93,
+        "PUMA": 92,
+        "avg": 91,
+        "samples": 684
+      },
+      {
+        "month": "2023-02",
+        "YPF": 91,
+        "SHELL": 90,
+        "AXION": 90,
+        "PUMA": 93,
+        "avg": 91,
+        "samples": 630
+      },
+      {
+        "month": "2023-03",
+        "YPF": 89,
+        "SHELL": 89,
+        "AXION": 93,
+        "PUMA": 93,
+        "avg": 91,
+        "samples": 683
+      },
+      {
+        "month": "2023-04",
+        "YPF": 100,
+        "SHELL": 100,
+        "AXION": 100,
+        "PUMA": 98,
+        "avg": 100,
+        "samples": 877
+      },
+      {
+        "month": "2023-05",
+        "YPF": 103,
+        "SHELL": 104,
+        "AXION": 105,
+        "PUMA": 108,
+        "avg": 104,
+        "samples": 934
+      },
+      {
+        "month": "2023-06",
+        "YPF": 113,
+        "SHELL": 112,
+        "AXION": 114,
+        "PUMA": 117,
+        "avg": 114,
+        "samples": 859
+      },
+      {
+        "month": "2023-07",
+        "YPF": 121,
+        "SHELL": 121,
+        "AXION": 121,
+        "PUMA": 123,
+        "avg": 121,
+        "samples": 857
+      },
+      {
+        "month": "2023-08",
+        "YPF": 135,
+        "SHELL": 136,
+        "AXION": 136,
+        "PUMA": 143,
+        "avg": 137,
+        "samples": 1961
+      },
+      {
+        "month": "2023-09",
+        "YPF": 132,
+        "SHELL": 137,
+        "AXION": 141,
+        "PUMA": 134,
+        "avg": 136,
+        "samples": 435
+      },
+      {
+        "month": "2023-10",
+        "YPF": 158,
+        "SHELL": 164,
+        "AXION": 164,
+        "PUMA": 165,
+        "avg": 162,
+        "samples": 1026
+      },
+      {
+        "month": "2023-11",
+        "YPF": 173,
+        "SHELL": 176,
+        "AXION": 176,
+        "PUMA": 186,
+        "avg": 176,
+        "samples": 1254
+      },
+      {
+        "month": "2023-12",
+        "YPF": 236,
+        "SHELL": 238,
+        "AXION": 242,
+        "PUMA": 250,
+        "avg": 240,
+        "samples": 2210
+      },
+      {
+        "month": "2024-01",
+        "YPF": 336,
+        "SHELL": 335,
+        "AXION": 345,
+        "PUMA": 347,
+        "avg": 339,
+        "samples": 1238
+      },
+      {
+        "month": "2024-02",
+        "YPF": 390,
+        "SHELL": 393,
+        "AXION": 401,
+        "PUMA": 401,
+        "avg": 395,
+        "samples": 1112
+      },
+      {
+        "month": "2024-03",
+        "YPF": 429,
+        "SHELL": 436,
+        "AXION": 437,
+        "PUMA": 437,
+        "avg": 434,
+        "samples": 886
+      },
+      {
+        "month": "2024-04",
+        "YPF": 479,
+        "SHELL": 497,
+        "AXION": 491,
+        "PUMA": 494,
+        "avg": 489,
+        "samples": 1091
+      },
+      {
+        "month": "2024-05",
+        "YPF": 498,
+        "SHELL": 510,
+        "AXION": 514,
+        "PUMA": 526,
+        "avg": 509,
+        "samples": 828
+      },
+      {
+        "month": "2024-06",
+        "YPF": 527,
+        "SHELL": 531,
+        "AXION": 557,
+        "PUMA": 552,
+        "avg": 538,
+        "samples": 453
+      },
+      {
+        "month": "2024-07",
+        "YPF": 537,
+        "SHELL": 556,
+        "AXION": 560,
+        "PUMA": 567,
+        "avg": 553,
+        "samples": 504
+      },
+      {
+        "month": "2024-08",
+        "YPF": 550,
+        "SHELL": 563,
+        "AXION": 568,
+        "PUMA": 584,
+        "avg": 563,
+        "samples": 569
+      },
+      {
+        "month": "2024-09",
+        "YPF": 589,
+        "SHELL": 608,
+        "AXION": 606,
+        "PUMA": 617,
+        "avg": 603,
+        "samples": 381
+      },
+      {
+        "month": "2024-10",
+        "YPF": 538,
+        "SHELL": 561,
+        "AXION": 533,
+        "PUMA": 561,
+        "avg": 549,
+        "samples": 112
+      },
+      {
+        "month": "2024-11",
+        "YPF": 588,
+        "SHELL": 602,
+        "AXION": 589,
+        "PUMA": 615,
+        "avg": 596,
+        "samples": 446
+      },
+      {
+        "month": "2024-12",
+        "YPF": 607,
+        "SHELL": 619,
+        "AXION": 578,
+        "PUMA": 623,
+        "avg": 610,
+        "samples": 312
+      },
+      {
+        "month": "2025-01",
+        "YPF": 627,
+        "SHELL": 633,
+        "AXION": 605,
+        "PUMA": 651,
+        "avg": 629,
+        "samples": 491
+      },
+      {
+        "month": "2025-02",
+        "YPF": 615,
+        "SHELL": 619,
+        "AXION": 631,
+        "PUMA": 620,
+        "avg": 620,
+        "samples": 334
+      },
+      {
+        "month": "2025-03",
+        "YPF": 590,
+        "SHELL": 631,
+        "AXION": 620,
+        "PUMA": 596,
+        "avg": 608,
+        "samples": 293
+      },
+      {
+        "month": "2025-04",
+        "YPF": 616,
+        "SHELL": 634,
+        "AXION": 624,
+        "PUMA": 667,
+        "avg": 632,
+        "samples": 219
+      },
+      {
+        "month": "2025-05",
+        "YPF": 618,
+        "SHELL": 629,
+        "AXION": 601,
+        "PUMA": 632,
+        "avg": 623,
+        "samples": 168
+      },
+      {
+        "month": "2025-06",
+        "YPF": 610,
+        "SHELL": 658,
+        "AXION": 635,
+        "PUMA": 683,
+        "avg": 641,
+        "samples": 115
+      },
+      {
+        "month": "2025-07",
+        "YPF": 649,
+        "SHELL": 661,
+        "AXION": 693,
+        "PUMA": 658,
+        "avg": 661,
+        "samples": 172
+      },
+      {
+        "month": "2025-08",
+        "YPF": 644,
+        "SHELL": 658,
+        "AXION": 691,
+        "PUMA": 700,
+        "avg": 666,
+        "samples": 186
+      },
+      {
+        "month": "2025-09",
+        "YPF": 592,
+        "SHELL": 642,
+        "AXION": 636,
+        "PUMA": 606,
+        "avg": 627,
+        "samples": 180
+      },
+      {
+        "month": "2025-10",
+        "YPF": 625,
+        "SHELL": 651,
+        "AXION": 619,
+        "PUMA": 668,
+        "avg": 638,
+        "samples": 133
+      },
+      {
+        "month": "2025-11",
+        "YPF": 645,
+        "SHELL": 658,
+        "AXION": 684,
+        "PUMA": 695,
+        "avg": 670,
+        "samples": 185
+      },
+      {
+        "month": "2025-12",
+        "YPF": 683,
+        "SHELL": 676,
+        "AXION": 679,
+        "PUMA": 646,
+        "avg": 675,
+        "samples": 201
+      },
+      {
+        "month": "2026-01",
+        "YPF": 699,
+        "SHELL": 724,
+        "AXION": 702,
+        "PUMA": 770,
+        "avg": 716,
+        "samples": 150
+      },
+      {
+        "month": "2026-02",
+        "YPF": 712,
+        "SHELL": 722,
+        "AXION": 695,
+        "PUMA": 692,
+        "avg": 705,
+        "samples": 209
+      },
+      {
+        "month": "2026-03",
+        "YPF": 743,
+        "SHELL": 754,
+        "AXION": 765,
+        "PUMA": 745,
+        "avg": 756,
+        "samples": 455
+      },
+      {
+        "month": "2026-04",
+        "YPF": 737,
+        "SHELL": 758,
+        "AXION": 761,
+        "PUMA": 727,
+        "avg": 746,
+        "samples": 231
+      },
+      {
+        "month": "2026-05",
+        "YPF": 808,
+        "SHELL": 788,
+        "AXION": 803,
+        "PUMA": 809,
+        "avg": 802,
+        "samples": 225
+      },
+      {
+        "month": "2026-06",
+        "YPF": 795,
+        "SHELL": 807,
+        "AXION": 832,
+        "PUMA": 850,
+        "avg": 815,
+        "samples": 120
+      },
+      {
+        "month": "2026-07",
+        "YPF": 803,
+        "SHELL": 789,
+        "AXION": 800,
+        "PUMA": 870,
+        "avg": 806,
+        "samples": 103
+      },
+      {
+        "month": "2026-08",
+        "YPF": 838,
+        "SHELL": 779,
+        "AXION": 859,
+        "PUMA": 785,
+        "avg": 818,
+        "samples": 117
+      },
+      {
+        "month": "2026-09",
+        "YPF": 783,
+        "SHELL": 838,
+        "AXION": 895,
+        "PUMA": 767,
+        "avg": 823,
+        "samples": 113
+      },
+      {
+        "month": "2026-10",
+        "YPF": 898,
+        "SHELL": 880,
+        "AXION": 819,
+        "PUMA": 849,
+        "avg": 862,
+        "samples": 133
+      },
+      {
+        "month": "2026-11",
+        "YPF": 962,
+        "SHELL": 870,
+        "AXION": 882,
+        "PUMA": 825,
+        "avg": 870,
+        "samples": 26
+      }
+    ]
+  }
+}

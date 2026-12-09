@@ -30,10 +30,14 @@ import {
   StationPriceRow,
 } from "@/lib/fuel-types";
 import { formatArs, formatDateTimeAr, formatNumber } from "@/lib/format";
+import { DayOfWeek, PAYMENT_PROMOS } from "@/lib/promos";
 import { LlenaloLogo } from "./LlenaloLogo";
 import { HeroSpotlight } from "./HeroSpotlight";
+import { PaymentSelector } from "./PaymentSelector";
 import { BrandComparisonCards } from "./BrandComparisonCards";
 import { TankCalculator } from "./TankCalculator";
+import { TripPlanner } from "./TripPlanner";
+import { HistoricalPriceChart } from "./HistoricalPriceChart";
 import { StationTable } from "./StationTable";
 
 const StationMap = dynamic(() => import("./StationMap"), {
@@ -87,6 +91,9 @@ export function FuelComparatorApp({ initialData }: FuelComparatorAppProps) {
   const [locationNotice, setLocationNotice] = useState<string | null>(null);
   const [selectedStationId, setSelectedStationId] = useState<string | null>(null);
   const [showAllProvinces, setShowAllProvinces] = useState<boolean>(false);
+  const [selectedPromoId, setSelectedPromoId] = useState<string>("none");
+  const [selectedDay, setSelectedDay] = useState<DayOfWeek>(3);
+  const [tankLiters, setTankLiters] = useState<number>(50);
   const [viewMode, setViewMode] = useState<"split" | "list" | "map">("split");
   const [mobileTab, setMobileTab] = useState<"list" | "map">("list");
   const [isLoading, setIsLoading] = useState<boolean>(false);
@@ -97,6 +104,11 @@ export function FuelComparatorApp({ initialData }: FuelComparatorAppProps) {
 
   const isFirstRender = useRef(true);
   const explorerRef = useRef<HTMLDivElement | null>(null);
+
+  // Set default promo day to user's actual local weekday after hydration
+  useEffect(() => {
+    setSelectedDay(new Date().getDay() as DayOfWeek);
+  }, []);
 
   useEffect(() => {
     const t = setTimeout(() => setDebouncedQuery(searchQuery), 260);
@@ -247,6 +259,8 @@ export function FuelComparatorApp({ initialData }: FuelComparatorAppProps) {
   };
 
   const currentFuelMeta = FUELS.find((f) => f.id === fuel) ?? FUELS[0];
+  const activePromo =
+    PAYMENT_PROMOS.find((p) => p.id === selectedPromoId) ?? PAYMENT_PROMOS[0];
   const selectedProvinceMeta = data.availableProvinces.find(
     (p) => p.key === province
   );
@@ -656,8 +670,38 @@ export function FuelComparatorApp({ initialData }: FuelComparatorAppProps) {
           onFocusStation={handleFocusStation}
         />
 
-        {/* Bento Analytics + Obsidian Tank Calculator */}
-        <TankCalculator summaries={data.brandSummaries} selectedFuel={fuel} />
+        {/* Payment & Promo Selector ("¿Con qué pagás hoy?") */}
+        <PaymentSelector
+          selectedPromoId={selectedPromoId}
+          selectedDay={selectedDay}
+          liters={fuel === "gnc" ? Math.min(tankLiters, 32) : tankLiters}
+          selectedFuel={fuel}
+          summaries={data.brandSummaries}
+          onSelectPromo={setSelectedPromoId}
+          onSelectDay={setSelectedDay}
+        />
+
+        {/* Bento Analytics + Obsidian Tank Calculator (synced with active promo) */}
+        <TankCalculator
+          summaries={data.brandSummaries}
+          selectedFuel={fuel}
+          liters={tankLiters}
+          onLitersChange={setTankLiters}
+          activePromo={activePromo}
+          selectedDay={selectedDay}
+        />
+
+        {/* Interactive Argentina Trip Cost Planner */}
+        <TripPlanner
+          selectedFuel={fuel}
+          summaries={data.brandSummaries}
+          availableProvinces={data.availableProvinces}
+          activePromo={activePromo}
+          selectedDay={selectedDay}
+        />
+
+        {/* Official Secretaría de Energía Historical Price Evolution Chart */}
+        <HistoricalPriceChart selectedFuel={fuel} />
 
         {/* Responsive Station Explorer: Split on Desktop, Tabs on Mobile */}
         <section
