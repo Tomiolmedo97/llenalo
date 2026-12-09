@@ -30,10 +30,6 @@ export const metadata: Metadata = {
       "Compará precios oficiales de YPF, Shell, Axion y Puma en las 24 provincias, descuentos bancarios y costo de viaje.",
     images: ["/opengraph-image"],
   },
-  icons: {
-    icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
-    shortcut: "/icon.svg",
-  },
 };
 
 export const viewport: Viewport = {

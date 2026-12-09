@@ -23,7 +23,7 @@ Documento de contexto técnico y de producto para continuar el desarrollo de **L
 - **Estilos:** Tailwind CSS v4 (`@tailwindcss/postcss`) con sistema visual inspirado en `testmuai.com` definido en `@theme` (`src/app/globals.css`): lienzo cálido `#F5F4F0`, rieles verticales arquitectónicos `#DDDCD6`, interludios oscuros `#121212`, acento naranja señal `#FF5100` y grillas suizas de `0px`.
 - **Tipografías:** `Manrope` (pesos 300–700, títulos medium con tracking ajustado y UI) + `Space Mono` (precios, telemetría y tablas) cargadas vía Google Fonts `<link>` en `src/app/layout.tsx`.
 - **Mapa:** Leaflet (`leaflet`) cargado dinámicamente en cliente (`ssr: false`) con tiles gratuitos de OpenStreetMap (`https://tile.openstreetmap.org/{z}/{x}/{y}.png`) y `ResizeObserver` para tabs móviles.
-- **Íconos y preview:** Set mínimo propio (`src/components/Icons.tsx`, 0 dependencia de Lucide en componentes), logo propio de Llenalo (`LlenaloLogo.tsx` y `src/app/icon.svg` con acento `#FF5100`), logos oficiales reales en `public/logos/` y `og:image` dinámico `1200×630` en `src/app/opengraph-image.tsx`.
+- **Íconos y preview:** Set mínimo propio (`src/components/Icons.tsx`, 0 dependencia de Lucide en componentes), logo oficial propio de Llenalo (`public/logos/llenalo-mark.png`, `src/app/icon.png` y `src/app/apple-icon.png`), logos oficiales de las 4 petroleras en `public/logos/` y `og:image` dinámico `1200×630` en `src/app/opengraph-image.tsx`.
 
 ---
 

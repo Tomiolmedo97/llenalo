@@ -15,80 +15,39 @@ export function LlenaloLogo({
 }: LlenaloLogoProps) {
   const iconDims =
     size === "sm"
-      ? "h-7 w-7"
+      ? "h-8 w-8"
       : size === "lg"
-      ? "h-10 w-10"
-      : "h-8 w-8";
+      ? "h-12 w-12"
+      : "h-9 w-9 sm:h-10 sm:w-10";
 
   const wordmarkSize =
     size === "sm"
       ? "text-sm"
       : size === "lg"
       ? "text-xl"
-      : "text-[17px] sm:text-[18px]";
+      : "text-[18px] sm:text-[19px]";
 
   const isDark = tone === "dark";
 
   return (
     <div className="inline-flex items-center gap-2.5">
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        viewBox="0 0 64 64"
-        fill="none"
-        className={`${iconDims} shrink-0`}
-        aria-hidden="true"
-      >
-        <rect
-          width="64"
-          height="64"
-          rx="10"
-          fill={isDark ? "#1D1D1D" : "#121212"}
-        />
-        {isDark && (
-          <rect
-            x="1"
-            y="1"
-            width="62"
-            height="62"
-            rx="9"
-            stroke="rgba(255,255,255,0.16)"
-            strokeWidth="2"
-          />
-        )}
-        <path
-          d="M14.5 39.5A18.5 18.5 0 1 1 49.5 39.5"
-          stroke="rgba(255,255,255,0.18)"
-          strokeWidth="5.2"
-          strokeLinecap="round"
-        />
-        <path
-          d="M14.5 39.5A18.5 18.5 0 1 1 49.5 39.5"
-          stroke="#FF5100"
-          strokeWidth="5.2"
-          strokeLinecap="round"
-        />
-        <path
-          d="M32 36L45 24.5"
-          stroke="#FFFFFF"
-          strokeWidth="3.6"
-          strokeLinecap="round"
-        />
-        <circle cx="32" cy="36" r="4.2" fill="#FFFFFF" />
-        <circle cx="32" cy="36" r="1.7" fill="#121212" />
-        <path
-          d="M32 42.2C32 42.2 26.8 47.4 26.8 50.6C26.8 53.5 29.1 55.8 32 55.8C34.9 55.8 37.2 53.5 37.2 50.6C37.2 47.4 32 42.2 32 42.2Z"
-          fill="#FF5100"
-        />
-      </svg>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/logos/llenalo-mark.png"
+        alt="Llenalo"
+        className={`${iconDims} shrink-0 object-contain`}
+        loading="eager"
+        decoding="async"
+      />
 
       {showWordmark && (
         <div className="flex flex-col leading-none">
           <span
-            className={`${wordmarkSize} font-semibold tracking-[-0.03em] ${
+            className={`${wordmarkSize} font-bold tracking-[-0.03em] ${
               isDark ? "text-surface" : "text-ink"
             }`}
           >
-            Llenalo<span className="text-signal">.</span>
+            Llenalo
           </span>
           {showDomain && (
             <span

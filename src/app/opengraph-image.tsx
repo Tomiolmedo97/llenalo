@@ -1,6 +1,8 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
 
-export const runtime = "edge";
+export const runtime = "nodejs";
 export const alt = "Llenalo — Comparador de precios de combustibles en Argentina";
 export const size = {
   width: 1200,
@@ -9,6 +11,11 @@ export const size = {
 export const contentType = "image/png";
 
 export default function OpenGraphImage() {
+  const logoBuf = readFileSync(
+    join(process.cwd(), "public/logos/llenalo-mark.png")
+  );
+  const logoDataUri = `data:image/png;base64,${logoBuf.toString("base64")}`;
+
   return new ImageResponse(
     (
       <div
@@ -33,37 +40,29 @@ export default function OpenGraphImage() {
           }}
         >
           <div style={{ display: "flex", alignItems: "center", gap: "18px" }}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={logoDataUri}
+              alt="Llenalo"
+              width={64}
+              height={64}
+              style={{ objectFit: "contain" }}
+            />
             <div
               style={{
-                width: "56px",
-                height: "56px",
-                borderRadius: "8px",
-                backgroundColor: "#121212",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                color: "#FF5100",
-                fontSize: "28px",
-                fontWeight: 800,
-              }}
-            >
-              L
-            </div>
-            <div
-              style={{
-                fontSize: "38px",
+                fontSize: "40px",
                 fontWeight: 800,
                 letterSpacing: "-0.03em",
               }}
             >
-              Llenalo.
+              Llenalo
             </div>
           </div>
 
           <div
             style={{
               fontSize: "20px",
-              color: "#4A4E57",
+              color: "#4D4D4D",
               fontWeight: 600,
             }}
           >
@@ -75,9 +74,9 @@ export default function OpenGraphImage() {
         <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
           <div
             style={{
-              fontSize: "72px",
+              fontSize: "70px",
               fontWeight: 700,
-              lineHeight: 1.04,
+              lineHeight: 1.05,
               letterSpacing: "-0.03em",
               maxWidth: "960px",
             }}
@@ -86,8 +85,8 @@ export default function OpenGraphImage() {
           </div>
           <div
             style={{
-              fontSize: "28px",
-              color: "#4A4E57",
+              fontSize: "26px",
+              color: "#4D4D4D",
               maxWidth: "920px",
             }}
           >
@@ -101,7 +100,7 @@ export default function OpenGraphImage() {
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            borderTop: "2px solid #DEDAD0",
+            borderTop: "2px solid #DDDCD6",
             paddingTop: "28px",
           }}
         >
@@ -138,7 +137,7 @@ export default function OpenGraphImage() {
           <div
             style={{
               fontSize: "18px",
-              fontWeight: 600,
+              fontWeight: 700,
               color: "#FF5100",
             }}
           >
